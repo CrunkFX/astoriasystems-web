@@ -73,3 +73,53 @@ jobs:
           fi
           curl --fail --silent --show-error --request POST "$PLOI_DEPLOY_WEBHOOK_URL"
           echo "Ploi-Deployment ausgelöst."
+
+  # Dependabot: Patch- und Minor-Updates mergen, sobald die Pruefungen gruen sind.
+  # Major-Updates bleiben als PR offen und werden von Hand geprueft.
+  # Ohne Branch-Protection mit Pflicht-Check ist dieser Job das Gate: Er laeuft nur nach erfolgreichem "build" und mergt
+  # genau den getesteten Commit (sha). Hat Dependabot den PR inzwischen neu
+  # geschrieben, lehnt GitHub den Merge ab und der naechste Lauf entscheidet neu.
+  # Ploi Quick Deploy ist aus: live geht es erst beim naechsten Deploy.
+  dependabot-automerge:
+    name: Dependabot automerge
+    needs: build
+    if: >-
+      github.event_name == 'pull_request'
+      && github.actor == 'dependabot[bot]'
+      && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Dependabot-Metadaten lesen
+        id: meta
+        uses: dependabot/fetch-metadata@v3
+
+      - name: Patch/Minor mergen
+        id: merge
+        if: >-
+          contains(fromJSON('["npm_and_yarn", "github_actions"]'), steps.meta.outputs.package-ecosystem)
+          && (steps.meta.outputs.update-type == 'version-update:semver-patch'
+              || steps.meta.outputs.update-type == 'version-update:semver-minor')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+        run: |
+          curl --fail-with-body --silent --show-error --request PUT \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pulls/$PR/merge" \
+            --data "{\"merge_method\":\"squash\",\"sha\":\"$SHA\"}"
+          echo "PR #$PR automatisch gemergt ($UPDATE_TYPE)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Manuell pruefen
+        if: steps.merge.outcome == 'skipped'
+        env:
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+        run: echo "Kein Automerge ($ECOSYSTEM, $UPDATE_TYPE) - bitte von Hand pruefen und mergen." >> "$GITHUB_STEP_SUMMARY"
