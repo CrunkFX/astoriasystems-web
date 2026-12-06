@@ -1,0 +1,40 @@
+# Dependabot haelt die Abhaengigkeiten aktuell.
+#
+# Patch- und Minor-Updates kommen je Oekosystem gebuendelt als ein PR. Fuer die
+# Oekosysteme npm, github-actions mergt der Job
+# "dependabot-automerge" in .github/workflows/ci.yml sie automatisch, sobald die Pruefungen
+# gruen sind. Major-Updates kommen einzeln und bleiben manuell.
+#
+# Live geht ein Merge erst beim naechsten Deploy in Ploi: Quick Deploy ist aus,
+# und ein Merge durch diesen Job startet keine Push-Workflows.
+#
+# cooldown: neue Versionen erst nach einigen Tagen uebernehmen. Frisch
+# veroeffentlichte, kompromittierte Pakete fallen meist in dieser Zeit auf.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
