@@ -15,7 +15,7 @@
     "test": "node --test server/kontakt.test.mjs"
   },
   "dependencies": {
-    "@astrojs/preact": "^5.0.0",
+    "@astrojs/preact": "^6.1.6",
     "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^6.0.1",
