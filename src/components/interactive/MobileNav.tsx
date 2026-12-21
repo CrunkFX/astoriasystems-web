@@ -10,7 +10,7 @@ interface Props {
   locale: string;
   navItems: NavItem[];
   currentPath: string;
-  /** Kundencenter auf cp.astoria.systems — anderer Host, daher absolute Adresse. */
+  /** Kundencenter auf studio.astoria.systems — anderer Host, daher absolute Adresse. */
   portalHref?: string;
   portalLabel?: string;
 }

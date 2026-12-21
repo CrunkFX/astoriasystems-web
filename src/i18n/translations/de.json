@@ -1,10 +1,10 @@
 {
   "site": {
     "title": "Astoria Systems GmbH",
-    "description": "Astoria Systems GmbH aus Bad Kreuznach: maßgeschneiderte IT-Sicherheit, sichere Kommunikation, digitale Infrastruktur und individuelle Softwareentwicklung.",
-    "tagline": "Innovative Softwarelösungen für Kommunikation, IT-Sicherheit, digitale Infrastruktur und individuelle Softwareentwicklung.",
-    "ogTitle": "Astoria Systems – IT-Sicherheit, Kommunikation & Softwareentwicklung",
-    "keywords": "IT-Sicherheit, Softwareentwicklung, IT-Dienstleister Bad Kreuznach, digitale Infrastruktur, Unternehmenskommunikation, VoIP, Cybersecurity, IT-Beratung"
+    "description": "Astoria Systems GmbH aus Bad Kreuznach: Websites, Kundenportale, individuelle Software und Apps, IT-Sicherheit und zuverlässiger Betrieb.",
+    "tagline": "Websites, Kundenportale, Software und Apps, sicher gebaut und zuverlässig betrieben.",
+    "ogTitle": "Astoria Systems – Websites, Portale, Software & IT-Sicherheit",
+    "keywords": "Softwareentwicklung, App-Entwicklung, Website erstellen lassen, Kundenportal, IT-Sicherheit, Hosting, IT-Dienstleister Bad Kreuznach, LiDAR, Proxmox"
   },
   "nav": {
     "home": "Home",
@@ -28,304 +28,251 @@
   "productsOverview": {
     "badge": "Schnellüberblick",
     "title": "Unsere Produkte",
-    "subtitle": "Wir stärken Unternehmen mit einer stabilen, sicheren und automatisierten IT-Infrastruktur für nachhaltiges Wachstum."
+    "subtitle": "Von der ersten Website bis zur eigenen App: Wir entwickeln, was Ihr Unternehmen braucht, und betreiben es danach auch."
   },
   "services": {
     "title": "Unsere Leistungen",
     "subtitle": "Ganzheitliche Lösungen für Ihr digitales Unternehmen",
     "communication": {
       "title": "Kommunikation",
-      "description": "Digitale Kommunikationslösungen für jeden Kanal – intern wie extern, von VoIP bis KI-Bots.",
-      "features": ["DSL & VoIP", "Chat & Messaging", "E-Mail & Marketing", "Video & Webinare", "CRM & Support", "KI & Automatisierung"],
-      "pageDescription": "Professionelle Kommunikationslösungen von Astoria Systems: VoIP, Firmenchats, E-Mail, Videokonferenzen, CRM, Marketing-Automatisierung, KI-Bots und vieles mehr.",
-      "intro": "Wir befinden uns im Kommunikationszeitalter! Wir bieten Ihnen umfassende Lösungen rund um digitale Kommunikation – von DSL und VoIP über Firmenchats und E-Mail bis hin zu KI-Bots und Marketing-Automatisierung. Sie haben eine Kommunikationsherausforderung? Wir haben Lösungen!",
+      "description": "Telefonie, Chat, Videomeetings, E-Mail und Statusseiten: So bleiben Team und Kunden in Kontakt.",
+      "features": ["DSL & VoIP", "Chat & Video", "E-Mail", "Support & Tickets", "Statusseiten", "KI-Assistenten"],
+      "pageDescription": "Kommunikationslösungen von Astoria Systems: DSL und VoIP, Firmenchat, Videomeetings, E-Mail mit eigener Domain, Ticketsysteme, Feedback-Portale, Statusseiten und KI-Assistenten.",
+      "intro": "Anfragen, Rückmeldungen und Störungen sollen dort ankommen, wo sie bearbeitet werden. Wir richten Telefonie, Chat und E-Mail ein und bauen die Werkzeuge, mit denen Sie Ihr Team und Ihre Kunden auf dem Laufenden halten.",
       "detailSections": [
         {
           "title": "Telefonie & Internet",
-          "description": "DSL-Anbindung und moderne VoIP-Telefonanlagen (Voice over IP) für Ihr Unternehmen. Flexible Rufnummernverwaltung, Anrufweiterleitung und Integration in Ihre bestehende Infrastruktur.",
+          "description": "DSL-Anschluss und VoIP-Telefonanlage für Ihr Unternehmen, mit Rufnummernverwaltung und Weiterleitungen.",
           "icon": "phone"
         },
         {
-          "title": "Chat & Messaging",
-          "description": "Firmeninterne Chats, Kundenchats für Ihre Webseite und Apps, Projektchats sowie Kunden- und Partnerforen (intern und öffentlich). KI-Bots für automatisierte Kommunikation.",
+          "title": "Firmenchat",
+          "description": "Chat für Ihr Team und Ihre Projekte, auf Wunsch auch für den Kontakt mit Kunden auf der Website oder in der App.",
           "icon": "chat"
         },
         {
-          "title": "E-Mail & Marketing",
-          "description": "E-Mail Clients und Server, Massenmails, Social-Marketing-Tools und Link-Tracker. Sehen Sie, wer und wie auf Ihre Marketingaktionen reagiert. Marketing-Automatisierungen wie Reaktivierungs-E-Mails und Gutscheinaktionen.",
-          "icon": "email"
-        },
-        {
-          "title": "Video, Webinare & Lernen",
-          "description": "Videomeetings, Webinar-Tools, Umfrage-Tools und eine integrierte E-Lernplattform. Alles für den digitalen Wissensaustausch in Ihrem Unternehmen.",
+          "title": "Videomeetings",
+          "description": "Besprechungen und Webinare per Video, mit dem eigenen Team ebenso wie mit Kunden.",
           "icon": "video"
         },
         {
-          "title": "CRM, Support & Vertrieb",
-          "description": "Integriertes CRM-System, Ticketsysteme für Ihre Kunden und Ihren Support, Terminbuchungssoftware sowie ein vollständiges Shopsystem. Alles vernetzt in einer Plattform.",
+          "title": "E-Mail mit eigener Domain",
+          "description": "Wir richten E-Mail unter Ihrer Domain ein, einschließlich SPF, DKIM und DMARC. So erkennen andere Mailserver, dass Ihre Nachrichten wirklich von Ihnen stammen.",
+          "icon": "email"
+        },
+        {
+          "title": "Postfach-Umzug",
+          "description": "Sie wechseln den Mail-Anbieter? Wir übertragen Ihre Postfächer per IMAP und planen die Umstellung der Domain mit Ihnen.",
+          "icon": "server"
+        },
+        {
+          "title": "Support & Tickets",
+          "description": "Anfragen werden zu Vorgängen mit Status, Zuständigkeit und Verlauf. Kommentare und Bildschirmfotos stehen direkt am Vorgang.",
           "icon": "crm"
         },
         {
-          "title": "Planung & Zusammenarbeit",
-          "description": "Planungs- und Personalplanungs-Tools, Aufgaben- und Projektverwaltung mit Kunden- und Partnerchats sowie Funktionen zum gemeinsamen Arbeiten. Dazu eine Wissensdatenbank (Wiki) für Ihr Unternehmen.",
+          "title": "Feedback-Portale",
+          "description": "Ihre Nutzer melden Fehler und Wünsche an einer zentralen Stelle statt in verstreuten E-Mails und Chats.",
+          "icon": "chat"
+        },
+        {
+          "title": "Statusseiten",
+          "description": "Eine Statusseite zeigt, ob Ihre Dienste laufen, auf Wunsch unter Ihrer eigenen Domain. Dahinter prüft eine automatische Überwachung Websites, Server und Zertifikate.",
+          "icon": "sensor"
+        },
+        {
+          "title": "KI-Assistenten",
+          "description": "Wir verbinden Ihre Anwendungen über das offene Protokoll MCP mit KI-Assistenten wie Claude oder ChatGPT. Was der Assistent lesen und ändern darf, legen Sie fest.",
           "icon": "automation"
         }
       ],
-      "portfolio": [
-        "DSL", "VoIP (Voice over IP)", "Firmeninterne Chats", "E-Mail Clients und Server",
-        "Terminbuchungssoftware", "Massenmails", "Firmenchats für Kunden", "Ticketsysteme",
-        "Videomeetings", "Webinar-Tools", "Umfragen-Tools", "Planungstools",
-        "Personalplanungs-Tool", "Wissensdatenbank (Wiki)", "E-Lernplattform", "CRM-System",
-        "Social-Marketing-Tools", "Link-Tracker", "Marketing-Automatisierungen", "Shopsystem",
-        "Kunden- und Partnerforen", "Chats für Apps", "KI-Bots", "Kundenchats für Webseiten",
-        "Webseitenaufbau", "Projektchats", "Aufgaben- und Projektverwaltung"
-      ],
-      "portfolioNote": "Und vieles mehr – gerne auch individuelle oder Branchenlösungen. Sprechen Sie uns an!",
-      "benefits": ["Alle Kanäle aus einer Hand", "Interne & externe Kommunikation", "KI-gestützte Automatisierung", "Individuelle Branchenlösungen"],
+      "portfolio": ["DSL-Anschlüsse", "VoIP-Telefonanlagen", "Firmenchat", "Kundenchat für Website und App", "Videomeetings", "Webinare", "E-Mail mit eigener Domain", "SPF, DKIM und DMARC", "E-Mail-Versand aus Anwendungen", "Postfach-Umzug per IMAP", "Ticketsysteme", "Feedback-Portale", "Statusseiten mit eigener Domain", "Kontaktformulare", "KI-Assistenten über MCP anbinden"],
+      "benefits": ["Eigene Domain statt Sammeladresse", "Anfragen an einem Ort", "Störungen offen kommuniziert", "KI mit klaren Rechten"],
+      "portfolioNote": "Ihr Vorhaben ist nicht dabei? Sprechen Sie uns an.",
       "learnMore": "Mehr erfahren"
     },
     "security": {
       "title": "IT-Sicherheit",
-      "description": "Haftungsabsicherung trifft IT-Sicherheit – unser Rundum-Sorglos-Paket für Ihr Unternehmen.",
-      "features": ["Haftungsabsicherung", "DSGVO-Server", "Verschlüsselung", "MFA", "Sicherheitsschulungen", "Sicherheitskonzepte"],
-      "pageDescription": "IT-Sicherheitslösungen von Astoria Systems: Haftungsabsicherung, DSGVO-konforme Server, Verschlüsselung, MFA, sichere Cloud-Lösungen und Sicherheitsschulungen.",
-      "intro": "Durch unser einzigartiges Konzept der Kombination von Haftungsabsicherung und IT-Sicherheitsstruktur können wir Ihnen ein klar strukturiertes Rundum-Sorglos-Paket anbieten. Sie konzentrieren sich auf Ihr Geschäft – wir kümmern uns um Ihre IT-Sicherheit.",
+      "description": "Sichere Anmeldung, Verschlüsselung, gehärtete Systeme und auf Wunsch die Übernahme der IT-Haftung.",
+      "features": ["OT-Security", "Sichere Anmeldung", "Verschlüsselung", "Härtung", "IT-Haftung", "Online-Schulungen", "Sicherheitskonzepte"],
+      "pageDescription": "IT-Sicherheit von Astoria Systems: sichere Anmeldung, Verschlüsselung, Härtung, Monitoring, Online-Schulungen, Sicherheitskonzepte und Übernahme der IT-Haftung.",
+      "intro": "Sicherheit funktioniert am besten, wenn sie von Anfang an dazugehört. Wir planen sie in jede Anwendung ein, härten bestehende Systeme und behalten sie im Blick.",
       "detailSections": [
         {
-          "title": "Haftungsabsicherung",
-          "description": "Auslagerung der IT-Sicherheitshaftung – wir übernehmen die Verantwortung für Ihre IT-Sicherheit und minimieren Ihr unternehmerisches Risiko durch professionelle Absicherung.",
-          "icon": "encryption"
-        },
-        {
-          "title": "Sichere Serverlösungen",
-          "description": "Verschlüsselte DSGVO-konforme Serverlösungen und sichere Cloud-Lösungen. Ihre Daten sind auf zertifizierten Servern innerhalb der EU gespeichert und vollständig geschützt.",
+          "title": "OT-Security für Produktion",
+          "description": "Steuerungen, Anlagen und Produktionsnetze: Bestandsaufnahme, Zonen nach IEC 62443, sichere Fernwartung und Überwachung, ohne die Produktion auszubremsen.",
           "icon": "server"
         },
         {
-          "title": "Authentifizierung & Passwörter",
-          "description": "Mehrfaktor-Authentifizierung und sichere Passwortverwaltung für Ihr gesamtes Unternehmen. Maximale Zugangssicherheit über alle Systeme hinweg.",
+          "title": "Sichere Anmeldung",
+          "description": "Zwei-Faktor-Anmeldung, Einmal-Links und klar abgegrenzte Rollen. Jede Person sieht nur, was sie für ihre Arbeit braucht.",
           "icon": "mfa"
         },
         {
-          "title": "Sichere Kommunikation",
-          "description": "Sichere E-Mail-Kommunikation und sichere Telekommunikation. Verschlüsselte Kanäle für alle internen und externen Kommunikationswege.",
-          "icon": "email"
+          "title": "Verschlüsselung",
+          "description": "Verschlüsselte Übertragung, verschlüsselte Datenbanken auf dem Gerät und verschlüsselte Dateiablage. Welche Stufe passt, richtet sich nach Ihren Daten.",
+          "icon": "encryption"
+        },
+        {
+          "title": "Zugangsdaten & Geheimnisse",
+          "description": "Passwörter, Schlüssel und Tokens gehören nicht in Quelltext oder Tabellen. Wir verwalten sie zentral und geben jedem Dienst nur die Rechte, die er braucht.",
+          "icon": "password"
+        },
+        {
+          "title": "Härtung & Netzsegmentierung",
+          "description": "Wir härten Server, trennen Netze und regeln Übergänge, auch zwischen Büro-IT und Produktion.",
+          "icon": "server"
         },
         {
           "title": "Sichere Schnittstellen",
-          "description": "Sichere API-Schnittstellen und WebHook-Konzepte. Sichere Verknüpfung zwischen CRM, Webanwendungen und Mobile Apps.",
+          "description": "APIs und Webhooks mit Signaturprüfung, begrenzten Rechten und nachvollziehbaren Protokollen.",
           "icon": "api"
         },
         {
-          "title": "Schulungen & Konzepte",
-          "description": "Sicherheitsschulungen für Mitarbeiter (online) und Entwicklung individueller Sicherheitskonzepte. Sichere CRM-Systeme für Ihr Unternehmen.",
+          "title": "Sicherheitskonzepte",
+          "description": "Wir untersuchen, wo Ihre Systeme angreifbar sind, und legen mit Ihnen fest, was zuerst zu tun ist.",
           "icon": "training"
+        },
+        {
+          "title": "Übernahme der IT-Haftung",
+          "description": "Auf Wunsch übernehmen wir die Haftung für Ihre IT-Sicherheit. Den Umfang legen wir im Vertrag fest.",
+          "icon": "encryption"
+        },
+        {
+          "title": "Online-Schulungen",
+          "description": "Ihr Team lernt online, Phishing und andere Angriffe zu erkennen und mit Daten sicher umzugehen.",
+          "icon": "training"
+        },
+        {
+          "title": "Monitoring & Reaktion",
+          "description": "Wir überwachen Ihre Systeme, gehen Auffälligkeiten nach und helfen bei der Wiederherstellung.",
+          "icon": "sensor"
         }
       ],
-      "portfolio": [
-        "Auslagerung der IT-Sicherheitshaftung", "Verschlüsselte DSGVO-konforme Serverlösungen",
-        "Sichere Passwortverwaltung", "Sichere E-Mail-Kommunikation",
-        "Mehrfaktor-Authentifizierung", "Sichere Cloud-Lösungen",
-        "Sichere API-Schnittstellen", "Sichere WebHook-Konzepte",
-        "Sichere Verknüpfung CRM, Web & Mobile Apps", "Sichere CRM-Systeme",
-        "Sichere Telekommunikation", "Sicherheitsschulungen für Mitarbeiter (online)",
-        "Entwicklung von Sicherheitskonzepten"
-      ],
-      "portfolioNote": "Und vieles mehr – gerne auch individuelle oder Branchenlösungen. Sprechen Sie uns an!",
-      "benefits": ["Rundum-Sorglos-Paket", "Haftungsabsicherung inklusive", "DSGVO-Compliance", "Individuelle Sicherheitskonzepte"],
+      "portfolio": ["Zwei-Faktor-Anmeldung", "Rollen und Rechte", "Verschlüsselte Datenbanken", "Verschlüsselte Dateiablage", "Zentrale Verwaltung von Zugangsdaten", "Server-Härtung", "Netzsegmentierung", "Sichere API-Schnittstellen", "Signierte Webhooks", "Monitoring", "Bedrohungsanalysen", "Sicherheitskonzepte", "Übernahme der IT-Haftung", "Online-Schulungen", "Unterstützung bei Vorfällen"],
+      "benefits": ["Von Anfang an mitgeplant", "Klare Rollen und Rechte", "Datenschutz mitgedacht", "Büro-IT und Produktion"],
+      "portfolioNote": "Ihr Vorhaben ist nicht dabei? Sprechen Sie uns an.",
       "learnMore": "Mehr erfahren"
     },
     "infrastructure": {
-      "title": "Digitale Infrastruktur",
-      "description": "Individuelle oder branchenspezifische digitale Umgebungen, die mit Ihrem Unternehmen wachsen – inklusive KI und Automatisierung.",
-      "features": ["CRM-Lösung", "Buchhaltung & DATEV", "Mitarbeiterverwaltung", "IoT-Lösungen", "Branchenlösungen", "KI & Automatisierung"],
-      "pageDescription": "Digitale Infrastrukturlösungen von Astoria Systems: CRM, Buchhaltung mit DATEV, Mitarbeiterverwaltung, IoT, Kassensysteme, Branchenlösungen und vieles mehr.",
-      "intro": "KI und Automatisierung ist in aller Munde – wollen Sie dabei sein? Es geht nicht mehr um die Frage, ob man KI-Bots, -Teams oder Automatisierungen nutzt, es geht nur noch um die Frage, wie und ab wann. Wir bieten Ihnen eine individuelle oder branchenspezifische digitale Umgebung, die mit Ihrem Unternehmen wachsen kann.",
+      "title": "Websites, Portale & Hosting",
+      "description": "Schnelle Websites, Kundenportale für Ihre Abläufe und der Betrieb dahinter, mit Astoria Studio.",
+      "features": ["Websites", "Kundenportale", "Hosting & Betrieb", "24/7-Support", "Buchhaltung & DATEV", "Kassensysteme"],
+      "pageDescription": "Websites, Kundenportale und Hosting von Astoria Systems: Astoria Studio, Domains, Betrieb mit 24/7-Support, Buchhaltung mit DATEV-Export, Kassensysteme und Virtualisierung mit Proxmox.",
+      "intro": "Ihre Website, Ihr Kundenportal und die Server dahinter kommen bei uns aus einer Hand. Mit Astoria Studio pflegen Sie Ihre Website selbst: Sie beschreiben Ihrem KI-Assistenten in eigenen Worten, was sich ändern soll, prüfen das Ergebnis auf einer Testseite und geben es frei.",
       "detailSections": [
         {
-          "title": "CRM & Vertrieb",
-          "description": "Integrierte CRM-Lösung (Kundenverwaltung), Webseiten-Lösung, Angebots-, Verkaufs- und Rechnungsverwaltung inkl. E-Rechnung und Mahnverfahren. Alles in einer Plattform.",
+          "title": "Websites mit Astoria Studio",
+          "description": "Schnelle Websites, die Sie mit Ihrem eigenen KI-Assistenten pflegen. Online geht eine Änderung erst, wenn Sie sie freigeben.",
+          "icon": "cloud"
+        },
+        {
+          "title": "Kundenportale",
+          "description": "Portale für Kundenbereiche, Aufträge oder interne Abläufe, mit Anmeldung, Benutzerverwaltung, Dateien und E-Mail-Benachrichtigungen.",
           "icon": "crm"
         },
         {
-          "title": "Buchhaltung & Finanzen",
-          "description": "Integrierte Buchhaltungslösung mit DATEV-Export für den Steuerberater und Zugangsregelung für den Wirtschaftsprüfer. Integriertes Kassensystem für Gastronomie, Einzelhandel und Großhandel sowie integrierte Bezahlsysteme.",
+          "title": "Domains & DNS",
+          "description": "Wir verbinden Ihre vorhandene Domain mit der neuen Website, übernehmen die DNS-Einträge und begleiten die Umstellung.",
+          "icon": "api"
+        },
+        {
+          "title": "Hosting & Betrieb",
+          "description": "Wir richten Server ein, spielen Updates ein und liefern neue Versionen automatisch aus. Kundenportale laufen auf Servern in der EU.",
+          "icon": "server"
+        },
+        {
+          "title": "Monitoring",
+          "description": "Automatische Prüfungen für Websites, Server und Zertifikate melden Störungen, damit wir schnell reagieren können.",
+          "icon": "sensor"
+        },
+        {
+          "title": "Virtualisierung mit Proxmox",
+          "description": "Planung, Betrieb und Rettung von Proxmox-Umgebungen, mit Ceph oder LINSTOR als Speicher und auf Wunsch als Umzug von VMware oder Hyper-V.",
+          "icon": "database"
+        },
+        {
+          "title": "Buchhaltung mit DATEV",
+          "description": "Digitale Buchhaltung und Rechnungen mit DATEV-Export für Ihre Steuerberatung.",
           "icon": "accounting"
         },
         {
-          "title": "Mitarbeiterverwaltung",
-          "description": "Urlaubs- und Abwesenheitsverwaltung, Schicht- und Einsatzverwaltung, Mitarbeitervertragsverwaltung. Digitale Signaturen für wirklich papierloses Arbeiten.",
-          "icon": "hr"
+          "title": "Kassensysteme",
+          "description": "Kassen für Einzelhandel und Gastronomie, verbunden mit Ihrer Buchhaltung.",
+          "icon": "erp"
         },
         {
-          "title": "Kommunikation & Marketing",
-          "description": "Firmeninterne Kommunikationsplattform, externe Kommunikation aus einer Hand, Kalenderfunktionen mit Buchungssystem, Social-Media-Marketing, Marketingautomatisierung und Veranstaltungsplanung mit Kartenverkauf.",
-          "icon": "chat"
-        },
-        {
-          "title": "Produktion & Logistik",
-          "description": "IoT-Lösungen für Fertigungsstraßen, Werkstatt-Tool, Qualitätskontrolle, Lagerverwaltung mit Automatisierung, Barcodeverwaltung und Dropshipping mit Anbindung an Amazon.",
-          "icon": "iot"
-        },
-        {
-          "title": "Wissen & Support",
-          "description": "Wissensdatenbank (Handbücher) intern und extern, E-Learningplattform, Kundendienst- und Ticketsystem sowie Aufgaben- und Projektverwaltung.",
-          "icon": "training"
+          "title": "24/7-Support",
+          "description": "Wenn Ihre Systeme rund um die Uhr laufen müssen, sind wir auch rund um die Uhr erreichbar.",
+          "icon": "phone"
         }
       ],
-      "portfolio": [
-        "Integrierte CRM-Lösung", "Integrierte Webseiten-Lösung",
-        "Buchhaltung mit DATEV-Export", "Mitarbeiterverwaltung",
-        "Urlaubs- und Abwesenheitsverwaltung", "Schicht- und Einsatzverwaltung",
-        "IoT-Lösungen für Fertigungsstraßen", "Aufgaben- und Projektverwaltung",
-        "Wissensdatenbank (Wiki)", "Firmeninterne Kommunikationsplattform",
-        "Kalenderfunktionen mit Buchungssystem", "Angebots- und Rechnungsverwaltung (inkl. E-Rechnung)",
-        "Kassensystem für Gastronomie und Handel", "Integrierte Bezahlsysteme",
-        "Digitale Signaturen", "Kundendienst- und Ticketsystem",
-        "E-Learningplattform", "Veranstaltungsplanung mit Kartenverkauf",
-        "Social-Media-Marketing", "Marketingautomatisierung",
-        "Fertigungsstraßen-Verwaltung", "Werkstatt-Tool",
-        "Qualitätskontrolle", "Lagerverwaltung",
-        "Barcodeverwaltung", "Dropshipping mit Amazon-Anbindung"
-      ],
-      "industrySolutions": {
-        "title": "Fertige Branchenlösungen",
-        "categories": [
-          {
-            "name": "Ausbildung & Schulung",
-            "icon": "training",
-            "items": ["DIY-Workshops & Ateliers", "Fahrschulen", "E-Learning-Plattformen", "Studentenvereinigungen"]
-          },
-          {
-            "name": "Einzelhandel & E-Commerce",
-            "icon": "industry",
-            "items": ["Agrarbedarf", "Kfz-Ersatzteile", "Buchläden", "Kleidergeschäfte", "Kosmetik", "Dropshipping", "Elektronik", "Floristen", "Lebensmittel", "Möbelhäuser", "Baumärkte", "Spielwaren", "Vinotheken"]
-          },
-          {
-            "name": "Essen & Getränke",
-            "icon": "industry",
-            "items": ["Bäckereien", "Bars & Kneipen", "Getränkehändler", "Konditoreien", "Catering", "Fast-Food", "Foodtrucks", "Fine Dining", "Takeaway"]
-          },
-          {
-            "name": "Fertigung & Lieferkette",
-            "icon": "iot",
-            "items": ["Externe Logistik", "Holzverarbeitung", "Firmengeschenke & Merchandising", "Individuelle Möbel", "Metallbau", "Mikrobrauereien", "Textilfertigung", "Weinbau"]
-          },
-          {
-            "name": "Gastgewerbe & Tourismus",
-            "icon": "industry",
-            "items": ["Bowlingbahnen & Freizeitzentren", "Campingplätze", "Escape-Rooms", "Gästehäuser & B&Bs", "Geführte Touren", "Ferienwohnungen", "Hotels & Resorts", "Nachtclubs", "Outdoor-Aktivitäten", "Spa & Wellness", "Yoga & Pilates"]
-          },
-          {
-            "name": "Gesundheit & Wellness",
-            "icon": "hr",
-            "items": ["Kletterhallen", "Optiker", "Fitnessstudios", "Friseursalons", "Personal Trainer", "Apotheken", "Tierarztpraxen", "Therapeutische Praxen"]
-          },
-          {
-            "name": "Handwerk & Dienstleistungen",
-            "icon": "industry",
-            "items": ["Fahrrad-Leasing & Werkstätten", "Reinigungsdienste", "Elektriker", "Gartenarbeit & Landschaftspflege", "Handwerksdienstleistungen", "Schuhmacher", "Vermessung & Kartierung"]
-          },
-          {
-            "name": "Immobilien & Bauwesen",
-            "icon": "industry",
-            "items": ["Architekturbüros", "Eigentümergemeinschaften", "Bauunternehmer", "HLK-Dienstleistungen", "Immobilien & Vermietung", "Maschinen- & Werkzeugvermietung", "Immobilienagenturen", "Solartechnik"]
-          },
-          {
-            "name": "Kultur & Kunst",
-            "icon": "industry",
-            "items": ["Kunsthandwerksläden", "Konzerthallen", "Galerien", "Bibliotheken", "Museen", "Fotostudios", "Tattoostudios", "Theater"]
-          },
-          {
-            "name": "Unternehmensdienstleistungen",
-            "icon": "erp",
-            "items": ["Steuerberater", "Werbeflächen", "Audit & Zertifizierung", "Energiehandel", "Umweltdienstleister", "Recruiting", "Anwaltskanzleien", "IT-Support", "Marketingagenturen"]
-          },
-          {
-            "name": "Veranstaltungen & Vereine",
-            "icon": "industry",
-            "items": ["Coworking-Spaces", "Event-Management", "Mitgliedsvereine", "Gemeinnützige Organisationen", "Sportveranstaltungen", "Sportclubs", "Sommerlager", "Hochzeitsplaner"]
-          }
-        ]
-      },
-      "portfolioNote": "Und vieles mehr – gerne auch individuelle oder Branchenlösungen. Sprechen Sie uns an!",
-      "benefits": ["Wächst mit Ihrem Unternehmen", "KI & Automatisierung integriert", "Fertige Branchenlösungen", "Alles aus einer Hand"],
+      "portfolio": ["Websites mit Astoria Studio", "Erneuerung bestehender Websites", "Kundenportale", "Auftrags- und Freigabeabläufe", "Domains und DNS", "Server-Hosting in der EU", "Automatische Auslieferung neuer Versionen", "Monitoring", "Proxmox-Cluster", "Umzug von VMware und Hyper-V", "Ceph und LINSTOR", "Notfall-Wiederherstellung", "Buchhaltung mit DATEV-Export", "Kassensysteme", "24/7-Support"],
+      "benefits": ["Website selbst pflegen", "Online erst nach Ihrer Freigabe", "Bestehende Domain behalten", "Entwicklung und Betrieb aus einer Hand"],
+      "portfolioNote": "Ihr Vorhaben ist nicht dabei? Sprechen Sie uns an.",
       "learnMore": "Mehr erfahren"
     },
     "development": {
       "title": "Software & App-Entwicklung",
-      "description": "Maßgeschneiderte Software- und App-Lösungen mit CRM-Integration, Sensor-Anbindung und Hardware-Zugriff.",
-      "features": ["CRM-Integration", "Externe Geräte", "Sensoren & Kameras", "Datenbanken", "Mobile Apps", "Individuelle Lösungen"],
-      "pageDescription": "Individuelle Softwareentwicklung von Astoria Systems: Maßgeschneiderte Software und Apps mit CRM-Integration, Sensor-Anbindung, Datenbank-Lösungen und mehr.",
-      "intro": "Sie brauchen eine individuelle Software- oder App-Lösung? Kein Problem! Wir entwickeln Software- und App-Lösungen, die direkt mit Ihrem CRM interagieren, auf externe Geräte zugreifen und interne Sensoren wie Bewegungssensoren, Kameras oder LIDAR nutzen.",
+      "description": "Individuelle Software und Apps für iOS, Android, Windows, macOS und Linux, bis hin zu 3D-Raumscans per LiDAR.",
+      "features": ["Mobile Apps", "Desktop-Software", "Webanwendungen", "LiDAR & 3D", "GPS & Karten", "Schnittstellen"],
+      "pageDescription": "Individuelle Softwareentwicklung von Astoria Systems: Apps für iOS und Android, Desktop-Software, Webanwendungen, LiDAR- und 3D-Scans, GPS und Karten sowie Schnittstellen.",
+      "intro": "Wenn es für Ihre Aufgabe keine passende Software gibt, entwickeln wir sie. Wir bauen Apps, die auch ohne Netz funktionieren, werten Sensoren wie LiDAR und GPS aus und verbinden neue Anwendungen mit Ihren vorhandenen Systemen.",
       "detailSections": [
         {
-          "title": "CRM-Integration",
-          "description": "Software- und App-Lösungen, die direkt mit Ihrer CRM-Lösung interagieren. Nahtloser Datenaustausch und einheitliche Kundensicht über alle Kanäle.",
-          "icon": "crm"
-        },
-        {
-          "title": "Externe Geräte",
-          "description": "Anwendungen, die auf externe Geräte zugreifen und diese steuern. Verbinden Sie Hardware und Software zu einer leistungsfähigen Gesamtlösung.",
+          "title": "Mobile Apps",
+          "description": "Apps für iPhone, iPad und Android, von der ersten Idee bis zur Veröffentlichung in App Store und Google Play.",
           "icon": "mobile"
         },
         {
-          "title": "Sensoren & Kameras",
-          "description": "Nutzung interner Sensoren wie Bewegungssensoren, Kameras oder LIDAR. Wir verbinden die physische mit der digitalen Welt.",
+          "title": "Desktop-Software",
+          "description": "Programme für Windows, macOS und Linux aus einer gemeinsamen Codebasis, mit lokaler und verschlüsselter Datenhaltung.",
+          "icon": "custom"
+        },
+        {
+          "title": "LiDAR & 3D-Scans",
+          "description": "Räume mit dem iPhone erfassen und daraus Flächen und Grundrisse ableiten. Unsere App mkmScan zeigt, wie das in der Praxis aussieht.",
           "icon": "sensor"
         },
         {
-          "title": "Datenbank-Anwendungen",
-          "description": "Leistungsfähige Datenbank-Lösungen für große Datenmengen. Optimierte Abfragen, sichere Speicherung und intuitive Verwaltungsoberflächen.",
+          "title": "GPS & Karten",
+          "description": "Strecken aufzeichnen, auf Karten darstellen und auswerten, auch wenn die App im Hintergrund läuft.",
+          "icon": "iot"
+        },
+        {
+          "title": "Offline & Synchronisierung",
+          "description": "Apps, die ohne Verbindung weiterarbeiten und ihre Daten später abgleichen.",
           "icon": "database"
         },
         {
-          "title": "Mobile Apps",
-          "description": "Native und Cross-Platform Apps für iOS und Android. Intuitive Benutzeroberflächen, Offline-Funktionalität und Push-Benachrichtigungen.",
-          "icon": "mobile"
-        },
-        {
-          "title": "API-Entwicklung",
-          "description": "RESTful und GraphQL APIs für die Vernetzung Ihrer Systeme. Dokumentierte Schnittstellen, Versionierung und automatisierte Tests.",
+          "title": "Webanwendungen & Schnittstellen",
+          "description": "Webanwendungen für Ihre Abläufe und APIs, die sie mit vorhandenen Systemen wie Ihrem CRM verbinden.",
           "icon": "api"
         }
       ],
-      "portfolio": [
-        "Software mit CRM-Integration", "Zugriff auf externe Geräte",
-        "Bewegungssensoren-Anbindung", "Kamera-Integration",
-        "LIDAR-Anbindung", "Datenbank-Anwendungen",
-        "Mobile Apps (iOS & Android)", "API-Entwicklung"
-      ],
-      "portfolioNote": "Und vieles mehr – gerne auch individuelle oder Branchenlösungen. Sprechen Sie uns an!",
-      "benefits": ["Passgenaue Lösungen", "CRM-integriert", "Hardware-Anbindung", "Individuelle Branchenlösungen"],
+      "portfolio": ["Mobile Apps (iOS & Android)", "Desktop-Software (Windows, macOS, Linux)", "Webanwendungen", "LiDAR- und 3D-Raumscans", "Wohnflächen und Grundrisse", "GPS-Aufzeichnung und Karten", "Offline-Apps mit Synchronisierung", "Lokale verschlüsselte Datenbanken", "API-Entwicklung", "Anbindung vorhandener CRM-Systeme", "IoT und Sensorik", "Veröffentlichung im App Store und bei Google Play"],
+      "benefits": ["Passend zu Ihrer Aufgabe", "Mobil, Desktop und Web", "Funktioniert auch offline", "Bis zur Veröffentlichung begleitet"],
+      "portfolioNote": "Ihr Vorhaben ist nicht dabei? Sprechen Sie uns an.",
       "learnMore": "Mehr erfahren"
     }
   },
   "stats": {
-    "title": "Zahlen, die überzeugen",
-    "crmApps": {
-      "value": "40+",
-      "label": "Integrierte CRM Apps"
+    "title": "Astoria Systems auf einen Blick",
+    "platforms": {
+      "value": "5",
+      "label": "Plattformen: iOS, Android, Windows, macOS und Linux"
     },
-    "availability": {
-      "value": "98%",
-      "label": "Erreichbarkeit"
+    "scans": {
+      "value": "3D",
+      "label": "Raumscans per LiDAR mit dem iPhone"
     },
-    "liability": {
-      "value": "0 €",
-      "label": "IT-Sicherheit-Haftung"
+    "hosting": {
+      "value": "EU",
+      "label": "Serverstandort unserer Kundenportale"
     },
-    "users": {
-      "value": "∞",
-      "label": "Registrierte Nutzer"
-    },
-    "retention": {
-      "value": "90%",
-      "label": "Kundenbindung"
-    },
-    "productivity": {
-      "value": "3x",
-      "label": "Produktivitätssteigerung"
+    "team": {
+      "value": "Ein",
+      "label": "Team für Entwicklung und Betrieb"
     }
   },
   "partners": {
@@ -336,7 +283,7 @@
     "title": "Über Astoria Systems",
     "subtitle": "Das ultimative Erlebnis der Vernetzung",
     "description": "Innovation setzt Möglichkeiten in die Tat um. Unser Team aus Spezialisten in IT, Vertrieb, Sicherheitsberatung, Maschinenbau und Architektur vereint sich zu einem ganzheitlichen Unternehmen.",
-    "founded": "Gegründet 2021, 2025 neu aufgestellt mit neuem Team, neuen Konzepten und starken Connections – als kollektives Unternehmen, das individuelle Spezialisten zu einer leistungsfähigen Einheit verbindet.",
+    "founded": "Gegründet 2021. Wir verbinden Spezialisten aus unterschiedlichen Fachgebieten zu einem leistungsfähigen Team.",
     "cta": "Mehr erfahren",
     "pageTitle": "Über uns",
     "pageDescription": "Lernen Sie Astoria Systems kennen - ein Team aus diversen Spezialisten, das IT-Expertise mit Unternehmensberatung, Sicherheit und Ingenieurwesen kombiniert.",
@@ -346,10 +293,22 @@
     "teamText": "Unser Team vereint Experten aus verschiedenen Disziplinen: IT-Spezialisten, Vertriebserfahrene, Unternehmens- und Startup-Berater, Sicherheitsberater, technische Zeichner, Maschinenbauer, Architekten und Organisationsspezialisten.",
     "valuesTitle": "Unsere Werte",
     "values": [
-      { "title": "Innovation", "description": "Stets auf der Suche nach besseren Lösungen und neuen Möglichkeiten." },
-      { "title": "Zuverlässigkeit", "description": "98%+ Erreichbarkeit und beständige Qualität in allem was wir tun." },
-      { "title": "Sicherheit", "description": "Datenschutz und IT-Sicherheit stehen an erster Stelle." },
-      { "title": "Partnerschaft", "description": "Langfristige Beziehungen auf Augenhöhe mit unseren Kunden." }
+      {
+        "title": "Innovation",
+        "description": "Stets auf der Suche nach besseren Lösungen und neuen Möglichkeiten."
+      },
+      {
+        "title": "Zuverlässigkeit",
+        "description": "Wir betreiben, was wir bauen, und bleiben auch nach dem Start ansprechbar."
+      },
+      {
+        "title": "Sicherheit",
+        "description": "Datenschutz und IT-Sicherheit stehen an erster Stelle."
+      },
+      {
+        "title": "Partnerschaft",
+        "description": "Langfristige Beziehungen auf Augenhöhe mit unseren Kunden."
+      }
     ]
   },
   "cta": {
@@ -361,7 +320,7 @@
     "title": "Kontakt",
     "subtitle": "Wir freuen uns auf Ihre Anfrage",
     "pageTitle": "Kontakt aufnehmen",
-    "pageDescription": "Kontaktieren Sie Astoria Systems GmbH für innovative Softwarelösungen. Wir beraten Sie gerne zu Kommunikation, IT-Sicherheit und digitaler Infrastruktur.",
+    "pageDescription": "Kontaktieren Sie die Astoria Systems GmbH. Wir beraten Sie zu Websites, Kundenportalen, individueller Software, Apps und IT-Sicherheit.",
     "form": {
       "name": "Ihr Name",
       "email": "Ihre E-Mail",
@@ -386,7 +345,7 @@
     "title": "Preise",
     "subtitle": "Transparente Pakete für jede Unternehmensgröße",
     "pageTitle": "Unsere Preise",
-    "pageDescription": "Flexible Preispläne von Astoria Systems für Kommunikation, IT-Sicherheit, digitale Infrastruktur und Softwareentwicklung.",
+    "pageDescription": "Pakete von Astoria Systems für Websites, Kundenportale, individuelle Software und IT-Sicherheit. Preise auf Anfrage.",
     "monthly": "monatlich",
     "getStarted": "Jetzt starten",
     "contactUs": "Kontaktieren Sie uns",
@@ -395,19 +354,19 @@
       "name": "Starter",
       "price": "Auf Anfrage",
       "description": "Ideal für kleine Unternehmen und Startups",
-      "features": ["Grundlegende Kommunikation", "E-Mail & Chat", "Basis IT-Sicherheit", "Cloud-Hosting", "Standard Support"]
+      "features": ["Website mit Astoria Studio", "Eigene Domain", "Testseite für Änderungen", "Hosting und Betrieb", "Support per E-Mail und Telefon"]
     },
     "professional": {
       "name": "Professional",
       "price": "Auf Anfrage",
       "description": "Für wachsende Unternehmen mit höheren Anforderungen",
-      "features": ["Erweiterte Kommunikation", "VoIP & Videokonferenzen", "Erweiterte IT-Sicherheit", "CRM-Integration", "ERP-Grundfunktionen", "Prioritäts-Support"]
+      "features": ["Alles aus Starter", "Kundenportal mit Anmeldung", "Zwei-Faktor-Anmeldung", "Telefonie, Chat und Videomeetings", "E-Mail mit eigener Domain", "Anbindung vorhandener Systeme", "Monitoring"]
     },
     "enterprise": {
       "name": "Enterprise",
       "price": "Individuell",
       "description": "Maßgeschneiderte Lösungen für große Unternehmen",
-      "features": ["Vollständige Kommunikationssuite", "Maximale IT-Sicherheit", "Vollständiges ERP-System", "Individuelle Softwareentwicklung", "IoT-Integration", "Dedizierter Account Manager", "24/7 Premium Support"]
+      "features": ["Individuelle Software und Apps", "iOS, Android, Desktop und Web", "LiDAR, GPS und IoT", "Sicherheitskonzept und Härtung", "Proxmox und eigene Infrastruktur", "Betrieb nach Vereinbarung", "24/7-Support"]
     }
   },
   "help": {
@@ -419,10 +378,22 @@
     "supportTitle": "Direkter Support",
     "supportText": "Unser Support-Team steht Ihnen bei Fragen und Problemen zur Verfügung.",
     "questions": [
-      { "q": "Wie kann ich den Kunden-Login erreichen?", "a": "Sie können sich über odoo.astoria.systems in Ihr Kundenportal einloggen." },
-      { "q": "Welche Support-Kanäle stehen zur Verfügung?", "a": "Sie erreichen uns per Telefon, E-Mail und über unser Kontaktformular. Für schnelle Hilfe steht auch QuickSupport bereit." },
-      { "q": "Gibt es eine kostenlose Testphase?", "a": "Ja, wir bieten eine individuelle Beratung und Demonstration unserer Lösungen an. Kontaktieren Sie uns für weitere Details." },
-      { "q": "Wie werden meine Daten geschützt?", "a": "Alle Daten werden auf DSGVO-konformen Servern in der EU gespeichert. Wir nutzen Ende-zu-Ende-Verschlüsselung und regelmäßige Sicherheitsaudits." }
+      {
+        "q": "Wie erreiche ich den Kunden-Login?",
+        "a": "Über studio.astoria.systems melden Sie sich in Ihrem Kundenbereich an."
+      },
+      {
+        "q": "Welche Support-Kanäle stehen zur Verfügung?",
+        "a": "Sie erreichen uns per Telefon, per E-Mail und über unser Kontaktformular."
+      },
+      {
+        "q": "Kann ich eine Lösung vorab ansehen?",
+        "a": "Ja, wir beraten Sie individuell und zeigen Ihnen unsere Lösungen. Sprechen Sie uns an."
+      },
+      {
+        "q": "Wie werden meine Daten geschützt?",
+        "a": "Wir übertragen Daten verschlüsselt, vergeben Zugriffsrechte sparsam und betreiben Kundenportale auf Servern in der EU. Welche weiteren Maßnahmen sinnvoll sind, legen wir je Projekt fest."
+      }
     ]
   },
   "jobs": {

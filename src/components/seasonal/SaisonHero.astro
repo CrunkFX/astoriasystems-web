@@ -1,0 +1,405 @@
+---
+/**
+ * Saisondeko im Hero für Silvester, Neujahr, Karneval, Ostern, Halloween, Sankt Martin und Nikolaus
+ * (Weihnachten hat WeihnachtenHero). Welches Thema gilt, entscheidet das Datum im Browser
+ * (BaseLayout setzt html.saison-<thema>). Nicht aktive Themen sind display:none, ihre Bilder
+ * werden wegen loading="lazy" gar nicht geladen.
+ *
+ * Interaktion (nicht bei „Bewegung reduzieren“):
+ *  - Die Illustrationen folgen leicht der Maus (Tiefe je Bild über data-tiefe).
+ *  - Überfahren oder Antippen: Laternen und Hängendes schwingen, Stehendes wackelt, Kürbisse leuchten.
+ *  - Klick oder Tippen in den Hero (nicht auf Links/Buttons): Effekt an der Stelle,
+ *    z. B. Feuerwerk an Silvester, Konfetti an Karneval, Fledermäuse an Halloween.
+ * Rein dekorativ (aria-hidden).
+ */
+type Art = 'schwingen' | 'wackeln' | 'leuchten';
+interface Ding { src: string; w: number; h: number; art: Art; f?: number; tiefe?: number }
+interface Thema { id: string; links: Ding; rechts: Ding; extra?: Ding }
+
+const b = (t: string, n: string) => `/images/saison/${t}/${n}.webp`;
+const themen: Thema[] = [
+  {
+    id: 'silvester',
+    links: { src: b('silvester', 'uhr'), w: 568, h: 651, art: 'wackeln', f: 0.85 },
+    rechts: { src: b('silvester', 'glaeser'), w: 627, h: 780, art: 'wackeln' },
+    extra: { src: b('silvester', 'raketen'), w: 271, h: 799, art: 'wackeln', f: 0.9, tiefe: 0.4 },
+  },
+  {
+    id: 'neujahr',
+    links: { src: b('neujahr', 'klee'), w: 505, h: 703, art: 'wackeln', f: 0.9 },
+    rechts: { src: b('neujahr', 'schwein'), w: 447, h: 696, art: 'wackeln', f: 0.9 },
+  },
+  {
+    id: 'karneval',
+    links: { src: b('karneval', 'kappe'), w: 800, h: 546, art: 'wackeln', f: 0.7 },
+    rechts: { src: b('karneval', 'maske'), w: 673, h: 575, art: 'wackeln', f: 0.72 },
+  },
+  {
+    id: 'halloween',
+    links: { src: b('halloween', 'laterne'), w: 363, h: 800, art: 'leuchten' },
+    rechts: { src: b('halloween', 'kuerbisse'), w: 638, h: 559, art: 'leuchten', f: 0.72 },
+  },
+  {
+    id: 'ostern',
+    links: { src: b('ostern', 'hase'), w: 383, h: 701, art: 'wackeln', f: 0.9 },
+    rechts: { src: b('ostern', 'nest'), w: 800, h: 462, art: 'wackeln', f: 0.62 },
+  },
+  {
+    id: 'martin',
+    links: { src: b('martin', 'laterne'), w: 680, h: 769, art: 'schwingen', f: 0.9 },
+    rechts: { src: b('martin', 'laternen'), w: 752, h: 564, art: 'leuchten', f: 0.7 },
+  },
+  {
+    id: 'nikolaus',
+    links: { src: b('nikolaus', 'mitra'), w: 550, h: 800, art: 'wackeln' },
+    rechts: { src: b('nikolaus', 'stiefel'), w: 528, h: 800, art: 'wackeln', f: 0.9 },
+  },
+];
+---
+
+<div class="saison-hero absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+  <canvas class="saison-effekt absolute inset-0 h-full w-full"></canvas>
+  {themen.map((t) => (
+    <div class={`saisondeko saison-${t.id}-deko absolute inset-0`}>
+      {(['links', 'rechts', 'extra'] as const).map((pos) => {
+        const d = t[pos];
+        return d && (
+          <div class={`ding ding-${pos}`} data-art={d.art} data-tiefe={d.tiefe ?? (pos === 'rechts' ? 1 : 0.8)} style={`--f:${d.f ?? 1}`}>
+            <img src={d.src} alt="" width={d.w} height={d.h} loading="lazy" decoding="async" draggable="false" />
+          </div>
+        );
+      })}
+    </div>
+  ))}
+</div>
+
+<style>
+  .ding {
+    position: absolute;
+    bottom: 0;
+    height: calc(var(--f, 1) * 9rem);
+    pointer-events: auto;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(var(--pr, 0deg));
+  }
+  .ding img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.25));
+    transition: filter 0.4s ease;
+  }
+  .ding-links { left: 0.25rem; }
+  .ding-rechts { right: 0.25rem; }
+  .ding-extra { display: none; }
+
+  @media (min-width: 768px) {
+    .ding { height: calc(var(--f, 1) * clamp(15rem, 36vh, 23rem)); }
+    .ding-links { left: clamp(1rem, 3vw, 3.5rem); }
+    .ding-rechts { right: clamp(1rem, 3vw, 3.5rem); }
+    .ding-extra { display: block; left: clamp(9rem, 17vw, 19rem); }
+  }
+  @media (min-width: 1200px) {
+    .ding { height: calc(var(--f, 1) * clamp(21rem, 38vh, 25rem)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .saison-effekt { display: none; }
+    .ding { transition: none; transform: none; }
+    .ding.bewegt img { animation: none; }
+  }
+</style>
+
+
+<style is:global>
+  /* Bewegung beim Überfahren oder Antippen */
+  :is(.ding, .weihnachtsdeko [data-art])[data-art='schwingen'] img { transform-origin: 50% 0; }
+  .ding[data-art='wackeln'] img, img[data-art='wackeln'] { transform-origin: 50% 100%; }
+  :is(.ding, .weihnachtsdeko [data-art]).bewegt[data-art='schwingen'] img { animation: schwingen 1.8s ease-out; }
+  :is(.ding.bewegt[data-art='wackeln'] img, img.bewegt[data-art='wackeln']) { animation: wackeln 0.9s ease-out; }
+  .ding.bewegt[data-art='leuchten'] img,
+  .ding[data-art='leuchten']:hover img {
+    filter: brightness(1.25) drop-shadow(0 0 22px rgb(255 190 90 / 0.65));
+  }
+  .ding[data-art='leuchten'].bewegt img { animation: wackeln 0.9s ease-out; transform-origin: 50% 100%; }
+  @keyframes schwingen {
+    0% { transform: rotate(0); }
+    20% { transform: rotate(7deg); }
+    40% { transform: rotate(-5deg); }
+    60% { transform: rotate(3deg); }
+    80% { transform: rotate(-1.5deg); }
+    100% { transform: rotate(0); }
+  }
+  @keyframes wackeln {
+    0% { transform: rotate(0) scale(1); }
+    25% { transform: rotate(-4deg) scale(1.04); }
+    50% { transform: rotate(3deg) scale(1.02); }
+    75% { transform: rotate(-1.5deg) scale(1.01); }
+    100% { transform: rotate(0) scale(1); }
+  }
+  /* Weihnachtsdeko folgt ebenfalls der Maus */
+  .weihnachtsdeko img[data-tiefe] {
+    pointer-events: auto;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    translate: var(--px, 0) var(--py, 0);
+    rotate: var(--pr, 0deg);
+  }
+  .weihnachtsdeko .kugel[data-art] { pointer-events: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .bewegt img, img.bewegt { animation: none !important; }
+    .weihnachtsdeko img[data-tiefe] { translate: none; rotate: none; }
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    var html = document.documentElement;
+    var saison = html.dataset.saison;
+    if (!saison) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var wurzel = document.querySelector('.saison-hero');
+    var canvas = wurzel && wurzel.querySelector('.saison-effekt');
+    var ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+    var hero = wurzel.parentElement;
+    var dinge = Array.prototype.slice.call(document.querySelectorAll(saison === 'weihnachten' ? '.weihnachtsdeko [data-art]' : '.saison-' + saison + '-deko .ding'));
+
+    var w = 0, h = 0, teile = [], sichtbar = false, bild = 0, zuletzt = 0, takt = 0;
+    var dunkel = function() { return html.classList.contains('dark'); };
+    var R = Math.random;
+    function aus(liste) { return liste[Math.floor(R() * liste.length)]; }
+
+    /* Farben je Thema; helle Töne nur im dunklen Modus, sonst kräftigere. */
+    function farben() {
+      var d = dunkel();
+      return {
+        silvester: d ? ['#2dd4bf', '#67e8f9', '#f6d58e', '#ffffff', '#e8b64c'] : ['#0e7490', '#14b8a6', '#d4a017', '#0891b2'],
+        neujahr: d ? ['#f6d58e', '#e8b64c', '#67e8f9'] : ['#c8961e', '#d4a017', '#0e7490'],
+        karneval: ['#14b8a6', '#2dd4bf', '#0e7490', '#f87171', '#fb923c', '#e8b64c'],
+        halloween: d ? ['#0b2a33', '#12505c'] : ['#0b2a33', '#12505c'],
+        ostern: d ? ['#ffffff', '#ccfbf1', '#99f6e4', '#fde68a'] : ['#5eead4', '#99f6e4', '#f9a8d4', '#fcd34d'],
+        martin: ['#ffd27a', '#ffb347', '#fff1c1'],
+        nikolaus: d ? ['#e6fbff'] : ['#7cc4cf'],
+      }[saison] || ['#2dd4bf'];
+    }
+
+    /* Ein Teilchen: Art bestimmt Form und Bewegung. */
+    function teil(x, y, art, opt) {
+      opt = opt || {};
+      var winkel = opt.winkel != null ? opt.winkel : R() * 6.283, tempo = opt.tempo != null ? opt.tempo : 0;
+      return {
+        x: x, y: y, art: art,
+        vx: opt.vx != null ? opt.vx : Math.cos(winkel) * tempo,
+        vy: opt.vy != null ? opt.vy : Math.sin(winkel) * tempo,
+        g: opt.g || 0, luft: opt.luft || 0,
+        r: opt.r || 3, farbe: opt.farbe || aus(farben()),
+        leben: 0, max: opt.max || 6, dreh: R() * 6.283, vdreh: (R() - 0.5) * (opt.vdreh || 4),
+        phase: R() * 6.283, drift: opt.drift || 0, a: opt.a != null ? opt.a : 1,
+        verblassen: opt.verblassen !== false, spur: opt.spur, ziel: opt.ziel
+      };
+    }
+
+    /* Hintergrund-Teilchen, die einfach weiterlaufen */
+    function grundTeil(irgendwo) {
+      var y = irgendwo ? R() * h : -12;
+      switch (saison) {
+        case 'neujahr': return teil(R() * w, y, 'raute', { vy: 14 + R() * 18, vx: 0, drift: 10, r: 2 + R() * 2.5, max: 1e9, verblassen: false, a: 0.5 + R() * 0.4 });
+        case 'karneval': return teil(R() * w, y, 'streifen', { vy: 30 + R() * 40, vx: 0, drift: 16, r: 3 + R() * 3, max: 1e9, verblassen: false, vdreh: 6 });
+        case 'ostern': return teil(R() * w, y, 'blatt', { vy: 16 + R() * 18, vx: 0, drift: 22, r: 3.5 + R() * 3, max: 1e9, verblassen: false, a: 0.6 + R() * 0.35 });
+        case 'martin': return teil(R() * w, irgendwo ? R() * h : h + 12, 'licht', { vy: -(8 + R() * 14), vx: 0, drift: 8, r: 6 + R() * 10, max: 1e9, verblassen: false, a: 0.25 + R() * 0.35 });
+        case 'nikolaus': return teil(R() * w, y, 'flocke', { vy: 14 + R() * 20, vx: 0, drift: 10, r: 1.5 + R() * 3, max: 1e9, verblassen: false, a: 0.35 + R() * 0.5 });
+        case 'halloween': return teil(R() < 0.5 ? -30 : w + 30, h * (0.1 + R() * 0.45), 'maus', { r: 9 + R() * 8, max: 1e9, verblassen: false, a: 0.85 });
+      }
+      return null;
+    }
+    function grundAnzahl() {
+      var n = { neujahr: w / 28, karneval: w / 22, ostern: w / 40, martin: w / 70, nikolaus: w / 20, halloween: 3 }[saison] || 0;
+      return Math.min(70, Math.round(n));
+    }
+
+    /* Ausbruch an einer Stelle: Klick, Tippen oder Überfahren einer Illustration */
+    function ausbruch(x, y, stark) {
+      var n = stark ? 1 : 0.45, i;
+      switch (saison) {
+        case 'silvester':
+          var f = aus(farben());
+          for (i = 0; i < 70 * n; i++) teile.push(teil(x, y, 'funke', { winkel: R() * 6.283, tempo: 60 + R() * 170, g: 70, luft: 1.6, r: 1.6 + R() * 1.4, max: 1 + R() * 0.9, farbe: R() < 0.7 ? f : aus(farben()), spur: true }));
+          break;
+        case 'neujahr':
+          for (i = 0; i < 40 * n; i++) teile.push(teil(x, y, 'raute', { winkel: R() * 6.283, tempo: 60 + R() * 150, g: 90, luft: 1.4, r: 2 + R() * 3, max: 1.4 + R() }));
+          break;
+        case 'karneval':
+          for (i = 0; i < 70 * n; i++) teile.push(teil(x, y, 'streifen', { winkel: -1.57 + (R() - 0.5) * 2.6, tempo: 120 + R() * 260, g: 260, luft: 1.2, r: 3 + R() * 3, max: 2 + R(), vdreh: 10 }));
+          break;
+        case 'ostern':
+          for (i = 0; i < 30 * n; i++) teile.push(teil(x, y, 'blatt', { winkel: R() * 6.283, tempo: 40 + R() * 120, g: 40, luft: 1.5, r: 4 + R() * 3, max: 2 + R() }));
+          break;
+        case 'martin':
+          for (i = 0; i < 18 * n; i++) teile.push(teil(x, y, 'licht', { winkel: R() * 6.283, tempo: 20 + R() * 80, g: -25, luft: 1.2, r: 6 + R() * 10, max: 1.8 + R(), a: 0.7 }));
+          break;
+        case 'weihnachten':
+        case 'nikolaus':
+          for (i = 0; i < 24 * n; i++) teile.push(teil(x, y, 'stern', { winkel: R() * 6.283, tempo: 60 + R() * 140, g: 80, luft: 1.5, r: 4 + R() * 4, max: 1.4 + R(), farbe: aus(['#e8b64c', '#f6d58e', '#2dd4bf']) }));
+          break;
+        case 'halloween':
+          for (i = 0; i < 6 * n + 2; i++) teile.push(teil(x, y, 'maus', { winkel: -1.57 + (R() - 0.5) * 2.4, tempo: 120 + R() * 140, r: 8 + R() * 8, max: 2.6, luft: 0.2 }));
+          break;
+      }
+    }
+
+    /* Silvester: von selbst steigen ab und zu Raketen auf */
+    function rakete() {
+      var zx = w * (0.15 + R() * 0.7), zy = h * (0.12 + R() * 0.3);
+      teile.push(teil(zx + (R() - 0.5) * 80, h + 5, 'rakete', { vx: 0, vy: -(h - zy) / 1.1, r: 2, max: 1.6, verblassen: false, ziel: [zx, zy], farbe: '#f6d58e' }));
+    }
+
+    function masse() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      teile = teile.filter(function(t) { return t.max < 1e9; });
+      for (var i = 0, n = grundAnzahl(); i < n; i++) { var t = grundTeil(true); if (t) teile.push(t); }
+    }
+
+    function form(t, x, y) {
+      var r = t.r;
+      ctx.beginPath();
+      switch (t.art) {
+        case 'flocke':
+          for (var k = 0; k < 6; k++) ctx.lineTo(x + Math.cos(t.dreh + k * 1.0472) * r, y + Math.sin(t.dreh + k * 1.0472) * r);
+          break;
+        case 'raute':
+          ctx.moveTo(x + Math.cos(t.dreh) * r * 1.4, y + Math.sin(t.dreh) * r * 1.4);
+          ctx.lineTo(x + Math.cos(t.dreh + 1.57) * r * 0.7, y + Math.sin(t.dreh + 1.57) * r * 0.7);
+          ctx.lineTo(x - Math.cos(t.dreh) * r * 1.4, y - Math.sin(t.dreh) * r * 1.4);
+          ctx.lineTo(x - Math.cos(t.dreh + 1.57) * r * 0.7, y - Math.sin(t.dreh + 1.57) * r * 0.7);
+          break;
+        case 'streifen':
+          var sx = Math.cos(t.dreh) * r * 1.6, sy = Math.sin(t.dreh) * r * 1.6, qx = -Math.sin(t.dreh) * r * 0.55 * Math.cos(t.phase * 3), qy = Math.cos(t.dreh) * r * 0.55 * Math.cos(t.phase * 3);
+          ctx.moveTo(x - sx - qx, y - sy - qy); ctx.lineTo(x + sx - qx, y + sy - qy); ctx.lineTo(x + sx + qx, y + sy + qy); ctx.lineTo(x - sx + qx, y - sy + qy);
+          break;
+        case 'blatt':
+          ctx.ellipse(x, y, r * 1.3, r * 0.75, t.dreh, 0, 6.283);
+          break;
+        case 'stern':
+          for (var s = 0; s < 10; s++) { var rr = s % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(t.dreh + s * 0.6283) * rr, y + Math.sin(t.dreh + s * 0.6283) * rr); }
+          break;
+        case 'maus':
+          var flug = Math.sin(t.phase * 14) * 0.6;
+          ctx.moveTo(x, y - r * 0.25);
+          ctx.quadraticCurveTo(x - r * 0.9, y - r * (0.9 + flug), x - r * 2, y - r * (0.2 + flug));
+          ctx.quadraticCurveTo(x - r * 1.4, y + r * 0.1, x - r * 1.1, y + r * 0.35);
+          ctx.quadraticCurveTo(x - r * 0.6, y + r * 0.05, x, y + r * 0.45);
+          ctx.quadraticCurveTo(x + r * 0.6, y + r * 0.05, x + r * 1.1, y + r * 0.35);
+          ctx.quadraticCurveTo(x + r * 1.4, y + r * 0.1, x + r * 2, y - r * (0.2 + flug));
+          ctx.quadraticCurveTo(x + r * 0.9, y - r * (0.9 + flug), x, y - r * 0.25);
+          ctx.moveTo(x - r * 0.3, y - r * 0.2); ctx.lineTo(x - r * 0.38, y - r * 0.75); ctx.lineTo(x - r * 0.12, y - r * 0.4);
+          ctx.lineTo(x + r * 0.12, y - r * 0.4); ctx.lineTo(x + r * 0.38, y - r * 0.75); ctx.lineTo(x + r * 0.3, y - r * 0.2);
+          break;
+        default:
+          ctx.arc(x, y, r, 0, 6.283);
+      }
+      ctx.fill();
+    }
+
+    function zeichnen(jetzt) {
+      bild = 0;
+      if (!sichtbar) return;
+      var dt = Math.min((jetzt - zuletzt) / 1000, 0.05);
+      zuletzt = jetzt;
+      ctx.clearRect(0, 0, w, h);
+      if (saison === 'silvester') { takt -= dt; if (takt <= 0) { rakete(); takt = 1.1 + R() * 1.8; } }
+      var neu = [];
+      for (var i = 0; i < teile.length; i++) {
+        var t = teile[i];
+        t.leben += dt; t.phase += dt;
+        if (t.luft) { var d = Math.exp(-t.luft * dt); t.vx *= d; t.vy *= d; }
+        t.vy += t.g * dt;
+        t.x += t.vx * dt; t.y += t.vy * dt;
+        t.dreh += t.vdreh * dt;
+        if (t.art === 'maus' && t.max >= 1e9) {
+          if (!t.vx) t.vx = (t.x < 0 ? 1 : -1) * (45 + R() * 40);
+          t.y += Math.sin(t.phase * 1.7) * 0.6;
+        }
+        if (t.art === 'rakete' && t.ziel && t.y <= t.ziel[1]) { ausbruch(t.x, t.y, true); continue; }
+        var weg = t.leben > t.max || t.y > h + 40 || t.y < -60 || t.x < -80 || t.x > w + 80;
+        if (weg) { if (t.max >= 1e9) { var g = grundTeil(false); if (g) neu.push(g); } continue; }
+        var a = t.a * (t.verblassen ? Math.max(0, 1 - t.leben / t.max) : 1);
+        var x = t.x + (t.drift ? Math.sin(t.phase) * t.drift : 0);
+        if (t.art === 'licht') {
+          var grad = ctx.createRadialGradient(x, t.y, 0, x, t.y, t.r);
+          grad.addColorStop(0, 'rgba(255,214,130,' + a + ')');
+          grad.addColorStop(1, 'rgba(255,180,80,0)');
+          ctx.globalAlpha = 1; ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(x, t.y, t.r, 0, 6.283); ctx.fill();
+        } else {
+          ctx.globalAlpha = a;
+          ctx.fillStyle = t.art === 'maus' ? (dunkel() ? '#061a20' : '#0b2a33') : t.farbe;
+          if (t.art === 'rakete' || (t.spur && t.leben < t.max * 0.7)) {
+            ctx.strokeStyle = t.farbe; ctx.lineWidth = t.art === 'rakete' ? 2 : 1.2; ctx.globalAlpha = a * 0.5;
+            ctx.beginPath(); ctx.moveTo(x, t.y); ctx.lineTo(x - t.vx * 0.06, t.y - t.vy * 0.06); ctx.stroke();
+            ctx.globalAlpha = a;
+          }
+          form(t, x, t.y);
+        }
+        neu.push(t);
+      }
+      teile = neu.length > 700 ? neu.slice(neu.length - 700) : neu;
+      ctx.globalAlpha = 1;
+      bild = requestAnimationFrame(zeichnen);
+    }
+
+    function start() { if (sichtbar && !bild) { zuletzt = performance.now(); bild = requestAnimationFrame(zeichnen); } }
+
+    masse();
+    var rt;
+    window.addEventListener('resize', function() {
+      clearTimeout(rt);
+      rt = setTimeout(function() { if (canvas.clientWidth !== w) masse(); }, 200);
+    });
+    new IntersectionObserver(function(e) { sichtbar = e[0].isIntersecting; start(); }).observe(canvas);
+
+    /* Klick oder Tippen in den Hero: Effekt an der Stelle (nicht auf Links und Buttons) */
+    hero.addEventListener('pointerdown', function(e) {
+      if (e.target.closest('a, button, input, textarea, select, label')) return;
+      var r = canvas.getBoundingClientRect();
+      ausbruch(e.clientX - r.left, e.clientY - r.top, true);
+      start();
+    });
+
+    /* Illustrationen: anstoßen beim Überfahren/Antippen */
+    dinge.forEach(function(d) {
+      function anstossen() {
+        if (d.classList.contains('bewegt')) return;
+        d.classList.add('bewegt');
+        var r = canvas.getBoundingClientRect(), b = d.getBoundingClientRect();
+        ausbruch(b.left + b.width / 2 - r.left, b.top + b.height * 0.3 - r.top, false);
+        start();
+        setTimeout(function() { d.classList.remove('bewegt'); }, 1900);
+      }
+      d.addEventListener('pointerenter', anstossen);
+      d.addEventListener('pointerdown', anstossen);
+    });
+
+    /* Illustrationen folgen leicht der Maus (nur mit echter Maus) */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var mx = 0, my = 0, geplant = 0;
+      window.addEventListener('pointermove', function(e) {
+        if (!sichtbar) return;
+        mx = e.clientX / window.innerWidth * 2 - 1;
+        my = e.clientY / window.innerHeight * 2 - 1;
+        if (!geplant) geplant = requestAnimationFrame(function() {
+          geplant = 0;
+          dinge.forEach(function(d) {
+            var t = parseFloat(d.dataset.tiefe) || 1;
+            d.style.setProperty('--px', (mx * 14 * t).toFixed(1) + 'px');
+            d.style.setProperty('--py', (my * 6 * t).toFixed(1) + 'px');
+            d.style.setProperty('--pr', (mx * 2.2 * t).toFixed(2) + 'deg');
+          });
+        });
+      }, { passive: true });
+    }
+  })();
+</script>

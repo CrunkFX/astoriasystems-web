@@ -86,6 +86,46 @@ const {
         if (geteilt && geteilt !== stored) localStorage.setItem('theme', geteilt);
       })();
     </script>
+    <!-- Saisondeko: Das Datum im Browser wählt das Thema, ohne neues Deployment.
+         Weihnachten 1.–26.12. (außer Nikolaus 5.–6.12.), Silvester 27.–31.12., Neujahr 1.–6.1.,
+         Karneval Weiberfastnacht bis Veilchendienstag, Ostern Palmsonntag bis Ostermontag,
+         Halloween 24.–31.10., Sankt Martin 4.–11.11.
+         Ansehen außerhalb der Zeit: ?saison=silvester (neujahr, karneval, ostern, halloween, martin,
+         nikolaus, weihnachten), abschalten: ?saison=aus. ?weihnachten=1 / =0 gilt weiter. -->
+    <script is:inline>
+      (function() {
+        var d = new Date(), j = d.getFullYear(), m = d.getMonth() + 1, t = d.getDate();
+        function ostern(y) {
+          var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = Math.floor(b / 4), f = b % 4,
+            g = Math.floor((b + 8) / 25), h = Math.floor((b - g + 1) / 3), i = (19 * a + b - e - h + 15) % 30,
+            k = Math.floor(c / 4), l = c % 4, n = (32 + 2 * f + 2 * k - i - l) % 7, o = Math.floor((a + 11 * i + 22 * n) / 451),
+            mon = Math.floor((i + n - 7 * o + 114) / 31), tag = ((i + n - 7 * o + 114) % 31) + 1;
+          return new Date(y, mon - 1, tag);
+        }
+        var heute = new Date(j, m - 1, t), os = ostern(j);
+        function abOstern(n) { return new Date(os.getFullYear(), os.getMonth(), os.getDate() + n); }
+        function zwischen(von, bis) { return heute >= von && heute <= bis; }
+        var saison = '';
+        if (m === 12 && (t === 5 || t === 6)) saison = 'nikolaus';
+        else if (m === 12 && t <= 26) saison = 'weihnachten';
+        else if (m === 12) saison = 'silvester';
+        else if (m === 1 && t <= 6) saison = 'neujahr';
+        else if (zwischen(abOstern(-52), abOstern(-47))) saison = 'karneval';
+        else if (zwischen(abOstern(-7), abOstern(1))) saison = 'ostern';
+        else if (m === 10 && t >= 24) saison = 'halloween';
+        else if (m === 11 && t >= 4 && t <= 11) saison = 'martin';
+        var q = location.search;
+        var wunsch = (q.match(/[?&]saison=([a-z]+)/) || [])[1];
+        var alt = (q.match(/[?&]weihnachten=([01])/) || [])[1];
+        if (alt) wunsch = alt === '1' ? 'weihnachten' : 'aus';
+        if (wunsch) saison = wunsch === 'aus' ? '' : wunsch;
+        if (!saison) return;
+        var html = document.documentElement;
+        html.classList.add('saison', 'saison-' + saison);
+        html.dataset.saison = saison;
+        if (saison === 'weihnachten') html.classList.add('weihnachten');
+      })();
+    </script>
   </head>
   <body class="min-h-screen flex flex-col bg-[var(--color-surface-primary)] dark:bg-[var(--color-dark-bg)] text-[var(--color-text-primary)] dark:text-[var(--color-dark-text-primary)] transition-colors duration-300">
     <AnimatedBackground />

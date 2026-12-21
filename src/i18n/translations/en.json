@@ -1,10 +1,10 @@
 {
   "site": {
     "title": "Astoria Systems GmbH",
-    "description": "Astoria Systems GmbH from Bad Kreuznach, Germany: tailored IT security, secure communication, digital infrastructure and custom software development.",
-    "tagline": "Innovative software solutions for communication, IT security, digital infrastructure and custom software development.",
-    "ogTitle": "Astoria Systems – IT Security, Communication & Software Development",
-    "keywords": "IT security, software development, IT services, digital infrastructure, business communication, VoIP, cybersecurity, IT consulting"
+    "description": "Astoria Systems GmbH from Bad Kreuznach, Germany: websites, customer portals, custom software and apps, IT security and reliable operations.",
+    "tagline": "Websites, customer portals, software and apps, built securely and operated reliably.",
+    "ogTitle": "Astoria Systems – Websites, Portals, Software & IT Security",
+    "keywords": "software development, app development, websites, customer portals, IT security, hosting, LiDAR, Proxmox, Germany"
   },
   "nav": {
     "home": "Home",
@@ -28,304 +28,251 @@
   "productsOverview": {
     "badge": "Quick Overview",
     "title": "Our Products",
-    "subtitle": "We empower businesses with stable, secure and automated IT infrastructure for sustainable growth."
+    "subtitle": "From your first website to your own app: we build what your business needs, and we run it afterwards too."
   },
   "services": {
     "title": "Our Services",
     "subtitle": "Holistic solutions for your digital business",
     "communication": {
       "title": "Communication",
-      "description": "Digital communication solutions for every channel – internal and external, from VoIP to AI bots.",
-      "features": ["DSL & VoIP", "Chat & Messaging", "Email & Marketing", "Video & Webinars", "CRM & Support", "AI & Automation"],
-      "pageDescription": "Professional communication solutions from Astoria Systems: VoIP, company chats, email, video conferencing, CRM, marketing automation, AI bots, and much more.",
-      "intro": "We live in the age of communication! We provide comprehensive solutions for digital communication – from DSL and VoIP to company chats and email, all the way to AI bots and marketing automation. You have a communication challenge? We have solutions!",
+      "description": "Telephony, chat, video meetings, email and status pages: keep your team and customers in touch.",
+      "features": ["DSL & VoIP", "Chat & Video", "Email", "Support & Tickets", "Status Pages", "AI Assistants"],
+      "pageDescription": "Communication solutions from Astoria Systems: DSL and VoIP, company chat, video meetings, email on your own domain, ticket systems, feedback portals, status pages and AI assistants.",
+      "intro": "Enquiries, feedback and incidents should arrive where they get handled. We set up telephony, chat and email and build the tools that keep your team and your customers informed.",
       "detailSections": [
         {
           "title": "Telephony & Internet",
-          "description": "DSL connectivity and modern VoIP phone systems (Voice over IP) for your business. Flexible number management, call forwarding, and integration with your existing infrastructure.",
+          "description": "DSL connection and VoIP phone system for your business, with number management and call forwarding.",
           "icon": "phone"
         },
         {
-          "title": "Chat & Messaging",
-          "description": "Internal company chats, customer chats for your website and apps, project chats, and customer & partner forums (internal and public). AI bots for automated communication.",
+          "title": "Company Chat",
+          "description": "Chat for your team and projects and, if you like, for customer contact on your website or in your app.",
           "icon": "chat"
         },
         {
-          "title": "Email & Marketing",
-          "description": "Email clients and servers, mass mailings, social marketing tools, and link trackers. See who responds to your marketing actions and how. Marketing automations like reactivation emails and coupon campaigns.",
-          "icon": "email"
-        },
-        {
-          "title": "Video, Webinars & Learning",
-          "description": "Video meetings, webinar tools, survey tools, and an integrated e-learning platform. Everything for digital knowledge exchange in your organization.",
+          "title": "Video Meetings",
+          "description": "Video meetings and webinars, with your own team as well as with customers.",
           "icon": "video"
         },
         {
-          "title": "CRM, Support & Sales",
-          "description": "Integrated CRM system, ticket systems for your customers and support team, appointment booking software, and a complete shop system. Everything connected in one platform.",
+          "title": "Email on Your Own Domain",
+          "description": "We set up email on your domain, including SPF, DKIM and DMARC. This lets other mail servers verify that your messages really come from you.",
+          "icon": "email"
+        },
+        {
+          "title": "Mailbox Migration",
+          "description": "Changing your email provider? We transfer your mailboxes via IMAP and plan the domain switch with you.",
+          "icon": "server"
+        },
+        {
+          "title": "Support & Tickets",
+          "description": "Enquiries become tickets with a status, an owner and a history. Comments and screenshots stay with the ticket.",
           "icon": "crm"
         },
         {
-          "title": "Planning & Collaboration",
-          "description": "Planning and staff scheduling tools, task and project management with customer and partner chats, plus collaborative working features. Including a knowledge base (wiki) for your company.",
+          "title": "Feedback Portals",
+          "description": "Your users report bugs and ideas in one central place instead of scattered emails and chats.",
+          "icon": "chat"
+        },
+        {
+          "title": "Status Pages",
+          "description": "A status page shows whether your services are running, on your own domain if you like. Behind it, automated monitoring checks websites, servers and certificates.",
+          "icon": "sensor"
+        },
+        {
+          "title": "AI Assistants",
+          "description": "We connect your applications to AI assistants such as Claude or ChatGPT using the open MCP protocol. You decide what the assistant may read and change.",
           "icon": "automation"
         }
       ],
-      "portfolio": [
-        "DSL", "VoIP (Voice over IP)", "Internal Company Chats", "Email Clients & Servers",
-        "Appointment Booking Software", "Mass Mailings", "Customer Chats", "Ticket Systems",
-        "Video Meetings", "Webinar Tools", "Survey Tools", "Planning Tools",
-        "Staff Scheduling Tool", "Knowledge Base (Wiki)", "E-Learning Platform", "CRM System",
-        "Social Marketing Tools", "Link Tracker", "Marketing Automations", "Shop System",
-        "Customer & Partner Forums", "App Chats", "AI Bots", "Website Customer Chats",
-        "Website Building", "Project Chats", "Task & Project Management"
-      ],
-      "portfolioNote": "And much more – including custom or industry-specific solutions. Get in touch!",
-      "benefits": ["All channels from one source", "Internal & external communication", "AI-powered automation", "Custom industry solutions"],
+      "portfolio": ["DSL Connections", "VoIP Phone Systems", "Company Chat", "Customer Chat for Website and App", "Video Meetings", "Webinars", "Email on Your Own Domain", "SPF, DKIM and DMARC", "Email Delivery from Applications", "Mailbox Migration via IMAP", "Ticket Systems", "Feedback Portals", "Status Pages on Your Own Domain", "Contact Forms", "Connecting AI Assistants via MCP"],
+      "benefits": ["Your own domain", "Enquiries in one place", "Open incident communication", "AI with clear permissions"],
+      "portfolioNote": "Not listed? Tell us about your project.",
       "learnMore": "Learn more"
     },
     "security": {
       "title": "IT Security",
-      "description": "Liability protection meets IT security – our all-in-one worry-free package for your business.",
-      "features": ["Liability Protection", "GDPR Servers", "Encryption", "MFA", "Security Training", "Security Concepts"],
-      "pageDescription": "IT security solutions from Astoria Systems: Liability protection, GDPR-compliant servers, encryption, MFA, secure cloud solutions, and security training.",
-      "intro": "Through our unique concept of combining liability protection with IT security infrastructure, we can offer you a clearly structured all-in-one worry-free package. You focus on your business – we take care of your IT security.",
+      "description": "Secure sign-in, encryption, hardened systems and, on request, assumption of IT liability.",
+      "features": ["OT Security", "Secure Sign-In", "Encryption", "Hardening", "IT Liability", "Online Training", "Security Concepts"],
+      "pageDescription": "IT security from Astoria Systems: secure sign-in, encryption, hardening, monitoring, online training, security concepts and assumption of IT liability.",
+      "intro": "Security works best when it is part of the plan from day one. We design it into every application, harden existing systems and keep an eye on them.",
       "detailSections": [
         {
-          "title": "Liability Protection",
-          "description": "Outsourcing of IT security liability – we take responsibility for your IT security and minimize your business risk through professional coverage.",
-          "icon": "encryption"
-        },
-        {
-          "title": "Secure Server Solutions",
-          "description": "Encrypted GDPR-compliant server solutions and secure cloud solutions. Your data is stored on certified servers within the EU and fully protected.",
+          "title": "OT Security for Production",
+          "description": "Controllers, plants and production networks: inventory, zones following IEC 62443, secure remote maintenance and monitoring, without slowing production down.",
           "icon": "server"
         },
         {
-          "title": "Authentication & Passwords",
-          "description": "Multi-factor authentication and secure password management for your entire organization. Maximum access security across all systems.",
+          "title": "Secure Sign-In",
+          "description": "Two-factor sign-in, one-time links and clearly separated roles. Everyone sees only what they need for their work.",
           "icon": "mfa"
         },
         {
-          "title": "Secure Communication",
-          "description": "Secure email communication and secure telecommunications. Encrypted channels for all internal and external communication.",
-          "icon": "email"
+          "title": "Encryption",
+          "description": "Encrypted transfer, encrypted databases on the device and encrypted file storage. The right level depends on your data.",
+          "icon": "encryption"
+        },
+        {
+          "title": "Credentials & Secrets",
+          "description": "Passwords, keys and tokens do not belong in source code or spreadsheets. We manage them centrally and give each service only the permissions it needs.",
+          "icon": "password"
+        },
+        {
+          "title": "Hardening & Network Segmentation",
+          "description": "We harden servers, separate networks and control the transitions, including those between office IT and production.",
+          "icon": "server"
         },
         {
           "title": "Secure Interfaces",
-          "description": "Secure API interfaces and webhook concepts. Secure connection between CRM, web applications, and mobile apps.",
+          "description": "APIs and webhooks with signature checks, limited permissions and traceable logs.",
           "icon": "api"
         },
         {
-          "title": "Training & Concepts",
-          "description": "Security training for employees (online) and development of individual security concepts. Secure CRM systems for your organization.",
+          "title": "Security Concepts",
+          "description": "We examine where your systems are vulnerable and agree with you what to tackle first.",
           "icon": "training"
+        },
+        {
+          "title": "Assumption of IT Liability",
+          "description": "On request, we assume liability for your IT security. The scope is set out in the contract.",
+          "icon": "encryption"
+        },
+        {
+          "title": "Online Training",
+          "description": "Your team learns online how to recognise phishing and other attacks and how to handle data securely.",
+          "icon": "training"
+        },
+        {
+          "title": "Monitoring & Response",
+          "description": "We monitor your systems, follow up on anomalies and help with recovery.",
+          "icon": "sensor"
         }
       ],
-      "portfolio": [
-        "IT Security Liability Outsourcing", "Encrypted GDPR-Compliant Servers",
-        "Secure Password Management", "Secure Email Communication",
-        "Multi-Factor Authentication", "Secure Cloud Solutions",
-        "Secure API Interfaces", "Secure WebHook Concepts",
-        "Secure CRM, Web & Mobile App Integration", "Secure CRM Systems",
-        "Secure Telecommunications", "Employee Security Training (online)",
-        "Security Concept Development"
-      ],
-      "portfolioNote": "And much more – including custom or industry-specific solutions. Get in touch!",
-      "benefits": ["All-in-one worry-free package", "Liability protection included", "GDPR compliance", "Custom security concepts"],
+      "portfolio": ["Two-Factor Sign-In", "Roles and Permissions", "Encrypted Databases", "Encrypted File Storage", "Central Credential Management", "Server Hardening", "Network Segmentation", "Secure API Interfaces", "Signed Webhooks", "Monitoring", "Threat Analysis", "Security Concepts", "Assumption of IT Liability", "Online Training", "Incident Support"],
+      "benefits": ["Planned in from the start", "Clear roles and permissions", "Privacy in mind", "Office IT and production"],
+      "portfolioNote": "Not listed? Tell us about your project.",
       "learnMore": "Learn more"
     },
     "infrastructure": {
-      "title": "Digital Infrastructure",
-      "description": "Custom or industry-specific digital environments that grow with your business – including AI and automation.",
-      "features": ["CRM Solution", "Accounting & DATEV", "HR Management", "IoT Solutions", "Industry Solutions", "AI & Automation"],
-      "pageDescription": "Digital infrastructure solutions from Astoria Systems: CRM, accounting with DATEV, HR management, IoT, POS systems, industry solutions, and more.",
-      "intro": "AI and automation are on everyone's lips – do you want to be part of it? It's no longer about whether to use AI bots, teams, or automations – it's only about how and when. We provide you with a custom or industry-specific digital environment that grows with your business.",
+      "title": "Websites, Portals & Hosting",
+      "description": "Fast websites, customer portals for your processes and the operations behind them, with Astoria Studio.",
+      "features": ["Websites", "Customer Portals", "Hosting & Operations", "24/7 Support", "Accounting & DATEV", "POS Systems"],
+      "pageDescription": "Websites, customer portals and hosting from Astoria Systems: Astoria Studio, domains, operations with 24/7 support, accounting with DATEV export, POS systems and virtualization with Proxmox.",
+      "intro": "Your website, your customer portal and the servers behind them all come from us. With Astoria Studio you maintain your website yourself: tell your AI assistant in your own words what should change, check the result on a test page and approve it.",
       "detailSections": [
         {
-          "title": "CRM & Sales",
-          "description": "Integrated CRM solution (customer management), website solution, quotation, sales, and invoice management including e-invoicing and dunning processes. Everything in one platform.",
+          "title": "Websites with Astoria Studio",
+          "description": "Fast websites that you maintain with your own AI assistant. A change only goes live once you approve it.",
+          "icon": "cloud"
+        },
+        {
+          "title": "Customer Portals",
+          "description": "Portals for customer areas, orders or internal processes, with sign-in, user management, files and email notifications.",
           "icon": "crm"
         },
         {
-          "title": "Accounting & Finance",
-          "description": "Integrated accounting solution with DATEV export for your tax advisor and access management for auditors. Integrated POS system for hospitality, retail, and wholesale, plus integrated payment systems.",
+          "title": "Domains & DNS",
+          "description": "We connect your existing domain to the new website, carry over the DNS records and guide you through the switch.",
+          "icon": "api"
+        },
+        {
+          "title": "Hosting & Operations",
+          "description": "We set up servers, install updates and roll out new versions automatically. Customer portals run on servers in the EU.",
+          "icon": "server"
+        },
+        {
+          "title": "Monitoring",
+          "description": "Automated checks for websites, servers and certificates report incidents so that we can respond quickly.",
+          "icon": "sensor"
+        },
+        {
+          "title": "Virtualization with Proxmox",
+          "description": "Planning, operation and rescue of Proxmox environments, with Ceph or LINSTOR storage and, if needed, migration from VMware or Hyper-V.",
+          "icon": "database"
+        },
+        {
+          "title": "Accounting with DATEV",
+          "description": "Digital accounting and invoices with DATEV export for your tax advisor.",
           "icon": "accounting"
         },
         {
-          "title": "HR Management",
-          "description": "Leave and absence management, shift and deployment planning, employee contract management. Digital signatures for truly paperless work.",
-          "icon": "hr"
+          "title": "POS Systems",
+          "description": "Point-of-sale systems for retail and hospitality, connected to your accounting.",
+          "icon": "erp"
         },
         {
-          "title": "Communication & Marketing",
-          "description": "Internal communication platform, external communication from one source, calendar functions with booking system, social media marketing, marketing automation, and event planning with ticket sales.",
-          "icon": "chat"
-        },
-        {
-          "title": "Production & Logistics",
-          "description": "IoT solutions for production lines, workshop tools, quality control, warehouse management with automation, barcode management, and dropshipping with Amazon integration.",
-          "icon": "iot"
-        },
-        {
-          "title": "Knowledge & Support",
-          "description": "Knowledge base (manuals) internal and external, e-learning platform, customer service and ticket system, plus task and project management.",
-          "icon": "training"
+          "title": "24/7 Support",
+          "description": "If your systems have to run around the clock, we are available around the clock too.",
+          "icon": "phone"
         }
       ],
-      "portfolio": [
-        "Integrated CRM Solution", "Integrated Website Solution",
-        "Accounting with DATEV Export", "HR Management",
-        "Leave & Absence Management", "Shift & Deployment Planning",
-        "IoT Solutions for Production Lines", "Task & Project Management",
-        "Knowledge Base (Wiki)", "Internal Communication Platform",
-        "Calendar with Booking System", "Quotation & Invoice Management (incl. E-Invoicing)",
-        "POS System for Hospitality & Retail", "Integrated Payment Systems",
-        "Digital Signatures", "Customer Service & Ticket System",
-        "E-Learning Platform", "Event Planning with Ticket Sales",
-        "Social Media Marketing", "Marketing Automation",
-        "Production Line Management", "Workshop Tool",
-        "Quality Control", "Warehouse Management",
-        "Barcode Management", "Dropshipping with Amazon"
-      ],
-      "industrySolutions": {
-        "title": "Ready-Made Industry Solutions",
-        "categories": [
-          {
-            "name": "Education & Training",
-            "icon": "training",
-            "items": ["DIY Workshops & Studios", "Driving Schools", "E-Learning Platforms", "Student Associations"]
-          },
-          {
-            "name": "Retail & E-Commerce",
-            "icon": "industry",
-            "items": ["Agricultural Supply", "Auto Parts", "Bookstores", "Clothing Stores", "Cosmetics", "Dropshipping", "Electronics", "Florists", "Grocery", "Furniture", "Hardware Stores", "Toy Stores", "Wine Shops"]
-          },
-          {
-            "name": "Food & Beverage",
-            "icon": "industry",
-            "items": ["Bakeries", "Bars & Pubs", "Beverage Distributors", "Pastry Shops", "Catering", "Fast Food", "Food Trucks", "Fine Dining", "Takeaway"]
-          },
-          {
-            "name": "Manufacturing & Supply Chain",
-            "icon": "iot",
-            "items": ["Third-Party Logistics", "Woodworking", "Corporate Gifts & Merchandising", "Custom Furniture", "Metal Fabrication", "Microbreweries", "Textile Manufacturing", "Vineyards"]
-          },
-          {
-            "name": "Hospitality & Tourism",
-            "icon": "industry",
-            "items": ["Bowling & Leisure Centers", "Campgrounds", "Escape Rooms", "Guest Houses & B&Bs", "Guided Tours", "Holiday Rentals", "Hotels & Resorts", "Nightclubs", "Outdoor Activities", "Spa & Wellness", "Yoga & Pilates"]
-          },
-          {
-            "name": "Health & Wellness",
-            "icon": "hr",
-            "items": ["Climbing Gyms", "Opticians", "Fitness Studios", "Hair Salons", "Personal Trainers", "Pharmacies", "Veterinary Clinics", "Therapeutic Practices"]
-          },
-          {
-            "name": "Trades & Services",
-            "icon": "industry",
-            "items": ["Bike Leasing & Workshops", "Cleaning Services", "Electricians", "Gardening & Landscaping", "Trades Services", "Cobblers", "Surveying & Mapping"]
-          },
-          {
-            "name": "Real Estate & Construction",
-            "icon": "industry",
-            "items": ["Architecture Firms", "Homeowner Associations", "Builders", "HVAC Services", "Real Estate & Rentals", "Equipment Rental", "Real Estate Agencies", "Solar Technology"]
-          },
-          {
-            "name": "Culture & Arts",
-            "icon": "industry",
-            "items": ["Craft Shops", "Concert Halls", "Galleries", "Libraries", "Museums", "Photo Studios", "Tattoo Studios", "Theaters"]
-          },
-          {
-            "name": "Business Services",
-            "icon": "erp",
-            "items": ["Tax Advisors", "Billboard Advertising", "Audit & Certification", "Energy Trading", "Environmental Services", "Recruiting", "Law Firms", "IT Support", "Marketing Agencies"]
-          },
-          {
-            "name": "Events & Associations",
-            "icon": "industry",
-            "items": ["Coworking Spaces", "Event Management", "Member Associations", "Nonprofits", "Sporting Events", "Sports Clubs", "Summer Camps", "Wedding Planners"]
-          }
-        ]
-      },
-      "portfolioNote": "And much more – including custom or industry-specific solutions. Get in touch!",
-      "benefits": ["Grows with your business", "AI & automation integrated", "Ready-made industry solutions", "Everything from one source"],
+      "portfolio": ["Websites with Astoria Studio", "Renewal of Existing Websites", "Customer Portals", "Order and Approval Workflows", "Domains and DNS", "Server Hosting in the EU", "Automatic Rollout of New Versions", "Monitoring", "Proxmox Clusters", "Migration from VMware and Hyper-V", "Ceph and LINSTOR", "Disaster Recovery", "Accounting with DATEV Export", "POS Systems", "24/7 Support"],
+      "benefits": ["Maintain your website yourself", "Live only after your approval", "Keep your existing domain", "Development and operations together"],
+      "portfolioNote": "Not listed? Tell us about your project.",
       "learnMore": "Learn more"
     },
     "development": {
       "title": "Software & App Development",
-      "description": "Tailored software and app solutions with CRM integration, sensor connectivity, and hardware access.",
-      "features": ["CRM Integration", "External Devices", "Sensors & Cameras", "Databases", "Mobile Apps", "Custom Solutions"],
-      "pageDescription": "Custom software development from Astoria Systems: Tailored software and apps with CRM integration, sensor connectivity, database solutions, and more.",
-      "intro": "Need a custom software or app solution? No problem! We develop software and app solutions that directly interact with your CRM, access external devices, and use internal sensors such as motion sensors, cameras, or LIDAR.",
+      "description": "Custom software and apps for iOS, Android, Windows, macOS and Linux, all the way to 3D room scans with LiDAR.",
+      "features": ["Mobile Apps", "Desktop Software", "Web Applications", "LiDAR & 3D", "GPS & Maps", "Interfaces"],
+      "pageDescription": "Custom software development from Astoria Systems: iOS and Android apps, desktop software, web applications, LiDAR and 3D scans, GPS and maps, and interfaces.",
+      "intro": "If there is no software that fits your task, we build it. We develop apps that work without a connection, evaluate sensors such as LiDAR and GPS, and connect new applications to your existing systems.",
       "detailSections": [
         {
-          "title": "CRM Integration",
-          "description": "Software and app solutions that directly interact with your CRM solution. Seamless data exchange and unified customer view across all channels.",
-          "icon": "crm"
-        },
-        {
-          "title": "External Devices",
-          "description": "Applications that access and control external devices. Connect hardware and software into a powerful complete solution.",
+          "title": "Mobile Apps",
+          "description": "Apps for iPhone, iPad and Android, from the first idea to release on the App Store and Google Play.",
           "icon": "mobile"
         },
         {
-          "title": "Sensors & Cameras",
-          "description": "Use internal sensors such as motion sensors, cameras, or LIDAR. We connect the physical with the digital world.",
+          "title": "Desktop Software",
+          "description": "Programs for Windows, macOS and Linux from a shared codebase, with local, encrypted data storage.",
+          "icon": "custom"
+        },
+        {
+          "title": "LiDAR & 3D Scans",
+          "description": "Capture rooms with an iPhone and derive floor areas and floor plans from the scan. Our mkmScan app shows what this looks like in practice.",
           "icon": "sensor"
         },
         {
-          "title": "Database Applications",
-          "description": "Powerful database solutions for large data volumes. Optimized queries, secure storage, and intuitive management interfaces.",
+          "title": "GPS & Maps",
+          "description": "Record routes, show them on maps and analyse them, even while the app runs in the background.",
+          "icon": "iot"
+        },
+        {
+          "title": "Offline & Sync",
+          "description": "Apps that keep working without a connection and synchronize their data later.",
           "icon": "database"
         },
         {
-          "title": "Mobile Apps",
-          "description": "Native and cross-platform apps for iOS and Android. Intuitive user interfaces, offline functionality, and push notifications.",
-          "icon": "mobile"
-        },
-        {
-          "title": "API Development",
-          "description": "RESTful and GraphQL APIs for connecting your systems. Documented interfaces, versioning, and automated testing.",
+          "title": "Web Applications & Interfaces",
+          "description": "Web applications for your processes and APIs that connect them to existing systems such as your CRM.",
           "icon": "api"
         }
       ],
-      "portfolio": [
-        "Software with CRM Integration", "External Device Access",
-        "Motion Sensor Integration", "Camera Integration",
-        "LIDAR Connectivity", "Database Applications",
-        "Mobile Apps (iOS & Android)", "API Development"
-      ],
-      "portfolioNote": "And much more – including custom or industry-specific solutions. Get in touch!",
-      "benefits": ["Tailored solutions", "CRM-integrated", "Hardware connectivity", "Custom industry solutions"],
+      "portfolio": ["Mobile Apps (iOS & Android)", "Desktop Software (Windows, macOS, Linux)", "Web Applications", "LiDAR and 3D Room Scans", "Floor Areas and Floor Plans", "GPS Tracking and Maps", "Offline Apps with Sync", "Local Encrypted Databases", "API Development", "Connecting Existing CRM Systems", "IoT and Sensors", "Release on the App Store and Google Play"],
+      "benefits": ["Built for your task", "Mobile, desktop and web", "Works offline too", "Support through to release"],
+      "portfolioNote": "Not listed? Tell us about your project.",
       "learnMore": "Learn more"
     }
   },
   "stats": {
-    "title": "Numbers that convince",
-    "crmApps": {
-      "value": "40+",
-      "label": "Integrated CRM Apps"
+    "title": "Astoria Systems at a glance",
+    "platforms": {
+      "value": "5",
+      "label": "Platforms: iOS, Android, Windows, macOS and Linux"
     },
-    "availability": {
-      "value": "98%",
-      "label": "Availability"
+    "scans": {
+      "value": "3D",
+      "label": "Room scans with iPhone LiDAR"
     },
-    "liability": {
-      "value": "€0",
-      "label": "IT Security Liability"
+    "hosting": {
+      "value": "EU",
+      "label": "Server location of our customer portals"
     },
-    "users": {
-      "value": "∞",
-      "label": "Registered Users"
-    },
-    "retention": {
-      "value": "90%",
-      "label": "Customer Retention"
-    },
-    "productivity": {
-      "value": "3x",
-      "label": "Productivity Increase"
+    "team": {
+      "value": "One",
+      "label": "Team for development and operations"
     }
   },
   "partners": {
@@ -336,7 +283,7 @@
     "title": "About Astoria Systems",
     "subtitle": "The ultimate experience of connectivity",
     "description": "Innovation turns possibilities into action. Our team of specialists in IT, sales, security consulting, mechanical engineering and architecture unites into a holistic company.",
-    "founded": "Founded in 2021, restructured in 2025 with a new team, fresh concepts and strong connections – a collective company that connects individual specialists into a powerful unit.",
+    "founded": "Founded in 2021. We bring specialists from different fields together in one capable team.",
     "cta": "Learn more",
     "pageTitle": "About Us",
     "pageDescription": "Meet Astoria Systems - a team of diverse specialists combining IT expertise with business consulting, security and engineering.",
@@ -346,10 +293,22 @@
     "teamText": "Our team brings together experts from diverse disciplines: IT specialists, sales professionals, business and startup consultants, security advisors, technical drafters, mechanical engineers, architects and organization specialists.",
     "valuesTitle": "Our Values",
     "values": [
-      { "title": "Innovation", "description": "Always seeking better solutions and new possibilities." },
-      { "title": "Reliability", "description": "98%+ availability and consistent quality in everything we do." },
-      { "title": "Security", "description": "Data protection and IT security come first." },
-      { "title": "Partnership", "description": "Long-term relationships on equal footing with our clients." }
+      {
+        "title": "Innovation",
+        "description": "Always seeking better solutions and new possibilities."
+      },
+      {
+        "title": "Reliability",
+        "description": "We run what we build and stay available after launch."
+      },
+      {
+        "title": "Security",
+        "description": "Data protection and IT security come first."
+      },
+      {
+        "title": "Partnership",
+        "description": "Long-term relationships on equal footing with our clients."
+      }
     ]
   },
   "cta": {
@@ -361,7 +320,7 @@
     "title": "Contact",
     "subtitle": "We look forward to your inquiry",
     "pageTitle": "Get in Touch",
-    "pageDescription": "Contact Astoria Systems GmbH for innovative software solutions. We advise you on communication, IT security and digital infrastructure.",
+    "pageDescription": "Contact Astoria Systems GmbH. We advise you on websites, customer portals, custom software, apps and IT security.",
     "form": {
       "name": "Your Name",
       "email": "Your Email",
@@ -386,7 +345,7 @@
     "title": "Pricing",
     "subtitle": "Transparent packages for every business size",
     "pageTitle": "Our Pricing",
-    "pageDescription": "Flexible pricing plans from Astoria Systems for communication, IT security, digital infrastructure and software development.",
+    "pageDescription": "Packages from Astoria Systems for websites, customer portals, custom software and IT security. Prices on request.",
     "monthly": "monthly",
     "getStarted": "Get Started",
     "contactUs": "Contact Us",
@@ -395,19 +354,19 @@
       "name": "Starter",
       "price": "On Request",
       "description": "Ideal for small businesses and startups",
-      "features": ["Basic Communication", "Email & Chat", "Basic IT Security", "Cloud Hosting", "Standard Support"]
+      "features": ["Website with Astoria Studio", "Your own domain", "Test page for changes", "Hosting and operations", "Support by email and phone"]
     },
     "professional": {
       "name": "Professional",
       "price": "On Request",
       "description": "For growing businesses with higher requirements",
-      "features": ["Advanced Communication", "VoIP & Video Conferencing", "Enhanced IT Security", "CRM Integration", "Basic ERP Functions", "Priority Support"]
+      "features": ["Everything in Starter", "Customer portal with sign-in", "Two-factor sign-in", "Telephony, chat and video meetings", "Email on your own domain", "Connection to existing systems", "Monitoring"]
     },
     "enterprise": {
       "name": "Enterprise",
       "price": "Custom",
       "description": "Tailored solutions for large organizations",
-      "features": ["Complete Communication Suite", "Maximum IT Security", "Full ERP System", "Custom Software Development", "IoT Integration", "Dedicated Account Manager", "24/7 Premium Support"]
+      "features": ["Custom software and apps", "iOS, Android, desktop and web", "LiDAR, GPS and IoT", "Security concept and hardening", "Proxmox and your own infrastructure", "Operations as agreed", "24/7 support"]
     }
   },
   "help": {
@@ -419,10 +378,22 @@
     "supportTitle": "Direct Support",
     "supportText": "Our support team is available to help with your questions and issues.",
     "questions": [
-      { "q": "How can I access the customer login?", "a": "You can log into your customer portal at odoo.astoria.systems." },
-      { "q": "What support channels are available?", "a": "You can reach us by phone, email and through our contact form. QuickSupport is also available for immediate assistance." },
-      { "q": "Is there a free trial period?", "a": "Yes, we offer individual consultation and demonstration of our solutions. Contact us for more details." },
-      { "q": "How is my data protected?", "a": "All data is stored on GDPR-compliant servers in the EU. We use end-to-end encryption and regular security audits." }
+      {
+        "q": "How do I reach the customer login?",
+        "a": "Sign in to your customer area at studio.astoria.systems."
+      },
+      {
+        "q": "What support channels are available?",
+        "a": "You can reach us by phone, by email and through our contact form."
+      },
+      {
+        "q": "Can I see a solution beforehand?",
+        "a": "Yes, we offer individual advice and demonstrate our solutions. Get in touch."
+      },
+      {
+        "q": "How is my data protected?",
+        "a": "We encrypt data in transit, grant access rights sparingly and run customer portals on servers in the EU. We agree further measures for each project."
+      }
     ]
   },
   "jobs": {

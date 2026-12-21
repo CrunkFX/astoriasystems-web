@@ -7,20 +7,19 @@ import Container from '../ui/Container.astro';
 import GlassCard from '../ui/GlassCard.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import CTA from '../sections/CTA.astro';
-import LowpolyOverlay from '../visuals/LowpolyOverlay.astro';
 
 const serviceImages: Record<string, string> = {
-  communication: '/images/services/communication.jpg',
-  security: '/images/services/security.jpg',
-  infrastructure: '/images/services/infrastructure.jpg',
-  development: '/images/services/development.jpg',
+  communication: '/images/services/communication.webp',
+  security: '/images/services/security.webp',
+  infrastructure: '/images/services/infrastructure.webp',
+  development: '/images/services/development.webp',
 };
 
 const whyImages: Record<string, string> = {
-  communication: '/images/services/communication-why.jpg',
-  security: '/images/services/security-why.jpg',
-  infrastructure: '/images/services/infrastructure-why.jpg',
-  development: '/images/services/development-why.jpg',
+  communication: '/images/services/communication-why.webp',
+  security: '/images/services/security-why.webp',
+  infrastructure: '/images/services/infrastructure-why.webp',
+  development: '/images/services/development-why.webp',
 };
 
 interface Props {
@@ -40,7 +39,6 @@ const benefits = tArray(locale, `services.${serviceKey}.benefits`);
 const detailSections = tRaw(locale, `services.${serviceKey}.detailSections`) as { title: string; description: string; icon: string }[];
 const portfolio = tArray(locale, `services.${serviceKey}.portfolio`);
 const portfolioNote = t(locale, `services.${serviceKey}.portfolioNote`);
-const industrySolutions = tRaw(locale, `services.${serviceKey}.industrySolutions`) as { title: string; categories: { name: string; icon: string; items: string[] }[] } | undefined;
 
 const colorMap = {
   communication: {
@@ -135,24 +133,26 @@ const filledIcons: Record<string, string> = {
 
 // Map portfolio items to icons by keyword matching
 const portfolioIconMap: Record<string, string[]> = {
-  phone: ['DSL', 'VoIP', 'Telefon', 'Phone', 'Telekom', 'Telecommun'],
-  chat: ['Chat', 'Forum', 'Messaging', 'Firmeninter', 'Internal Com', 'Kommunikationsplattform', 'Communication Platform', 'Projektchat', 'Project Chat'],
-  email: ['E-Mail', 'Email', 'Mail', 'Massenmail', 'Mass Mail'],
-  video: ['Video', 'Webinar', 'Meeting'],
-  crm: ['CRM', 'Kunden', 'Customer', 'Vertrieb', 'Sales', 'Angebot', 'Quotation', 'Rechnung', 'Invoice', 'Shop', 'Ticket'],
-  automation: ['Automat', 'Marketing', 'Planungs', 'Planning', 'Aufgaben', 'Task', 'Projekt', 'Project', 'Persona', 'Staff', 'Schicht', 'Shift'],
-  training: ['Lern', 'Learn', 'Wiki', 'Wissen', 'Knowledge', 'Schulung', 'Training', 'Umfrage', 'Survey', 'Handbuch', 'Manual'],
-  encryption: ['Verschlüssel', 'Encrypt', 'Sicher', 'Secure', 'Haftung', 'Liability', 'DSGVO', 'GDPR', 'Passwort', 'Password'],
-  mfa: ['MFA', 'Mehrfaktor', 'Multi-Factor', 'Authentif'],
-  server: ['Server', 'Cloud', 'Hosting'],
-  api: ['API', 'Schnittstelle', 'Interface', 'WebHook', 'Webhook', 'Verknüpfung', 'Integration'],
-  mobile: ['App', 'Mobile', 'iOS', 'Android'],
-  sensor: ['Sensor', 'Kamera', 'Camera', 'LIDAR', 'Bewegung', 'Motion'],
-  database: ['Datenbank', 'Database'],
-  iot: ['IoT', 'Fertigung', 'Production', 'Werkstatt', 'Workshop', 'Barcode', 'Lager', 'Warehouse', 'Dropship'],
-  accounting: ['Buchhaltung', 'Account', 'DATEV', 'Kasse', 'POS', 'Bezahl', 'Payment', 'Steuer', 'Tax'],
-  hr: ['Mitarbeiter', 'HR', 'Employee', 'Urlaub', 'Leave', 'Absence', 'Vertrag', 'Contract'],
-  industry: ['Webseite', 'Website', 'Termin', 'Appointment', 'Booking', 'Kalender', 'Calendar', 'Veranstaltung', 'Event', 'Social', 'Signatur', 'Digital Sign', 'Qualität', 'Quality'],
+  phone: ['DSL', 'VoIP', '24/7'],
+  video: ['Video', 'Webinar'],
+  accounting: ['DATEV', 'Kasse', 'POS '],
+  sensor: ['LiDAR', 'IoT', 'Sensor', 'Status', 'Monitoring'],
+  iot: ['GPS'],
+  password: ['Zugangsdaten', 'Credential'],
+  encryption: ['Haftung', 'Liability', 'Verschlüssel', 'Encrypt', 'Härtung', 'Hardening', 'DKIM', 'Signiert', 'Signed'],
+  mfa: ['Zwei-Faktor', 'Two-Factor'],
+  api: ['API', 'Domains und DNS', 'Domains and DNS'],
+  mobile: ['Mobile', 'App Store', 'Offline'],
+  automation: ['KI-', 'AI ', 'Automat', 'Freigabe', 'Approval'],
+  crm: ['CRM', 'Kundenportal', 'Customer Portal', 'Ticket', 'Rollen', 'Roles'],
+  chat: ['chat', 'Feedback', 'Formular', 'Forms'],
+  email: ['E-Mail', 'Email', 'Postf', 'Mailbox'],
+  training: ['Schulung', 'Training', 'Konzept', 'Concept', 'Bedrohung', 'Threat'],
+  database: ['Ceph', 'Wiederherstellung', 'Recovery'],
+  server: ['Server', 'Proxmox', 'VMware', 'Netz', 'Network'],
+  cloud: ['Website'],
+  industry: ['Grundriss', 'Floor'],
+  custom: ['Desktop', 'Web'],
 };
 
 // Track used icons to avoid duplicates within same portfolio
@@ -219,7 +219,6 @@ const breadcrumbsJsonLd = [
     </Container>
   </section>
 
-  <LowpolyOverlay />
 
   <!-- Intro section with image -->
   <section class="py-6 lg:py-12 relative overflow-hidden">
@@ -230,27 +229,9 @@ const breadcrumbsJsonLd = [
           <img
             src={serviceImages[serviceKey]}
             alt={serviceTitle}
-            class="w-full h-full object-cover grayscale"
+            class="w-full h-full object-cover"
             loading="eager"
           />
-          <div class="absolute inset-0 bg-[#0e7490]/50 mix-blend-color"></div>
-          <canvas class="lowpoly-overlay-canvas absolute inset-0 w-full h-full mix-blend-overlay"></canvas>
-          <!-- Gradient for text readability -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent md:hidden"></div>
-          <!-- Benefit chips overlaid on image -->
-          <!-- Mobile: chips on image -->
-          <div class="absolute bottom-0 left-0 right-0 z-10 p-5 md:hidden">
-            <div class="flex flex-wrap gap-2">
-              {benefits.map((benefit) => (
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/10 backdrop-blur-sm border border-white/10">
-                  <svg class="h-3 w-3 text-[#00e5ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                  {benefit}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
 
         <!-- Mobile content (intro text below image) -->
@@ -258,6 +239,16 @@ const breadcrumbsJsonLd = [
           <p class="text-base text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)] leading-relaxed">
             {intro}
           </p>
+          <div class="flex flex-wrap gap-2 mt-5">
+            {benefits.map((benefit) => (
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium glass">
+                <svg class="h-3 w-3 text-[var(--color-accent-dark)] dark:text-[var(--color-accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                {benefit}
+              </span>
+            ))}
+          </div>
         </div>
 
         <!-- Tablet/Desktop content -->
@@ -398,74 +389,17 @@ const breadcrumbsJsonLd = [
     </section>
   )}
 
-  <!-- Industry Solutions (only for infrastructure) -->
-  {industrySolutions && (
-    <section class="py-20 lg:py-28 relative overflow-hidden">
-      <div class="absolute inset-0 animated-bg-grid opacity-30"></div>
-      <Container class="relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-14" data-reveal>
-          <div class="inline-flex items-center gap-3 mb-4">
-            <span class={`h-px w-12 bg-gradient-to-r ${colors.gradient} sd-line-grow`}></span>
-            <span class={`text-sm font-semibold uppercase tracking-widest ${colors.textLight}`}>
-              {locale === 'de' ? 'Branchen' : 'Industries'}
-            </span>
-            <span class={`h-px w-12 bg-gradient-to-r ${colors.gradient} sd-line-grow`}></span>
-          </div>
-          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold">{industrySolutions.title}</h2>
-        </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {industrySolutions.categories.map((category, catIndex) => (
-            <div class="sd-card-3d group" data-reveal data-reveal-delay={String(Math.min(catIndex + 1, 5))}>
-              <div class="sd-card-inner relative h-full" style={`--card-rgb: ${colors.rgb}; --card-rgb-end: ${colors.rgbEnd};`}>
-                <div class="sd-card-glow absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                <div class="relative glass rounded-2xl p-6 h-full overflow-hidden transition-all duration-500 group-hover:shadow-2xl border border-white/10 dark:border-white/5">
-                  <div class="sd-shimmer absolute inset-0 opacity-0 group-hover:opacity-100"></div>
-                  <div class="relative mb-4">
-                    <div class={`icon-lowpoly inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${colors.gradientVia} text-white shadow-md transition-all duration-500 group-hover:scale-110`} style={`box-shadow: 0 6px 16px rgba(${colors.rgb}, 0.2);`}>
-                      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                        <Fragment set:html={iconSvgs[category.icon] || iconSvgs.industry} />
-                      </svg>
-                    </div>
-                  </div>
-                  <h3 class="relative text-lg font-bold mb-3">{category.name}</h3>
-                  <div class="relative flex flex-wrap gap-2">
-                    {category.items.map((item) => (
-                      <span class={`sd-tag inline-block text-xs px-3 py-1.5 rounded-lg glass border ${colors.border} font-medium transition-all duration-300 hover:scale-105 cursor-default`} style={`--tag-rgb: ${colors.rgb};`}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </section>
-  )}
-
   <!-- Benefits / Why choose us -->
   <section class="py-20 lg:py-28">
     <Container>
       <div class="sd-why-block relative overflow-hidden rounded-3xl" data-reveal style={`--card-rgb: ${colors.rgb}; --card-rgb-end: ${colors.rgbEnd};`}>
-        <!-- Image background with filters + lowpoly -->
-        <div class="absolute inset-0 z-0">
-          <img
-            src={whyImages[serviceKey]}
-            alt=""
-            class="w-full h-full object-cover grayscale"
-            loading="lazy"
-          />
-          <div class="absolute inset-0 bg-[#0e7490]/50 mix-blend-color"></div>
-          <canvas class="lowpoly-overlay-canvas absolute inset-0 w-full h-full mix-blend-overlay"></canvas>
-        </div>
-        <!-- Glass overlay for readability -->
-        <div class="absolute inset-0 z-[1] bg-white/80 dark:bg-[#0a0e1a]/80 backdrop-blur-md"></div>
+        <!-- Heller bzw. dunkler Verlauf, rechts das Foto -->
+        <div class="absolute inset-0 z-0 bg-gradient-to-br from-white via-[#eefbfc] to-[#bfeef2] dark:from-[#0a1626] dark:via-[#0b2a38] dark:to-[#0f5561]"></div>
         <!-- Lowpoly pattern overlay -->
         <div class="sd-card-lowpoly absolute inset-0 z-[1] pointer-events-none"></div>
         <!-- Content -->
         <div class="relative z-[2] p-8 md:p-12 lg:p-16">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl lg:max-w-[52%]">
             <span class={`inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest mb-4 ${colors.textLight}`}>
               <span class={`h-1 w-8 rounded-full bg-gradient-to-r ${colors.gradient}`}></span>
               {locale === 'de' ? 'Ihre Vorteile' : 'Your Benefits'}
@@ -499,6 +433,16 @@ const breadcrumbsJsonLd = [
             </a>
           </div>
         </div>
+        <!-- Foto: mobil unter dem Text, ab lg rechts über die volle Höhe -->
+        <img
+          src={whyImages[serviceKey]}
+          alt=""
+          width="960"
+          height="1200"
+          class="sd-why-photo relative z-[1] block h-72 sm:h-96 w-full object-cover pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[46%]"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </Container>
   </section>
@@ -512,6 +456,18 @@ const breadcrumbsJsonLd = [
     .sd-intro-img {
       -webkit-mask-image: linear-gradient(to right, black 40%, transparent 100%);
       mask-image: linear-gradient(to right, black 40%, transparent 100%);
+    }
+  }
+
+  /* Foto im Vorteile-Block läuft zum Text hin weich aus */
+  .sd-why-photo {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%);
+    mask-image: linear-gradient(to bottom, transparent, black 30%);
+  }
+  @media (min-width: 1024px) {
+    .sd-why-photo {
+      -webkit-mask-image: linear-gradient(to right, transparent, black 32%);
+      mask-image: linear-gradient(to right, transparent, black 32%);
     }
   }
 
@@ -643,21 +599,6 @@ const breadcrumbsJsonLd = [
   .sd-portfolio-item { transition: transform 0.3s ease; }
   .sd-portfolio-item:hover { transform: translateY(-2px); }
 
-  /* Industry tag hover shimmer */
-  .sd-tag { position: relative; overflow: hidden; }
-  .sd-tag::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%; width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(var(--tag-rgb), 0.06), transparent);
-    transition: left 0.5s ease;
-  }
-  .sd-tag:hover::before { left: 100%; }
-  .sd-tag:hover {
-    border-color: rgba(var(--tag-rgb), 0.35);
-    box-shadow: 0 2px 8px rgba(var(--tag-rgb), 0.08);
-  }
-
   /* CTA button */
   .sd-cta-btn { position: relative; overflow: hidden; }
   .sd-cta-btn::before {
@@ -678,8 +619,7 @@ const breadcrumbsJsonLd = [
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     .sd-gradient-line, .sd-animated-border, .sd-shimmer,
-    .sd-bottom-line, .sd-line-grow, .sd-cta-btn::before,
-    .sd-tag::before {
+    .sd-bottom-line, .sd-line-grow, .sd-cta-btn::before {
       animation: none !important;
       transition: none !important;
     }

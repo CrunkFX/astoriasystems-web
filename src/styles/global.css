@@ -66,6 +66,25 @@
   }
 }
 
+/* Weihnachtsdeko nur in der Saison (Klasse setzt BaseLayout) */
+html:not(.weihnachten) .weihnachtsdeko {
+  display: none;
+}
+
+/* Saisondeko: nur das aktive Thema ist sichtbar (Klasse html.saison-<thema> setzt BaseLayout) */
+.saisondeko {
+  display: none;
+}
+html.saison-silvester .saison-silvester-deko,
+html.saison-neujahr .saison-neujahr-deko,
+html.saison-karneval .saison-karneval-deko,
+html.saison-ostern .saison-ostern-deko,
+html.saison-halloween .saison-halloween-deko,
+html.saison-martin .saison-martin-deko,
+html.saison-nikolaus .saison-nikolaus-deko {
+  display: block;
+}
+
 /* Scrollbalken ausblenden (für Slider o. ä.) */
 .no-scrollbar {
   -ms-overflow-style: none;
