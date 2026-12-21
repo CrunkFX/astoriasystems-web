@@ -37,7 +37,7 @@ const ui = {
 
     <!-- Case Studies (datengetrieben, siehe src/data/references.ts) -->
     {caseStudies.map((cs) => (
-      <article class="mt-16 lg:mt-20" data-reveal>
+      <article id={cs.slug} class="mt-16 lg:mt-20 scroll-mt-28" data-reveal>
         <span class="inline-block text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-3">
           {cs.tag[locale]}
         </span>

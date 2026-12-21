@@ -176,38 +176,6 @@ const {
           textRevealObserver.observe(el);
         });
 
-        /* 3. Stats count-up animation */
-        var countObserver = new IntersectionObserver(function(entries) {
-          entries.forEach(function(e) {
-            if (e.isIntersecting) {
-              var el = e.target;
-              var target = el.getAttribute('data-count-target');
-              if (!target) return;
-              var isNumber = /^\d+$/.test(target);
-              if (isNumber) {
-                var end = parseInt(target, 10);
-                var duration = 1500;
-                var start = performance.now();
-                function step(now) {
-                  var progress = Math.min((now - start) / duration, 1);
-                  var eased = 1 - Math.pow(1 - progress, 3);
-                  el.textContent = Math.floor(eased * end).toString();
-                  if (progress < 1) requestAnimationFrame(step);
-                  else el.textContent = target;
-                }
-                requestAnimationFrame(step);
-              } else {
-                el.textContent = target;
-              }
-              countObserver.unobserve(el);
-            }
-          });
-        }, { threshold: 0.3 });
-
-        document.querySelectorAll('[data-count-target]').forEach(function(el) {
-          countObserver.observe(el);
-        });
-
         /* 4. Parallax (desktop only, skip reduced motion) */
         if (!prefersReduced && !isMobile) {
           var parallaxEls = document.querySelectorAll('[data-parallax]');

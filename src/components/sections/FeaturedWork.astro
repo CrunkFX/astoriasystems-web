@@ -1,0 +1,136 @@
+---
+// Startseite: echte Projekte statt Kennzahlen. Links Lightframe groß, rechts drei weitere als Liste.
+import type { Locale } from '../../i18n/config';
+import { routeMap } from '../../i18n/config';
+import { projects } from '../../data/references';
+import { projectPath } from '../../data/projectPaths';
+import Container from '../ui/Container.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const refs = routeMap[locale].references;
+
+const ui = {
+  de: {
+    title: 'Aus unserer Entwicklung',
+    lead: 'Eigene Produkte und Lösungen für Kunden, vom 3D-Scan bis zur App fürs Gelände.',
+    all: 'Alle Referenzen',
+    main: 'Unser Framework für 3D-Scans: Apps erfassen damit ganze Wohnungen mit iPhone oder iPad und erhalten ein vermessenes 3D-Modell.',
+    client: 'Kundenprojekt',
+    scan: 'Räume mit dem iPhone scannen, Flächen und Grundrisse ableiten.',
+    dognav: 'Hund und Mensch live per GPS verfolgen, auch ohne Netz im Gelände.',
+    symtag: 'Symptome und Ernährung festhalten, mit klarem Bericht für den Arzttermin.',
+  },
+  en: {
+    title: 'What we have built',
+    lead: 'Our own products and solutions for clients, from 3D scans to apps for the field.',
+    all: 'All references',
+    main: 'Our framework for 3D scans: apps use it to capture entire flats with an iPhone or iPad and get a measured 3D model.',
+    client: 'Client project',
+    scan: 'Scan rooms with an iPhone and derive floor areas and floor plans.',
+    dognav: 'Follow dog and handler live via GPS, even without a signal in the field.',
+    symtag: 'Record symptoms and food, with a clear report for the doctor’s appointment.',
+  },
+}[locale];
+
+const get = (slug: string) => projects.find((p) => p.slug === slug)!;
+const main = get('lightframe');
+
+const rows = [
+  { name: 'mkmScan', status: ui.client, text: ui.scan, href: `${refs}#mkmscan`, img: '/images/references/mkmscan-1.webp' },
+  { name: get('dognav').name, status: get('dognav').status[locale], text: ui.dognav, href: projectPath('dognav', locale), img: '/images/references/dognav-1.webp' },
+  { name: get('symtag').name, status: get('symtag').status[locale], text: ui.symtag, href: projectPath('symtag', locale), img: '/images/references/symtag-kachel.webp' },
+];
+
+const sec = 'text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)]';
+const line = 'border-[var(--color-border)] dark:border-white/10';
+const arrow = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
+---
+
+<section class={`py-20 lg:py-28 border-t ${line} bg-[var(--color-surface-secondary)]/80 dark:bg-[var(--color-dark-bg)]/75`}>
+  <Container>
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 mb-10 lg:mb-12" data-reveal>
+      <div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-balance mb-4">{ui.title}</h2>
+        <p class={`text-lg max-w-[38rem] text-pretty ${sec}`}>{ui.lead}</p>
+      </div>
+      <a href={refs} class="fw-link inline-flex items-center gap-2 py-2 font-semibold">
+        {ui.all}
+        <svg class="fw-arrow h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={arrow} /></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+      <a href={projectPath(main.slug, locale)} class="fw-link lg:col-span-7 min-w-0 block" data-reveal>
+        <div class={`aspect-[16/9] overflow-hidden rounded-2xl border ${line}`}>
+          <img src={main.cover!.src} alt={main.cover!.alt} width="1600" height="900" class="fw-img h-full w-full object-cover" loading="lazy" decoding="async" />
+        </div>
+        <h3 class="mt-6 flex items-center gap-2 text-2xl font-bold">
+          {main.name}
+          <svg class="fw-arrow h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={arrow} /></svg>
+        </h3>
+        <p class={`mt-2 text-lg leading-relaxed max-w-[38rem] text-pretty ${sec}`}>{ui.main}</p>
+      </a>
+
+      <ul class={`lg:col-span-5 min-w-0 self-start border-t ${line}`} data-reveal>
+        {rows.map((r) => (
+          <li class={`border-b ${line}`}>
+            <a href={r.href} class="fw-link flex items-center gap-5 py-5">
+              <div class={`h-24 w-24 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-xl border ${line}`}>
+                <img src={r.img} alt="" width="224" height="224" class="fw-img h-full w-full object-cover object-top" loading="lazy" decoding="async" />
+              </div>
+              <div class="min-w-0">
+                <h3 class="flex items-center gap-2 text-lg font-semibold">
+                  {r.name}
+                  <svg class="fw-arrow h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={arrow} /></svg>
+                </h3>
+                <p class={`mt-1 leading-relaxed text-pretty ${sec}`}>{r.text}</p>
+                <p class={`mt-1 text-sm ${sec}`}>{r.status}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .fw-link {
+    transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fw-link:active {
+    opacity: 0.75;
+  }
+  .fw-arrow {
+    color: var(--color-accent-dark);
+  }
+  :global(.dark) .fw-arrow {
+    color: var(--color-accent);
+  }
+  .fw-arrow,
+  .fw-img {
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .fw-link:hover .fw-arrow {
+      transform: translateX(3px);
+    }
+    .fw-link:hover .fw-img {
+      transform: scale(1.03);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fw-arrow,
+    .fw-img {
+      transition: none;
+    }
+    .fw-link:hover .fw-arrow,
+    .fw-link:hover .fw-img {
+      transform: none;
+    }
+  }
+</style>

@@ -256,25 +256,6 @@
       "learnMore": "Mehr erfahren"
     }
   },
-  "stats": {
-    "title": "Astoria Systems auf einen Blick",
-    "platforms": {
-      "value": "5",
-      "label": "Plattformen: iOS, Android, Windows, macOS und Linux"
-    },
-    "scans": {
-      "value": "3D",
-      "label": "Raumscans per LiDAR mit dem iPhone"
-    },
-    "hosting": {
-      "value": "EU",
-      "label": "Serverstandort unserer Kundenportale"
-    },
-    "team": {
-      "value": "Ein",
-      "label": "Team für Entwicklung und Betrieb"
-    }
-  },
   "partners": {
     "title": "Unsere Partner",
     "subtitle": "Vertrauenswürdige Zusammenarbeit mit führenden Unternehmen"
