@@ -5,7 +5,6 @@ import Section from '../components/ui/Section.astro';
 import GlassCard from '../components/ui/GlassCard.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import CTA from '../components/sections/CTA.astro';
-import TeamGrid from '../components/sections/TeamGrid.astro';
 import { t } from '../i18n/utils';
 
 const locale = 'de';
@@ -48,7 +47,7 @@ const values = [
     <Container>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <div data-reveal="left">
-          <img src="/images/team/wand.webp" alt="Leuchtschrift „Astoria Systems“ an einer dunklen Wand aus Dreiecken" width="1200" height="800" loading="lazy" class="w-full h-auto rounded-2xl" />
+          <img src="/images/team/teambild.webp" alt="Gezeichnetes Teambild: acht Personen an einem runden Tisch vor der Leuchtschrift „Astoria Systems“" width="1200" height="800" loading="lazy" class="w-full h-auto rounded-2xl" />
         </div>
         <div data-reveal="right">
           <h2 class="text-3xl md:text-4xl font-bold mb-6">{t(locale, 'about.missionTitle')}</h2>
@@ -63,8 +62,6 @@ const values = [
       </div>
     </Container>
   </Section>
-
-  <TeamGrid locale={locale} />
 
   <!-- Values -->
   <Section variant="alt" class="!py-20 lg:!py-28">
