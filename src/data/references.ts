@@ -120,50 +120,203 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-// Weitere eigene Entwicklungen. `status` ehrlich halten: erst „Verfügbar“, wenn Kunden es nutzen können.
-export const projects: { name: string; status: Bilingual; desc: Bilingual; href?: string }[] = [
+// Eigene Entwicklungen als Showcases. `status` ehrlich halten: erst „Verfügbar“, wenn Kunden es nutzen können.
+// Bilder unter public/images/references/<projekt>-<n>.webp, nur echte Screenshots (Demodaten, keine Kundendaten).
+export interface Project {
+  slug: string;
+  name: string;
+  status: Bilingual;
+  tag: Bilingual;
+  lead: Bilingual;
+  bullets: { de: string[]; en: string[] };
+  links?: RefLink[];
+  gallery?: RefImage[];
+  // Statt Bildern ein echter Code-Ausschnitt (für Frameworks)
+  code?: { file: string; lines: string[] };
+}
+
+const shots = (slug: string, n: number, label: string, fit: 'cover' | 'contain' = 'contain'): RefImage[] =>
+  Array.from({ length: n }, (_, i) => ({ src: `/images/references/${slug}-${i + 1}.webp`, alt: `${label} – Screenshot ${i + 1}`, fit }));
+
+export const projects: Project[] = [
   {
+    slug: 'studio',
     name: 'Astoria Studio',
     status: { de: 'Verfügbar', en: 'Available' },
-    desc: {
-      de: 'Websites, die Sie mit Ihrem eigenen KI-Assistenten pflegen. Online geht eine Änderung erst nach Ihrer Freigabe.',
-      en: 'Websites you maintain with your own AI assistant. A change only goes live once you approve it.',
+    tag: { de: 'Eigenes Produkt · Websites · KI', en: 'Own product · Websites · AI' },
+    lead: {
+      de: 'Websites, die Sie im Gespräch mit Ihrem eigenen KI-Assistenten pflegen. Sie sagen Claude, was Sie sich wünschen. Astoria Studio setzt es um, zeigt jede Änderung auf einer Testadresse und stellt sie erst nach Ihrer Freigabe online.',
+      en: 'Websites you maintain by talking to your own AI assistant. You tell Claude what you want. Astoria Studio builds it, shows every change on a test address and only puts it online once you approve it.',
     },
-    href: 'https://studio.astoria.systems',
+    bullets: {
+      de: [
+        'Jede Änderung vorher ansehen, am Computer und auf dem Handy',
+        'Bilder, Videos und Dokumente direkt über Claude hochladen',
+        'Im Verlauf sehen, was wann geändert wurde und was schon online ist',
+        'Eigene Adresse mit verschlüsselter Verbindung, Anmeldung mit zweitem Faktor',
+      ],
+      en: [
+        'Preview every change on a computer and on a phone',
+        'Upload images, videos and documents straight through Claude',
+        'A history of what changed when and what is already online',
+        'Your own address with an encrypted connection, sign-in with a second factor',
+      ],
+    },
+    links: [{ label: 'studio.astoria.systems', href: 'https://studio.astoria.systems' }],
+    gallery: shots('studio', 3, 'Astoria Studio', 'cover'),
   },
   {
+    slug: 'lightframe',
+    name: 'Lightframe',
+    status: { de: 'Für Partner', en: 'For partners' },
+    tag: { de: 'Framework · iOS · LiDAR · React Native', en: 'Framework · iOS · LiDAR · React Native' },
+    lead: {
+      de: 'Unser Framework für 3D-Raumscans mit dem LiDAR-Sensor von iPhone und iPad. Lightframe steckt in mkmScan und bringt den kompletten Scan-Ablauf als fertige Komponente in Ihre App: Kamera, Erfassung, Fehlerkorrektur und 3D-Vorschau.',
+      en: 'Our framework for 3D room scans with the LiDAR sensor of iPhone and iPad. Lightframe powers mkmScan and brings the complete scanning flow into your app as a ready-made component: camera, capture, drift correction and 3D preview.',
+    },
+    bullets: {
+      de: [
+        'Fertige Komponenten: <CaptureScanner/> für den ganzen Scan, <BundlePreview/> für die texturierte 3D-Ansicht zum Drehen und Zoomen',
+        'Live-Kamerabild mit Abdeckungsanzeige: Der Nutzer sieht, welche Flächen schon erfasst sind',
+        'Automatische Schleifenerkennung und Driftkorrektur, scharfe Schlüsselbilder für die Textur',
+        'Speicherbedarf wächst mit der Fläche statt mit der Zeit, auch große Räume bleiben stabil',
+        'Standpunkt-Modus für Präzisionsmessungen aus gemittelten Tiefenbildern',
+        'Scan-Paket mit Tiefendaten, Kameraposen, Kalibrierung und Fotos, bereit für die Rekonstruktion zum vermessenen, texturierten 3D-Modell',
+        'Vorkompiliert: kein C++-Build, Ihr Xcode-Build dauert Sekunden',
+        'React Native 0.71+ mit alter und neuer Architektur, Expo-Plugin, Flutter geplant',
+        'Partner-API für fortsetzbare Uploads, Auftragsstatus, Chat und Webhooks',
+        'BSD-3-Lizenz, Binärdatei ohne GPL-Abhängigkeiten, frei für kommerzielle Apps',
+      ],
+      en: [
+        'Ready-made components: <CaptureScanner/> for the whole scan, <BundlePreview/> for a textured 3D view to orbit and zoom',
+        'Live camera view with a coverage overlay: users see which surfaces are already captured',
+        'Automatic loop closure and drift correction, sharp keyframes for texturing',
+        'Memory grows with area, not with time, so large rooms stay stable',
+        'Station mode for precision measurements from averaged depth frames',
+        'Scan bundle with depth data, camera poses, calibration and photos, ready for reconstruction into a measured, textured 3D model',
+        'Precompiled: no C++ build, your Xcode build takes seconds',
+        'React Native 0.71+ on the old and new architecture, Expo plugin, Flutter planned',
+        'Partner API for resumable uploads, order status, chat and webhooks',
+        'BSD-3 licence, binary without GPL dependencies, free for commercial apps',
+      ],
+    },
+    code: {
+      file: 'ScanScreen.tsx',
+      lines: [
+        "import { CaptureScanner } from '@astoriasystems/lightframe';",
+        '',
+        'export function ScanScreen() {',
+        '  return (',
+        '    <CaptureScanner',
+        '      style={{ flex: 1 }}',
+        '      onFinished={({ bundlePath }) => upload(bundlePath)}',
+        '    />',
+        '  );',
+        '}',
+      ],
+    },
+  },
+  {
+    slug: 'dognav',
     name: 'DogNav',
     status: { de: 'Verfügbar', en: 'Available' },
-    desc: {
-      de: 'App für Nachsuche, Mantrailing und Hundearbeit: GPS-Aufzeichnung, Karten und Auswertung der Fährte.',
-      en: 'App for tracking, mantrailing and working dogs: GPS recording, maps and trail analysis.',
+    tag: { de: 'Eigenes Produkt · iOS · Android', en: 'Own product · iOS · Android' },
+    lead: {
+      de: 'Die App für Nachsuche, Mantrailing und Hundearbeit. DogNav zeichnet Hund und Mensch live per GPS auf, funktioniert auch ohne Netz im Gelände und wertet die Fährte danach genau aus.',
+      en: 'The app for tracking, mantrailing and working dogs. DogNav records dog and handler live via GPS, works without a signal out in the field and analyses the trail in detail afterwards.',
     },
-    href: 'https://dognav.app',
+    bullets: {
+      de: [
+        'Live-Aufzeichnung von Hund und Mensch, robust und offline-fähig',
+        'Auswertung mit Segmenten, Suchmustern und Abweichung zwischen Mensch und Hund',
+        'Marker mit Fotos, Koordinaten und Details festhalten und teilen',
+        'Wetterdaten direkt im Gelände, dazu Hunde, GPS-Tracker und Kalender an einem Ort',
+      ],
+      en: [
+        'Live recording of dog and handler, robust and offline-capable',
+        'Analysis with segments, search patterns and the deviation between handler and dog',
+        'Save and share markers with photos, coordinates and details',
+        'Weather data right in the field, plus dogs, GPS trackers and calendar in one place',
+      ],
+    },
+    links: [{ label: 'dognav.app', href: 'https://dognav.app' }],
+    gallery: shots('dognav', 5, 'DogNav'),
   },
   {
+    slug: 'symtag',
     name: 'Symtag',
     status: { de: 'Bald verfügbar', en: 'Coming soon' },
-    desc: {
-      de: 'Privates Symptom- und Ernährungstagebuch für den nächsten Arzttermin. Verschlüsselt, offline und ohne Benutzerkonto.',
-      en: 'Private symptom and food diary for your next doctor’s appointment. Encrypted, offline and without an account.',
+    tag: { de: 'Eigenes Produkt · iOS · Android · Gesundheit', en: 'Own product · iOS · Android · Health' },
+    lead: {
+      de: 'Ein privates Symptom- und Ernährungstagebuch für den nächsten Arzttermin. Symtag hält fest, was im Alltag passiert, und macht daraus einen klaren Bericht für das Gespräch in der Praxis.',
+      en: 'A private symptom and food diary for your next doctor’s appointment. Symtag records what happens day to day and turns it into a clear report for the conversation at the practice.',
     },
-    href: 'https://www.symtag.app',
+    bullets: {
+      de: [
+        'Symptome, Ernährung, Medikamente, Zyklus, Befinden und Vitalwerte in einem Tagebuch',
+        'Verlauf auf einen Blick und Bericht als PDF für den Arzttermin',
+        'Funktioniert ohne Internet und ohne Benutzerkonto',
+        'Daten bleiben verschlüsselt auf dem eigenen Gerät',
+      ],
+      en: [
+        'Symptoms, food, medication, cycle, wellbeing and vital signs in one diary',
+        'History at a glance and a PDF report for the doctor’s appointment',
+        'Works without internet and without an account',
+        'Data stays encrypted on your own device',
+      ],
+    },
+    links: [{ label: 'symtag.app', href: 'https://www.symtag.app' }],
+    gallery: shots('symtag', 4, 'Symtag', 'cover'),
   },
   {
+    slug: 'mail',
     name: 'Astoria Mail',
     status: { de: 'In Entwicklung', en: 'In development' },
-    desc: {
-      de: 'Mail-App für iOS, Android, Windows, macOS und Linux, mit mehreren Konten, Offline-Nutzung und verschlüsselter Datenbank auf dem Gerät.',
-      en: 'Mail app for iOS, Android, Windows, macOS and Linux, with multiple accounts, offline use and an encrypted database on the device.',
+    tag: { de: 'Eigenes Produkt · iOS · Android · Windows · macOS · Linux', en: 'Own product · iOS · Android · Windows · macOS · Linux' },
+    lead: {
+      de: 'Eine Mail-App für alle Geräte aus einem Guss. Mehrere Konten in einem Posteingang, auch offline nutzbar, mit verschlüsselter Datenbank auf dem Gerät.',
+      en: 'One mail app for every device, built as one. Several accounts in one inbox, usable offline, with an encrypted database on the device.',
     },
+    bullets: {
+      de: [
+        'Gemeinsamer Posteingang für alle Konten, Filter für ungelesen, markiert und Anhänge',
+        'Auch offline nutzbar, Senden lässt sich rückgängig machen',
+        'Bilder aus dem Internet sind blockiert, bis Sie sie erlauben',
+        'Helles und dunkles Design auf Desktop, Tablet und Handy',
+      ],
+      en: [
+        'One inbox for all accounts, filters for unread, flagged and attachments',
+        'Works offline too, sending can be undone',
+        'Images from the internet stay blocked until you allow them',
+        'Light and dark design on desktop, tablet and phone',
+      ],
+    },
+    gallery: [...shots('mail', 4, 'Astoria Mail').map((s, i) => (i === 0 ? { ...s, fit: 'cover' as const } : s))],
   },
   {
+    slug: 'cloud',
     name: 'Astoria Cloud',
     status: { de: 'In Entwicklung', en: 'In development' },
-    desc: {
-      de: 'Dateiablage, die Dateien schon im Browser verschlüsselt und in der EU speichert.',
-      en: 'File storage that encrypts files in the browser and stores them in the EU.',
+    tag: { de: 'Eigenes Produkt · Web · Dateien', en: 'Own product · Web · Files' },
+    lead: {
+      de: 'Die Dateiablage zu Astoria Studio. Dateien werden schon im Browser verschlüsselt und in der EU gespeichert. Websites und Cloud teilen sich einen Speicher.',
+      en: 'The file storage for Astoria Studio. Files are encrypted in the browser and stored in the EU. Websites and cloud share one storage plan.',
     },
+    bullets: {
+      de: [
+        'Gemeinsame Ordner für das ganze Team und eigene Dateien',
+        'Links zum Teilen mit Ablaufdatum, Passwort und Download-Grenze',
+        'Vorschau für Bilder und PDFs, Liste oder Kacheln',
+        'Papierkorb mit Rückgängig und Übersicht über den Speicher',
+      ],
+      en: [
+        'Shared folders for the whole team and personal files',
+        'Share links with an expiry date, password and download limit',
+        'Preview for images and PDFs, list or tile view',
+        'Trash with undo and an overview of your storage',
+      ],
+    },
+    gallery: shots('cloud', 4, 'Astoria Cloud', 'cover'),
   },
 ];
 
