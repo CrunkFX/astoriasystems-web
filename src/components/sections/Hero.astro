@@ -18,7 +18,7 @@ const routes = routeMap[locale];
 <Container class="relative z-10 pt-32 pb-20">
     <div class="max-w-5xl mx-auto text-center">
       <!-- Headline -->
-      <h1 class="text-[clamp(2.25rem,8.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] font-bold tracking-tight leading-[1.08] mb-8 break-words hyphens-auto animate-fade-in-up animate-delay-2">
+      <h1 class="text-[clamp(1.5rem,8.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] font-bold tracking-tight leading-[1.08] mb-8 break-words hyphens-auto animate-fade-in-up animate-delay-2">
         <span class="text-[var(--color-text-primary)] dark:text-white">
           {locale === 'de' ? 'Wir entwickeln' : 'We develop'}
         </span>
@@ -69,8 +69,12 @@ const routes = routeMap[locale];
 
 <style is:global>
   #cyber-text-wrap {
+    /* Genau zwei Zeilen (line-height 1.08) und nie umbrechen: Sonst springt der Text darunter,
+       wenn die Zwischenbuchstaben beim Mischen breiter sind als das fertige Wort. */
     display: block;
-    min-height: 2.1em;
+    height: 2.16em;
+    white-space: nowrap;
+    hyphens: none;
   }
   #cyber-text {
     display: inline;
@@ -96,7 +100,9 @@ const routes = routeMap[locale];
     var currentIndex = 0;
     var holdTime = 3000;
     var running = false;
-    var scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    /* Groß bleibt groß, klein bleibt klein, ohne die breiten m und w: hält die Zeile gleich breit. */
+    var lower = 'abcdefghiknopqrsuvxyz';
+    var upper = 'ABCDEFGHKLNPRSTUVXYZ';
 
     function scrambleTo(callback) {
       currentIndex = (currentIndex + 1) % words.length;
@@ -125,7 +131,8 @@ const routes = routeMap[locale];
           } else if (count >= charIterations[j]) {
             result += target[j];
           } else {
-            result += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+            var pool = target[j] === target[j].toLowerCase() ? lower : upper;
+            result += pool[Math.floor(Math.random() * pool.length)];
           }
         }
         textEl.innerHTML = result.replace(/\n/g, '<br>');
