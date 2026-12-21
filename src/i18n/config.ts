@@ -57,6 +57,14 @@ export function getAlternatePath(currentPath: string, fromLocale: Locale, toLoca
   if (routeKey && routeMap[toLocale][routeKey]) {
     return routeMap[toLocale][routeKey];
   }
+  // Unterseiten mit gleichem Slug in beiden Sprachen, z. B. /referenzen/lightframe ↔ /en/references/lightframe
+  const normalized = currentPath.replace(/\/$/, '');
+  const parentKey = Object.keys(routeMap[fromLocale])
+    .filter((key) => key !== 'home' && normalized.startsWith(routeMap[fromLocale][key] + '/'))
+    .sort((a, b) => routeMap[fromLocale][b].length - routeMap[fromLocale][a].length)[0];
+  if (parentKey && routeMap[toLocale][parentKey]) {
+    return routeMap[toLocale][parentKey] + normalized.slice(routeMap[fromLocale][parentKey].length);
+  }
   return routeMap[toLocale].home;
 }
 

@@ -1,0 +1,99 @@
+---
+// Lightbox, Endlos-Slider und Klick zum Vergrößern für alle [data-slider] der Seite.
+---
+
+<!-- Lightbox / Bild-Popup -->
+<div id="ref-lightbox" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/90 p-4">
+  <button class="ref-lb-close absolute top-4 right-4 h-10 w-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Schließen">
+    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+  </button>
+  <button class="ref-lb-prev absolute left-3 sm:left-6 h-11 w-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Zurück">
+    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+  </button>
+  <img class="ref-lb-img max-h-[88vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" alt="" />
+  <button class="ref-lb-next absolute right-3 sm:right-6 h-11 w-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Weiter">
+    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- Lightbox ----
+    var lb = document.getElementById('ref-lightbox');
+    var lbImg = lb && lb.querySelector('.ref-lb-img');
+    var list = [];
+    var idx = 0;
+    function renderLb() { var it = list[idx]; if (it && lbImg) { lbImg.src = it.src; lbImg.alt = it.alt || ''; } }
+    function openLb(items, i) { list = items; idx = i; renderLb(); lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    function closeLb() { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; }
+    function navLb(d) { if (!list.length) return; idx = (idx + d + list.length) % list.length; renderLb(); }
+    if (lb) {
+      lb.querySelector('.ref-lb-close').addEventListener('click', closeLb);
+      lb.querySelector('.ref-lb-prev').addEventListener('click', function (e) { e.stopPropagation(); navLb(-1); });
+      lb.querySelector('.ref-lb-next').addEventListener('click', function (e) { e.stopPropagation(); navLb(1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') navLb(-1);
+        else if (e.key === 'ArrowRight') navLb(1);
+      });
+    }
+
+    // ---- Slider: fließendes Endlos-Autoscroll + Klick zum Vergrößern ----
+    document.querySelectorAll('[data-slider]').forEach(function (s) {
+      var track = s.querySelector('.ref-slider-track');
+      if (!track) return;
+
+      // Bildliste (nur Originale, ohne Klone) für die Lightbox
+      var originals = [];
+      Array.prototype.forEach.call(track.querySelectorAll('div:not([data-clone]) img'), function (im) {
+        originals.push({ src: im.getAttribute('src'), alt: im.getAttribute('alt') });
+      });
+      Array.prototype.forEach.call(track.querySelectorAll('img'), function (im) {
+        im.addEventListener('click', function () {
+          var src = im.getAttribute('src');
+          var i = 0;
+          for (var k = 0; k < originals.length; k++) { if (originals[k].src === src) { i = k; break; } }
+          openLb(originals, i);
+        });
+      });
+
+      if (reduce) return;
+      // Geschwindigkeit konstant halten: Dauer aus Set-Breite ableiten
+      function applyDuration() {
+        var setWidth = track.scrollWidth / 2; // eine Bildreihe (Inhalt verdoppelt)
+        if (setWidth <= 0) return;
+        var pxPerSec = 14; // langsam, weich
+        track.style.setProperty('--marquee-duration', (setWidth / pxPerSec).toFixed(1) + 's');
+      }
+      // nach Bild-Load erneut berechnen (Breiten ändern sich)
+      applyDuration();
+      Array.prototype.forEach.call(track.querySelectorAll('img'), function (im) {
+        if (!im.complete) im.addEventListener('load', applyDuration, { once: true });
+      });
+      var rt;
+      window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(applyDuration, 200); });
+    });
+  })();
+</script>
+
+<style is:global>
+  @keyframes ref-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ref-slider-track {
+    animation: ref-marquee var(--marquee-duration, 40s) linear infinite;
+    will-change: transform;
+  }
+  [data-slider]:hover .ref-slider-track,
+  [data-slider]:focus-within .ref-slider-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ref-slider-track { animation: none; }
+  }
+</style>
