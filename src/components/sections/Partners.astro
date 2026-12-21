@@ -11,13 +11,15 @@ interface Props {
 const { locale } = Astro.props;
 
 const partners = [
-  { name: 'Odoo', url: 'https://www.odoo.com', logo: '/images/partners/odoo.svg' },
   { name: 'OVHcloud', url: 'https://www.ovhcloud.com', logo: '/images/partners/ovhcloud.svg' },
   { name: 'Netcup', url: 'https://www.netcup.de', logo: '/images/partners/netcup.svg' },
   { name: 'Nano Fassadendämmung', url: 'https://www.nanofassadendaemmung.de', logo: '/images/partners/nano.svg' },
   { name: 'mkmFloor', url: 'https://www.mkmfloor.de', logo: '/images/partners/mkmfloor.svg' },
   { name: 'BauPVO e.V.', url: 'https://www.baupvo.de', logo: '/images/partners/baupvo.svg' },
 ];
+
+// Fünf Logos allein sind schmaler als der Container; doppelt läuft das Band ohne Lücke.
+const track = [...partners, ...partners];
 ---
 
 <Section class="!py-20 lg:!py-28">
@@ -37,13 +39,15 @@ const partners = [
       <div class="partner-marquee flex">
         <!-- First set -->
         <div class="partner-marquee-track flex items-center gap-8 shrink-0">
-          {partners.map((partner) => (
+          {track.map((partner, i) => (
             <a
               href={partner.url}
               target="_blank"
               rel="noopener noreferrer"
               class="flex items-center justify-center w-[180px] py-3 shrink-0 opacity-60 hover:opacity-100 transition-opacity"
               aria-label={partner.name}
+              aria-hidden={i >= partners.length ? 'true' : undefined}
+              tabindex={i >= partners.length ? -1 : undefined}
             >
               <img
                 src={partner.logo}
@@ -55,7 +59,7 @@ const partners = [
         </div>
         <!-- Duplicate set for seamless loop -->
         <div class="partner-marquee-track flex items-center gap-8 shrink-0" aria-hidden="true">
-          {partners.map((partner) => (
+          {track.map((partner) => (
             <a
               href={partner.url}
               target="_blank"
@@ -78,7 +82,7 @@ const partners = [
 
 <style>
   .partner-marquee {
-    animation: partner-scroll 15s linear infinite;
+    animation: partner-scroll 25s linear infinite;
   }
   .partner-marquee:hover {
     animation-play-state: paused;

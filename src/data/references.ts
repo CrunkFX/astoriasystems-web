@@ -124,34 +124,34 @@ export const caseStudies: CaseStudy[] = [
 export const focusAreas: { tag: Bilingual; title: Bilingual; desc: Bilingual }[] = [
   {
     tag: { de: 'Kommunikation', en: 'Communication' },
-    title: { de: 'Unternehmensweite Kommunikationsplattform', en: 'Company-wide communication platform' },
+    title: { de: 'E-Mail, Support und Statusseiten', en: 'Email, support and status pages' },
     desc: {
-      de: 'VoIP-Telefonie, Team- und Kundenchat sowie KI-gestützte Bots – interne und externe Kommunikation aus einer Hand.',
-      en: 'VoIP telephony, team and customer chat plus AI-powered bots – internal and external communication from a single source.',
+      de: 'E-Mail mit eigener Domain, Ticketsysteme, Feedback-Portale und Statusseiten, die Ihre Kunden auf dem Laufenden halten.',
+      en: 'Email on your own domain, ticket systems, feedback portals and status pages that keep your customers informed.',
     },
   },
   {
     tag: { de: 'IT-Sicherheit', en: 'IT security' },
     title: { de: 'Sichere, DSGVO-konforme Infrastruktur', en: 'Secure, GDPR-compliant infrastructure' },
     desc: {
-      de: 'Härtung, Verschlüsselung und kontinuierliches Monitoring für ausfallsichere Systeme mit Hosting in der EU.',
-      en: 'Hardening, encryption and continuous monitoring for resilient systems hosted in the EU.',
+      de: 'Härtung, Verschlüsselung und laufendes Monitoring. Kundenportale betreiben wir auf Servern in der EU.',
+      en: 'Hardening, encryption and continuous monitoring. We run customer portals on servers in the EU.',
     },
   },
   {
-    tag: { de: 'Infrastruktur', en: 'Infrastructure' },
-    title: { de: 'Skalierbare Cloud- & Server-Landschaften', en: 'Scalable cloud & server landscapes' },
+    tag: { de: 'Websites & Portale', en: 'Websites & portals' },
+    title: { de: 'Websites, Kundenportale & Betrieb', en: 'Websites, customer portals & operations' },
     desc: {
-      de: 'Planung, Migration und Betrieb performanter Infrastruktur – flexibel mitwachsend mit dem Unternehmen.',
-      en: 'Planning, migration and operation of high-performance infrastructure that grows with your business.',
+      de: 'Websites mit Astoria Studio, Portale für Aufträge und Kundenbereiche und die Server dahinter.',
+      en: 'Websites with Astoria Studio, portals for orders and customer areas, and the servers behind them.',
     },
   },
   {
     tag: { de: 'Software', en: 'Software' },
     title: { de: 'Individuelle Software, Web- & Mobile-Apps', en: 'Custom software, web & mobile apps' },
     desc: {
-      de: 'Maßgeschneiderte ERP-/CRM-Systeme und Anwendungen, exakt auf bestehende Prozesse zugeschnitten.',
-      en: 'Tailored ERP/CRM systems and applications, built precisely around your existing processes.',
+      de: 'Anwendungen für iOS, Android, Desktop und Web, zugeschnitten auf Ihre Abläufe und verbunden mit vorhandenen Systemen.',
+      en: 'Applications for iOS, Android, desktop and web, tailored to your processes and connected to existing systems.',
     },
   },
 ];
