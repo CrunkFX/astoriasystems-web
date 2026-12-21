@@ -38,7 +38,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       { title: b('Scannen', 'Scan'), text: b('Mit dem iPhone durch die Räume gehen. Was erfasst ist, wird auf dem Bildschirm sichtbar.', 'Walk through the rooms with the iPhone. Whatever is captured shows up on the screen.') },
       { title: b('Lücken schließen', 'Close gaps'), text: b('Fehlende Stellen sind sofort zu sehen und lassen sich noch vor Ort nachholen.', 'Missing spots are visible right away and can be filled in on site.') },
       { title: b('Prüfen', 'Check'), text: b('Direkt nach dem Scan liegt ein texturiertes 3D-Modell auf dem Gerät, zum Drehen und Zoomen.', 'Right after the scan a textured 3D model is on the device, ready to rotate and zoom.') },
-      { title: b('Übertragen', 'Upload'), text: b('Der Scan wird als ein Paket hochgeladen, auch bei großen Wohnungen.', 'The scan is uploaded as one package, even for large flats.') },
+      { title: b('Übertragen', 'Upload'), text: b('Der fertige Scan wird direkt aus der App übertragen, auch bei großen Wohnungen.', 'The finished scan is sent straight from the app, even for large flats.') },
       { title: b('Modell erhalten', 'Get the model'), text: b('Daraus entsteht ein genaues, vermessenes Modell mit Fototextur.', 'It becomes an accurate, measured model with photo texture.') },
     ],
     sections: [
@@ -73,22 +73,22 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         heading: b('Genau vermessen', 'Accurately measured'),
         text: b(
-          'Auf dem Server entsteht aus dem Scan das endgültige Modell. Dabei werden viele Messungen übereinandergelegt, Rauschen verschwindet und Wände werden gerade. Alles liegt in echten Metern vor und ist damit die Grundlage für Aufmaß und Wohnflächenberechnung.',
-          'On the server the scan becomes the final model. Many measurements are combined, noise disappears and walls become straight. Everything is in real metres, which makes it the basis for surveys and floor area calculation.',
+          'Aus dem Scan entsteht ein sauberes Modell mit geraden Wänden und echten Maßen. Es ist die Grundlage für Aufmaß und Wohnflächenberechnung.',
+          'The scan becomes a clean model with straight walls and real dimensions. It is the basis for surveys and floor area calculation.',
         ),
       },
       {
         heading: b('Stabil auch bei großen Flächen', 'Stable on large areas too'),
         text: b(
-          'Der Speicherbedarf wächst mit der gescannten Fläche, nicht mit der Dauer. Lange Scans laufen deshalb ruhig durch. Stürzt die App doch einmal ab, ist der bisherige Scan nicht verloren.',
-          'Memory use grows with the scanned area, not with the duration. Long scans therefore run smoothly. Should the app ever crash, the scan so far is not lost.',
+          'Auch lange Scans über viele Räume laufen ruhig durch. Der Fortschritt wird laufend gesichert, damit keine Arbeit verloren geht.',
+          'Even long scans across many rooms run smoothly. Progress is saved continuously, so no work is lost.',
         ),
       },
       {
         heading: b('In Ihre eigene App eingebaut', 'Built into your own app'),
         text: b(
-          'Lightframe ist ein Framework. Wir bauen den Scanner in Apps ein, die einen Raumscan brauchen, so wie in mkmScan. Für React-Native- und Expo-Apps ist er eine fertige Komponente, die mit wenigen Zeilen eingebunden ist.',
-          'Lightframe is a framework. We build the scanner into apps that need a room scan, just like in mkmScan. For React Native and Expo apps it is a ready-made component that takes a few lines to add.',
+          'Lightframe ist ein Framework. Wir bauen den Scanner in Apps ein, die einen Raumscan brauchen, so wie in mkmScan. Das geht auch bei Apps mit React Native und Expo.',
+          'Lightframe is a framework. We build the scanner into apps that need a room scan, just like in mkmScan. This also works for apps built with React Native and Expo.',
         ),
       },
     ],
@@ -136,8 +136,8 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         heading: b('Sicher von Anfang an', 'Secure from the start'),
         text: b(
-          'Jedes Konto meldet sich mit einem zweiten Faktor an. Sicherheitsupdates spielen wir zentral ein. Websites werden abgeschottet gebaut und geprüft, bevor sie online gehen.',
-          'Every account signs in with a second factor. We roll out security updates centrally. Websites are built in isolation and checked before they go online.',
+          'Jedes Konto meldet sich mit einem zweiten Faktor an. Um Sicherheitsupdates kümmern wir uns, und jede Website wird geprüft, bevor sie online geht.',
+          'Every account signs in with a second factor. We take care of security updates, and every website is checked before it goes online.',
         ),
       },
       {
@@ -343,8 +343,8 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         heading: b('Auch große Dateien', 'Large files too'),
         text: b(
-          'Große Dateien werden in Teilen hochgeladen. Getestet ist das mit 3 GB direkt im Browser.',
-          'Large files are uploaded in parts. This has been tested with 3 GB right in the browser.',
+          'Auch große Dateien wie Videos, Pläne oder Fotosammlungen laden Sie direkt im Browser hoch, ohne Zusatzprogramm.',
+          'Large files such as videos, plans or photo collections are uploaded right in the browser too, without any extra software.',
         ),
       },
       {

@@ -625,8 +625,8 @@ export const serviceDetails: Record<ServiceKey, ServiceDetailContent> = {
       {
         title: b('Zuverlässig im Alltag', 'Reliable in everyday use'),
         lead: b(
-          'Eine App muss auch ohne Netz funktionieren und auf vielen Geräten. Wir testen auf echten Geräten und begleiten bis in die Stores.',
-          'An app has to work without a connection and on many devices. We test on real devices and see it through to the stores.',
+          'Eine App muss auch ohne Netz funktionieren und auf vielen Geräten. Wir begleiten sie bis in die Stores und darüber hinaus.',
+          'An app has to work without a connection and on many devices. We see it through to the stores and beyond.',
         ),
         image: `${K}/dev-test.webp`,
         alt: b('Reihe von Smartphones beim Testen einer App', 'Row of phones testing an app'),
@@ -639,10 +639,10 @@ export const serviceDetails: Record<ServiceKey, ServiceDetailContent> = {
             ),
           },
           {
-            title: b('Getestet auf echten Geräten', 'Tested on real devices'),
+            title: b('Für viele Geräte', 'For many devices'),
             text: b(
-              'Bevor eine Version erscheint, läuft sie auf echten Smartphones und Tablets.',
-              'Before a version is released, it runs on real phones and tablets.',
+              'Ob kleines Smartphone oder großes Tablet: Die App passt sich an und bleibt gut bedienbar.',
+              'From a small phone to a large tablet: the app adapts and stays easy to use.',
             ),
           },
           {
