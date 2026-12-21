@@ -5,6 +5,7 @@ import Section from '../components/ui/Section.astro';
 import GlassCard from '../components/ui/GlassCard.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import CTA from '../components/sections/CTA.astro';
+import TeamGrid from '../components/sections/TeamGrid.astro';
 import { t } from '../i18n/utils';
 
 const locale = 'de';
@@ -63,6 +64,7 @@ const values = [
     </Container>
   </Section>
 
+  <TeamGrid locale={locale} />
 
   <!-- Values -->
   <Section variant="alt" class="!py-20 lg:!py-28">
