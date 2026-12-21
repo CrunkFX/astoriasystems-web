@@ -5,6 +5,7 @@ import { t } from '../../i18n/utils';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import WeihnachtenHero from '../seasonal/WeihnachtenHero.astro';
+import SaisonHero from '../seasonal/SaisonHero.astro';
 
 interface Props {
   locale: Locale;
@@ -65,6 +66,7 @@ const routes = routeMap[locale];
   <div class="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[var(--color-surface-primary)] dark:from-[var(--color-dark-bg)] to-transparent" aria-hidden="true"></div>
 
   <WeihnachtenHero />
+  <SaisonHero />
 </section>
 
 <style is:global>

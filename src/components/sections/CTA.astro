@@ -30,6 +30,27 @@ const routes = routeMap[locale];
     decoding="async"
   />
 
+  <!-- Saisondeko oben rechts, je Thema ein Bild (nur das aktive ist sichtbar, siehe BaseLayout) -->
+  {[
+    ['silvester', 'raketen', 271, 799, 'saison-cta-schmal'],
+    ['neujahr', 'hufeisen', 596, 800, 'saison-cta-haengend'],
+    ['karneval', 'luftschlangen', 640, 581, ''],
+    ['halloween', 'netz', 800, 795, ''],
+    ['ostern', 'zweig', 800, 651, ''],
+    ['martin', 'kette', 415, 800, 'saison-cta-haengend'],
+    ['nikolaus', 'sterne', 522, 800, 'saison-cta-haengend'],
+  ].map(([id, bild, bw, bh, extra]) => (
+    <img
+      class={`saisondeko saison-${id}-deko saison-cta ${extra} absolute top-0 right-0 w-auto max-w-none pointer-events-none select-none`}
+      src={`/images/saison/${id}/${bild}.webp`}
+      alt=""
+      width={bw}
+      height={bh}
+      loading="lazy"
+      decoding="async"
+    />
+  ))}
+
   <Container class="relative z-10 text-center">
     <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6" data-text-reveal>
       {t(locale, 'cta.title')}
@@ -48,3 +69,22 @@ const routes = routeMap[locale];
     </a>
   </Container>
 </section>
+
+<style>
+  .saison-cta { height: 8rem; }
+  .saison-cta-haengend { right: 1.5rem; height: 9rem; }
+  .saison-cta-schmal { right: 2rem; top: 1.5rem; height: 8rem; rotate: 18deg; }
+  @media (min-width: 1024px) {
+    .saison-cta { height: 11rem; }
+    .saison-cta-haengend { height: 13rem; }
+    .saison-cta-schmal { height: 11rem; }
+  }
+  @media (min-width: 1280px) {
+    .saison-cta { height: 15rem; }
+    .saison-cta-haengend { height: 17rem; right: 3rem; }
+  }
+  @media (min-width: 1536px) {
+    .saison-cta { height: 20rem; }
+    .saison-cta-haengend { height: 21rem; }
+  }
+</style>
