@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import ProjectDetail from '../../components/references/ProjectDetail.astro';
+import CTA from '../../components/sections/CTA.astro';
+import { t } from '../../i18n/utils';
+import { projects } from '../../data/references';
+import { projectPath } from '../../data/projectPaths';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const locale = 'de';
+const { project } = Astro.props;
+const url = projectPath(project.slug, locale);
+---
+
+<BaseLayout
+  title={`${project.name}: ${project.tag.de.split(' · ').slice(1).join(', ') || project.tag.de} | Astoria Systems`}
+  description={project.lead.de.length > 158 ? project.lead.de.slice(0, project.lead.de.lastIndexOf(' ', 155)) + ' …' : project.lead.de}
+  locale={locale}
+  keywords={[project.name, ...project.tag.de.split(' · ')].join(', ')}
+  ogImage={project.cover?.src ?? project.gallery?.[0]?.src}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: t(locale, 'nav.references'), url: '/referenzen' },
+    { name: project.name, url },
+  ]}
+>
+  <ProjectDetail project={project} locale={locale}>
+    <Breadcrumbs
+      slot="breadcrumb"
+      locale={locale}
+      items={[
+        { label: t(locale, 'nav.references'), href: '/referenzen' },
+        { label: project.name, href: url },
+      ]}
+    />
+  </ProjectDetail>
+  <CTA locale={locale} />
+</BaseLayout>

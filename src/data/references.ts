@@ -131,6 +131,8 @@ export interface Project {
   bullets: { de: string[]; en: string[] };
   links?: RefLink[];
   gallery?: RefImage[];
+  // Titelbild für Karte und Detailseite, wenn es keine Screenshots gibt
+  cover?: RefImage;
   // Statt Bildern ein echter Code-Ausschnitt (für Frameworks)
   code?: { file: string; lines: string[] };
 }
@@ -176,34 +178,19 @@ export const projects: Project[] = [
     },
     bullets: {
       de: [
-        'SLAM-Engine in C++: verfolgt die Kameraposition, erkennt bereits gescannte Stellen wieder (Loop Closure) und optimiert den gesamten Posen-Graphen',
-        'Driftkorrektur: Am Ende wird jede Kameraposition anhand des optimierten Graphen korrigiert, Wände schließen sauber',
-        'LiDAR-Tiefendaten und ARKit-Mesh in Echtzeit, dargestellt mit Metal über dem Kamerabild',
-        'Abdeckungsanzeige: Gescannte Flächen stanzen sich aus einem dunklen Schleier, Lücken sind sofort sichtbar',
-        'Schlüsselbilder für die Textur: scharfe Fotos in 1440 px, automatisch nach Schärfe und Abdeckung ausgewählt',
-        'Texturierung direkt auf dem Gerät: Die Fotos werden auf das Mesh projiziert, das fertige Modell lässt sich drehen und zoomen',
-        'Rekonstruktion auf dem Server: Tiefenfusion zu einem Volumen, erneutes Feature-Matching für exakte Wände und daraus ein texturiertes Mesh',
-        'Speicher wächst mit der Fläche statt mit der Zeit: Mesh-Teile werden komprimiert gestreamt, auch große Gebäude laufen stabil',
-        'Standpunkt-Messung für Präzision: Das Gerät steht still, viele Tiefenbilder werden gefiltert und zu einer genauen Punktwolke gemittelt',
-        'Ein Scan-Paket mit Tiefendaten, Posen, Kalibrierung, Fotos und Mesh, in einem einheitlichen, metrischen Koordinatensystem',
-        'Absturzsicher: Die Aufnahme wird laufend in eine Datenbank geschrieben',
-        'Vorkompiliert als XCFramework, eingebunden über React Native und Expo, Flutter geplant',
+        'SLAM-Engine in C++ mit Loop Closure und Driftkorrektur',
+        'Live-Ansicht in Metal mit Abdeckungsanzeige',
+        'Texturiertes 3D-Modell direkt auf dem Gerät',
+        'Rekonstruktion auf dem Server aus Tiefendaten und Schlüsselbildern',
       ],
       en: [
-        'SLAM engine in C++: tracks the camera pose, recognises places already scanned (loop closure) and optimises the whole pose graph',
-        'Drift correction: at the end every camera pose is corrected from the optimised graph, so walls close cleanly',
-        'LiDAR depth data and ARKit mesh in real time, rendered with Metal over the camera image',
-        'Coverage view: scanned surfaces punch through a dark veil, gaps are visible at once',
-        'Keyframes for texturing: sharp 1440 px photos, chosen automatically by sharpness and coverage',
-        'Texturing right on the device: photos are projected onto the mesh, the finished model can be orbited and zoomed',
-        'Reconstruction on the server: depth fusion into a volume, a second feature-matching pass for exact walls and a textured mesh from it',
-        'Memory grows with area, not with time: mesh parts are streamed compressed, so even large buildings run stable',
-        'Station measurement for precision: the device stands still, many depth frames are filtered and averaged into an accurate point cloud',
-        'One scan bundle with depth data, poses, calibration, photos and mesh, in a single metric coordinate system',
-        'Crash-safe: the capture is written to a database continuously',
-        'Precompiled as an XCFramework, integrated via React Native and Expo, Flutter planned',
+        'SLAM engine in C++ with loop closure and drift correction',
+        'Live view in Metal with a coverage display',
+        'Textured 3D model right on the device',
+        'Reconstruction on the server from depth data and keyframes',
       ],
     },
+    cover: { src: '/images/references/lightframe-1.webp', alt: 'Illustration: gescannte Wohnung als texturiertes 3D-Modell, das in Mesh und LiDAR-Punkte übergeht, daneben ein iPhone mit dem Live-Scan', fit: 'cover' },
     code: {
       file: 'ScanScreen.tsx',
       lines: [
@@ -243,7 +230,7 @@ export const projects: Project[] = [
         'Weather data right in the field, plus dogs, GPS trackers and calendar in one place',
       ],
     },
-    links: [{ label: 'dognav.app', href: 'https://dognav.app' }],
+    links: [{ label: 'dognav.pro', href: 'https://www.dognav.pro' }],
     gallery: shots('dognav', 5, 'DogNav'),
   },
   {

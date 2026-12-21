@@ -1,0 +1,23 @@
+---
+import type { RefImage } from '../../data/references';
+
+interface Props {
+  gallery: RefImage[];
+  class?: string;
+}
+
+const { gallery, class: cls = 'h-72' } = Astro.props;
+---
+
+<div class:list={['relative overflow-hidden rounded-xl', cls]} data-slider>
+  <div class="ref-slider-track absolute top-0 left-0 h-full flex w-max">
+    {[...gallery, ...gallery].map((img, k) => (
+      <div
+        class="mr-3 shrink-0 h-full rounded-xl overflow-hidden border border-[var(--color-border)] dark:border-white/10 bg-[var(--color-surface-tertiary)] dark:bg-[var(--color-dark-surface-secondary)]"
+        {...(k >= gallery.length ? { 'data-clone': true, 'aria-hidden': 'true' } : {})}
+      >
+        <img src={img.src} alt={k >= gallery.length ? '' : img.alt} class="ref-img h-full w-auto max-w-none cursor-zoom-in" loading="lazy" decoding="async" />
+      </div>
+    ))}
+  </div>
+</div>

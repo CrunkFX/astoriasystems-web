@@ -1,0 +1,22 @@
+---
+interface Props {
+  file: string;
+  lines: string[];
+  class?: string;
+}
+
+const { file, lines, class: cls } = Astro.props;
+---
+
+<div class:list={['rounded-2xl overflow-hidden border border-white/10 bg-[#07151c] shadow-2xl shadow-black/30', cls]}>
+  <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
+    <span class="h-3 w-3 rounded-full bg-white/15"></span>
+    <span class="h-3 w-3 rounded-full bg-white/15"></span>
+    <span class="h-3 w-3 rounded-full bg-white/15"></span>
+    <span class="ml-3 text-xs text-white/50 font-mono">{file}</span>
+  </div>
+  <pre class="p-5 sm:p-6 text-[13px] sm:text-sm leading-relaxed font-mono text-[#cfeff0] overflow-x-auto"><code>{lines.join('\n')}</code></pre>
+  <div class="px-5 sm:px-6 py-4 border-t border-white/10 font-mono text-xs sm:text-sm text-white/60 overflow-x-auto whitespace-nowrap">
+    <span class="text-[var(--color-accent)]">$</span> npm install @astoriasystems/lightframe
+  </div>
+</div>
