@@ -1,0 +1,150 @@
+---
+/**
+ * Weihnachtsdeko im Hero: Tannen und Geschenke am unteren Rand, Kugeln an den Seiten, Schneefall.
+ * Sichtbar nur mit html.weihnachten (Datumsgrenze in BaseLayout). Ohne die Klasse sind die Bilder
+ * display:none und werden wegen loading="lazy" gar nicht erst geladen. Rein dekorativ.
+ */
+---
+
+<div class="weihnachtsdeko absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+  <canvas class="schnee absolute inset-0 h-full w-full"></canvas>
+  <div class="kugel kugel-links"><img src="/images/weihnachten/kugel.webp" alt="" width="209" height="260" loading="lazy" decoding="async" /></div>
+  <div class="kugel kugel-rechts"><img src="/images/weihnachten/kugel.webp" alt="" width="209" height="260" loading="lazy" decoding="async" /></div>
+  <img class="baum baum-links-hinten" src="/images/weihnachten/tanne-2.webp" alt="" width="576" height="800" loading="lazy" decoding="async" />
+  <img class="baum baum-links" src="/images/weihnachten/tanne-1.webp" alt="" width="619" height="800" loading="lazy" decoding="async" />
+  <img class="baum baum-rechts" src="/images/weihnachten/tanne-2.webp" alt="" width="576" height="800" loading="lazy" decoding="async" />
+  <img class="baum geschenke" src="/images/weihnachten/geschenke.webp" alt="" width="287" height="440" loading="lazy" decoding="async" />
+</div>
+
+<style>
+  .baum {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+  }
+  .baum-links { left: -2.5rem; height: 9.5rem; }
+  .baum-rechts { right: -1.5rem; height: 9rem; }
+  .baum-links-hinten { display: none; }
+  .geschenke { right: 4rem; height: 4rem; }
+
+  @media (min-width: 768px) {
+    .baum-links { left: -3rem; height: clamp(14rem, 36vh, 23rem); }
+    .baum-links-hinten { display: block; left: clamp(7rem, 11vw, 13rem); height: clamp(9rem, 23vh, 15rem); }
+    .baum-rechts { right: -1.5rem; height: clamp(15rem, 40vh, 26rem); }
+    .geschenke { right: clamp(9rem, 15vw, 16rem); height: clamp(6rem, 15vh, 9.5rem); }
+  }
+
+  /* Auf niedrigen Laptops ragt der Hero unter den Bildrand: Bäume höher, damit man sie sofort sieht. */
+  @media (min-width: 1200px) {
+    .baum-links { height: clamp(21rem, 36vh, 23rem); }
+    .baum-links-hinten { height: clamp(13rem, 23vh, 15rem); }
+    .baum-rechts { height: clamp(24rem, 40vh, 26rem); }
+    .geschenke { height: clamp(8.5rem, 15vh, 9.5rem); }
+  }
+
+  /* Kugeln nur, wenn neben Logo und Überschrift Platz ist. */
+  .kugel { display: none; }
+  @media (min-width: 1400px) {
+    .kugel {
+      display: block;
+      position: absolute;
+      top: 0;
+      width: 4.75rem;
+      transform-origin: 50% 0;
+      animation: pendeln 7s ease-in-out infinite alternate;
+    }
+    .kugel::before {
+      content: '';
+      display: block;
+      width: 1px;
+      margin: 0 auto;
+      background: #b8893f;
+    }
+    .kugel img { display: block; width: 100%; height: auto; }
+    .kugel-links { left: 1.25rem; }
+    .kugel-links::before { height: 17rem; }
+    .kugel-rechts { right: 1rem; width: 3.75rem; animation-duration: 6s; animation-delay: -2s; }
+    .kugel-rechts::before { height: 11rem; }
+  }
+  @keyframes pendeln {
+    from { transform: rotate(-1.6deg); }
+    to { transform: rotate(1.6deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kugel { animation: none; }
+    .schnee { display: none; }
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    if (!document.documentElement.classList.contains('weihnachten')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.querySelector('.schnee');
+    var ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+
+    var w = 0, h = 0, flocken = [], sichtbar = false, bild = 0, zuletzt = 0;
+
+    function flocke(irgendwo) {
+      var r = 1.5 + Math.random() * 3;
+      return {
+        x: Math.random() * w,
+        y: irgendwo ? Math.random() * h : -10,
+        r: r,
+        v: 12 + r * 7,
+        drift: 6 + Math.random() * 12,
+        phase: Math.random() * 6.28,
+        dreh: (Math.random() - 0.5) * 0.8,
+        a: 0.35 + Math.random() * 0.5
+      };
+    }
+
+    function masse() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var anzahl = Math.min(70, Math.round(w / 18));
+      flocken = [];
+      for (var i = 0; i < anzahl; i++) flocken.push(flocke(true));
+    }
+
+    function zeichnen(jetzt) {
+      bild = 0;
+      if (!sichtbar) return;
+      var dt = Math.min((jetzt - zuletzt) / 1000, 0.05);
+      zuletzt = jetzt;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#e6fbff' : '#7cc4cf';
+      for (var i = 0; i < flocken.length; i++) {
+        var f = flocken[i];
+        f.y += f.v * dt;
+        f.phase += dt;
+        if (f.y > h + 10) f = flocken[i] = flocke(false);
+        var x = f.x + Math.sin(f.phase) * f.drift, winkel = f.phase * f.dreh;
+        ctx.globalAlpha = f.a;
+        /* Sechseck statt Kreis: passt zur Dreiecksfläche dahinter. */
+        ctx.beginPath();
+        for (var k = 0; k < 6; k++) ctx.lineTo(x + Math.cos(winkel + k * 1.0472) * f.r, f.y + Math.sin(winkel + k * 1.0472) * f.r);
+        ctx.fill();
+      }
+      bild = requestAnimationFrame(zeichnen);
+    }
+
+    masse();
+    var rt;
+    window.addEventListener('resize', function() {
+      clearTimeout(rt);
+      /* Nur bei neuer Breite: Auf dem Handy ändert die Adressleiste beim Scrollen die Höhe. */
+      rt = setTimeout(function() { if (canvas.clientWidth !== w) masse(); }, 200);
+    });
+    new IntersectionObserver(function(e) {
+      sichtbar = e[0].isIntersecting;
+      if (sichtbar && !bild) { zuletzt = performance.now(); bild = requestAnimationFrame(zeichnen); }
+    }).observe(canvas);
+  })();
+</script>

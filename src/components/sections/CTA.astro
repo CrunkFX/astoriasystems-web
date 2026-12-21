@@ -19,6 +19,17 @@ const routes = routeMap[locale];
   <!-- Subtle orb -->
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-[100px]" aria-hidden="true"></div>
 
+  <!-- Weihnachtsdeko (nur mit html.weihnachten, siehe BaseLayout) -->
+  <img
+    class="weihnachtsdeko absolute top-0 right-0 h-32 md:h-52 xl:h-64 2xl:h-80 w-auto max-w-none pointer-events-none select-none"
+    src="/images/weihnachten/zweig.webp"
+    alt=""
+    width="645"
+    height="600"
+    loading="lazy"
+    decoding="async"
+  />
+
   <Container class="relative z-10 text-center">
     <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6" data-text-reveal>
       {t(locale, 'cta.title')}

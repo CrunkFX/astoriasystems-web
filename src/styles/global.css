@@ -66,6 +66,11 @@
   }
 }
 
+/* Weihnachtsdeko nur in der Saison (Klasse setzt BaseLayout) */
+html:not(.weihnachten) .weihnachtsdeko {
+  display: none;
+}
+
 /* Scrollbalken ausblenden (für Slider o. ä.) */
 .no-scrollbar {
   -ms-overflow-style: none;

@@ -86,6 +86,16 @@ const {
         if (geteilt && geteilt !== stored) localStorage.setItem('theme', geteilt);
       })();
     </script>
+    <!-- Weihnachtsdeko: 1. Dezember bis 6. Januar, danach blendet sie sich ohne neues Deployment aus.
+         Ansehen außerhalb der Zeit: ?weihnachten=1, abschalten: ?weihnachten=0 -->
+    <script is:inline>
+      (function() {
+        var d = new Date(), m = d.getMonth();
+        var wunsch = (location.search.match(/[?&]weihnachten=([01])/) || [])[1];
+        var saison = m === 11 || (m === 0 && d.getDate() <= 6);
+        if (wunsch ? wunsch === '1' : saison) document.documentElement.classList.add('weihnachten');
+      })();
+    </script>
   </head>
   <body class="min-h-screen flex flex-col bg-[var(--color-surface-primary)] dark:bg-[var(--color-dark-bg)] text-[var(--color-text-primary)] dark:text-[var(--color-dark-text-primary)] transition-colors duration-300">
     <AnimatedBackground />
