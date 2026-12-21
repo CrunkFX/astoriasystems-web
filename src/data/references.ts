@@ -243,7 +243,7 @@ export const projects: Project[] = [
         'Weather data right in the field, plus dogs, GPS trackers and calendar in one place',
       ],
     },
-    links: [{ label: 'dognav.app', href: 'https://dognav.app' }],
+    links: [{ label: 'dognav.pro', href: 'https://www.dognav.pro' }],
     gallery: shots('dognav', 5, 'DogNav'),
   },
   {
