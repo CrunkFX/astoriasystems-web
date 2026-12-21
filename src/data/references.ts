@@ -147,19 +147,19 @@ export const projects: Project[] = [
     status: { de: 'Verfügbar', en: 'Available' },
     tag: { de: 'Eigenes Produkt · Websites · KI', en: 'Own product · Websites · AI' },
     lead: {
-      de: 'Websites, die Sie im Gespräch mit Ihrem eigenen KI-Assistenten pflegen. Sie sagen Claude, was Sie sich wünschen. Astoria Studio setzt es um, zeigt jede Änderung auf einer Testadresse und stellt sie erst nach Ihrer Freigabe online.',
-      en: 'Websites you maintain by talking to your own AI assistant. You tell Claude what you want. Astoria Studio builds it, shows every change on a test address and only puts it online once you approve it.',
+      de: 'Websites, die Sie im Gespräch mit Ihrem eigenen KI-Assistenten pflegen. Sie sagen Ihrem Assistenten, zum Beispiel Claude oder ChatGPT, was Sie sich wünschen. Astoria Studio setzt es um, zeigt jede Änderung auf einer Testadresse und stellt sie erst nach Ihrer Freigabe online.',
+      en: 'Websites you maintain by talking to your own AI assistant. You tell your assistant, for example Claude or ChatGPT, what you want. Astoria Studio builds it, shows every change on a test address and only puts it online once you approve it.',
     },
     bullets: {
       de: [
         'Jede Änderung vorher ansehen, am Computer und auf dem Handy',
-        'Bilder, Videos und Dokumente direkt über Claude hochladen',
+        'Bilder, Videos und Dokumente direkt über den KI-Assistenten hochladen',
         'Im Verlauf sehen, was wann geändert wurde und was schon online ist',
         'Eigene Adresse mit verschlüsselter Verbindung, Anmeldung mit zweitem Faktor',
       ],
       en: [
         'Preview every change on a computer and on a phone',
-        'Upload images, videos and documents straight through Claude',
+        'Upload images, videos and documents straight through your AI assistant',
         'A history of what changed when and what is already online',
         'Your own address with an encrypted connection, sign-in with a second factor',
       ],

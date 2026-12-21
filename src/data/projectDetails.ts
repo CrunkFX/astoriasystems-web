@@ -264,10 +264,10 @@ export const projectDetails: Record<string, ProjectDetails> = {
   dognav: {
     specs: [
       { label: b('Plattformen', 'Platforms'), value: b('iOS und Android, im App Store und bei Google Play', 'iOS and Android, on the App Store and Google Play') },
-      { label: b('Technik', 'Technology'), value: b('Flutter und Dart, lokale SQLite-Datenbank', 'Flutter and Dart, local SQLite database') },
       { label: b('Karten', 'Maps'), value: b('Outdoor, Topo, Satellit und Hybrid', 'Outdoor, topo, satellite and hybrid') },
       { label: b('Formate', 'Formats'), value: b('Import GPX, KML, KMZ, Export GPX und KML', 'Import GPX, KML, KMZ, export GPX and KML') },
-      { label: b('Tracker', 'Trackers'), value: b('GPS-Halsbänder über Traccar-Server', 'GPS collars via Traccar servers') },
+      { label: b('Tracker', 'Trackers'), value: b('GPS-Halsbänder live auf der Karte', 'GPS collars live on the map') },
+      { label: b('Offline', 'Offline'), value: b('Aufzeichnen und Auswerten auch ohne Netz', 'Record and analyse without a signal') },
       { label: b('Sprachen', 'Languages'), value: b('Deutsch und Englisch', 'German and English') },
     ],
     sections: [
@@ -288,8 +288,8 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         heading: b('Offline zuerst', 'Offline first'),
         text: b(
-          'Im Wald gibt es oft kein Netz. Listen und Details kommen deshalb aus der Datenbank auf dem Gerät. Änderungen landen in einer Warteschlange und werden abgeglichen, sobald wieder eine Verbindung besteht. Karten zeigt die App aus dem Kartenspeicher des Geräts.',
-          'There is often no signal in the woods. Lists and details therefore come from the database on the device. Changes go into a queue and are synchronised as soon as a connection is back. Maps are shown from the device’s map cache.',
+          'Im Wald gibt es oft kein Netz. DogNav speichert deshalb alles zuerst auf dem Handy. Änderungen werden übertragen, sobald wieder eine Verbindung besteht, und Karten bleiben auch offline sichtbar.',
+          'There is often no signal in the woods. DogNav therefore saves everything on the phone first. Changes are sent as soon as a connection is back, and maps stay visible offline.',
         ),
       },
       {
@@ -302,8 +302,8 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         heading: b('GPS-Tracker und Community', 'GPS trackers and community'),
         text: b(
-          'GPS-Halsbänder werden über Traccar eingebunden: mehrere Server, eine Live-Liste der Geräte, IMEI per Kamera scannen und Tracks importieren. Freunde verbinden sich per sechsstelligem Code oder QR-Code, Arbeiten lassen sich in Gruppen teilen. Der Server verhindert, dass fremde Einträge weitergeteilt werden.',
-          'GPS collars are connected via Traccar: several servers, a live list of devices, scanning the IMEI with the camera and importing tracks. Friends connect with a six-digit code or a QR code, sessions can be shared in groups. The server prevents other people’s entries from being reshared.',
+          'GPS-Halsbänder lassen sich in DogNav einbinden: Die Geräte erscheinen live auf der Karte, neue fügt man per Kamera hinzu, und ihre Tracks lassen sich übernehmen. Freunde verbinden sich per Code oder QR-Code, Arbeiten lassen sich in Gruppen teilen. Fremde Einträge kann niemand weiterteilen.',
+          'GPS collars can be connected to DogNav: devices show up live on the map, new ones are added with the camera, and their tracks can be imported. Friends connect with a code or a QR code, sessions can be shared in groups. Nobody can reshare other people’s entries.',
         ),
       },
     ],
