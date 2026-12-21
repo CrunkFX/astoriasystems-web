@@ -85,7 +85,7 @@ if (breadcrumbs && breadcrumbs.length > 0) {
   });
 }
 
-if (type === 'faq' && faqItems) {
+if (faqItems?.length) {
   schemas.push({
     '@type': 'FAQPage',
     mainEntity: faqItems.map((item) => ({
