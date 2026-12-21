@@ -35,11 +35,26 @@
     "subtitle": "Holistic solutions for your digital business",
     "communication": {
       "title": "Communication",
-      "description": "Email on your own domain, support tickets, feedback and status pages: stay in touch with your customers.",
-      "features": ["Email on Your Own Domain", "Mailbox Migration", "Support & Tickets", "Feedback Portals", "Status Pages", "AI Assistants"],
-      "pageDescription": "Communication solutions from Astoria Systems: email on your own domain, mailbox migration, ticket systems, feedback portals, status pages and connected AI assistants.",
-      "intro": "Enquiries, feedback and incidents should arrive where they get handled. We set up your email, migrate mailboxes and build the tools that keep your customers informed.",
+      "description": "Telephony, chat, video meetings, email and status pages: keep your team and customers in touch.",
+      "features": ["DSL & VoIP", "Chat & Video", "Email", "Support & Tickets", "Status Pages", "AI Assistants"],
+      "pageDescription": "Communication solutions from Astoria Systems: DSL and VoIP, company chat, video meetings, email on your own domain, ticket systems, feedback portals, status pages and AI assistants.",
+      "intro": "Enquiries, feedback and incidents should arrive where they get handled. We set up telephony, chat and email and build the tools that keep your team and your customers informed.",
       "detailSections": [
+        {
+          "title": "Telephony & Internet",
+          "description": "DSL connection and VoIP phone system for your business, with number management and call forwarding.",
+          "icon": "phone"
+        },
+        {
+          "title": "Company Chat",
+          "description": "Chat for your team and projects and, if you like, for customer contact on your website or in your app.",
+          "icon": "chat"
+        },
+        {
+          "title": "Video Meetings",
+          "description": "Video meetings and webinars, with your own team as well as with customers.",
+          "icon": "video"
+        },
         {
           "title": "Email on Your Own Domain",
           "description": "We set up email on your domain, including SPF, DKIM and DMARC. This lets other mail servers verify that your messages really come from you.",
@@ -71,16 +86,16 @@
           "icon": "automation"
         }
       ],
-      "portfolio": ["Email on Your Own Domain", "SPF, DKIM and DMARC", "Email Delivery from Applications", "Mailbox Migration via IMAP", "Ticket Systems", "Feedback Portals", "Status Pages on Your Own Domain", "Contact Forms", "Connecting AI Assistants via MCP"],
+      "portfolio": ["DSL Connections", "VoIP Phone Systems", "Company Chat", "Customer Chat for Website and App", "Video Meetings", "Webinars", "Email on Your Own Domain", "SPF, DKIM and DMARC", "Email Delivery from Applications", "Mailbox Migration via IMAP", "Ticket Systems", "Feedback Portals", "Status Pages on Your Own Domain", "Contact Forms", "Connecting AI Assistants via MCP"],
       "benefits": ["Your own domain", "Enquiries in one place", "Open incident communication", "AI with clear permissions"],
       "portfolioNote": "Not listed? Tell us about your project.",
       "learnMore": "Learn more"
     },
     "security": {
       "title": "IT Security",
-      "description": "Secure sign-in, encryption and hardened systems, planned in from the start.",
-      "features": ["Secure Sign-In", "Encryption", "Hardening", "Network Segmentation", "Monitoring", "Security Concepts"],
-      "pageDescription": "IT security from Astoria Systems: secure sign-in with a second factor, encryption, hardening, network segmentation, monitoring and individual security concepts.",
+      "description": "Secure sign-in, encryption, hardened systems and, on request, assumption of IT liability.",
+      "features": ["Secure Sign-In", "Encryption", "Hardening", "IT Liability", "Online Training", "Security Concepts"],
+      "pageDescription": "IT security from Astoria Systems: secure sign-in, encryption, hardening, monitoring, online training, security concepts and assumption of IT liability.",
       "intro": "Security works best when it is part of the plan from day one. We design it into every application, harden existing systems and keep an eye on them.",
       "detailSections": [
         {
@@ -112,9 +127,24 @@
           "title": "Security Concepts",
           "description": "We examine where your systems are vulnerable and agree with you what to tackle first.",
           "icon": "training"
+        },
+        {
+          "title": "Assumption of IT Liability",
+          "description": "On request, we assume liability for your IT security. The scope is set out in the contract.",
+          "icon": "encryption"
+        },
+        {
+          "title": "Online Training",
+          "description": "Your team learns online how to recognise phishing and other attacks and how to handle data securely.",
+          "icon": "training"
+        },
+        {
+          "title": "Monitoring & Response",
+          "description": "We monitor your systems, follow up on anomalies and help with recovery.",
+          "icon": "sensor"
         }
       ],
-      "portfolio": ["Two-Factor Sign-In", "Roles and Permissions", "Encrypted Databases", "Encrypted File Storage", "Central Credential Management", "Server Hardening", "Network Segmentation", "Secure API Interfaces", "Signed Webhooks", "Monitoring", "Threat Analysis", "Security Concepts"],
+      "portfolio": ["Two-Factor Sign-In", "Roles and Permissions", "Encrypted Databases", "Encrypted File Storage", "Central Credential Management", "Server Hardening", "Network Segmentation", "Secure API Interfaces", "Signed Webhooks", "Monitoring", "Threat Analysis", "Security Concepts", "Assumption of IT Liability", "Online Training", "Incident Support"],
       "benefits": ["Planned in from the start", "Clear roles and permissions", "Privacy in mind", "Office IT and production"],
       "portfolioNote": "Not listed? Tell us about your project.",
       "learnMore": "Learn more"
@@ -122,8 +152,8 @@
     "infrastructure": {
       "title": "Websites, Portals & Hosting",
       "description": "Fast websites, customer portals for your processes and the operations behind them, with Astoria Studio.",
-      "features": ["Websites", "Customer Portals", "Domains & DNS", "Hosting & Operations", "Monitoring", "Virtualization"],
-      "pageDescription": "Websites, customer portals and hosting from Astoria Systems: websites with Astoria Studio, portals for your processes, domains and DNS, operations, monitoring and virtualization with Proxmox.",
+      "features": ["Websites", "Customer Portals", "Hosting & Operations", "24/7 Support", "Accounting & DATEV", "POS Systems"],
+      "pageDescription": "Websites, customer portals and hosting from Astoria Systems: Astoria Studio, domains, operations with 24/7 support, accounting with DATEV export, POS systems and virtualization with Proxmox.",
       "intro": "Your website, your customer portal and the servers behind them all come from us. With Astoria Studio you maintain your website yourself: tell your AI assistant in your own words what should change, check the result on a test page and approve it.",
       "detailSections": [
         {
@@ -155,9 +185,24 @@
           "title": "Virtualization with Proxmox",
           "description": "Planning, operation and rescue of Proxmox environments, with Ceph or LINSTOR storage and, if needed, migration from VMware or Hyper-V.",
           "icon": "database"
+        },
+        {
+          "title": "Accounting with DATEV",
+          "description": "Digital accounting and invoices with DATEV export for your tax advisor.",
+          "icon": "accounting"
+        },
+        {
+          "title": "POS Systems",
+          "description": "Point-of-sale systems for retail and hospitality, connected to your accounting.",
+          "icon": "erp"
+        },
+        {
+          "title": "24/7 Support",
+          "description": "If your systems have to run around the clock, we are available around the clock too.",
+          "icon": "phone"
         }
       ],
-      "portfolio": ["Websites with Astoria Studio", "Renewal of Existing Websites", "Customer Portals", "Order and Approval Workflows", "Domains and DNS", "Server Hosting in the EU", "Automatic Rollout of New Versions", "Monitoring", "Proxmox Clusters", "Migration from VMware and Hyper-V", "Ceph and LINSTOR", "Disaster Recovery"],
+      "portfolio": ["Websites with Astoria Studio", "Renewal of Existing Websites", "Customer Portals", "Order and Approval Workflows", "Domains and DNS", "Server Hosting in the EU", "Automatic Rollout of New Versions", "Monitoring", "Proxmox Clusters", "Migration from VMware and Hyper-V", "Ceph and LINSTOR", "Disaster Recovery", "Accounting with DATEV Export", "POS Systems", "24/7 Support"],
       "benefits": ["Maintain your website yourself", "Live only after your approval", "Keep your existing domain", "Development and operations together"],
       "portfolioNote": "Not listed? Tell us about your project.",
       "learnMore": "Learn more"
@@ -233,7 +278,7 @@
     "title": "About Astoria Systems",
     "subtitle": "The ultimate experience of connectivity",
     "description": "Innovation turns possibilities into action. Our team of specialists in IT, sales, security consulting, mechanical engineering and architecture unites into a holistic company.",
-    "founded": "Founded in 2021, restructured in 2025 with a new team, fresh concepts and strong connections – a collective company that connects individual specialists into a powerful unit.",
+    "founded": "Founded in 2021. We bring specialists from different fields together in one capable team.",
     "cta": "Learn more",
     "pageTitle": "About Us",
     "pageDescription": "Meet Astoria Systems - a team of diverse specialists combining IT expertise with business consulting, security and engineering.",
@@ -310,13 +355,13 @@
       "name": "Professional",
       "price": "On Request",
       "description": "For growing businesses with higher requirements",
-      "features": ["Everything in Starter", "Customer portal with sign-in", "Two-factor sign-in", "Email on your own domain", "Connection to existing systems", "Monitoring"]
+      "features": ["Everything in Starter", "Customer portal with sign-in", "Two-factor sign-in", "Telephony, chat and video meetings", "Email on your own domain", "Connection to existing systems", "Monitoring"]
     },
     "enterprise": {
       "name": "Enterprise",
       "price": "Custom",
       "description": "Tailored solutions for large organizations",
-      "features": ["Custom software and apps", "iOS, Android, desktop and web", "LiDAR, GPS and IoT", "Security concept and hardening", "Proxmox and your own infrastructure", "Operations as agreed"]
+      "features": ["Custom software and apps", "iOS, Android, desktop and web", "LiDAR, GPS and IoT", "Security concept and hardening", "Proxmox and your own infrastructure", "Operations as agreed", "24/7 support"]
     }
   },
   "help": {

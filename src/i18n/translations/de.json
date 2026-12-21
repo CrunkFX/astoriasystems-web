@@ -35,11 +35,26 @@
     "subtitle": "Ganzheitliche Lösungen für Ihr digitales Unternehmen",
     "communication": {
       "title": "Kommunikation",
-      "description": "E-Mail mit eigener Domain, Support-Tickets, Feedback und Statusseiten: So bleiben Sie mit Ihren Kunden in Kontakt.",
-      "features": ["E-Mail mit eigener Domain", "Postfach-Umzug", "Support & Tickets", "Feedback-Portale", "Statusseiten", "KI-Assistenten"],
-      "pageDescription": "Kommunikationslösungen von Astoria Systems: E-Mail mit eigener Domain, Postfach-Umzug, Ticketsysteme, Feedback-Portale, Statusseiten und angebundene KI-Assistenten.",
-      "intro": "Anfragen, Rückmeldungen und Störungen sollen dort ankommen, wo sie bearbeitet werden. Wir richten Ihre E-Mail ein, ziehen Postfächer um und bauen die Werkzeuge, mit denen Sie Ihre Kunden auf dem Laufenden halten.",
+      "description": "Telefonie, Chat, Videomeetings, E-Mail und Statusseiten: So bleiben Team und Kunden in Kontakt.",
+      "features": ["DSL & VoIP", "Chat & Video", "E-Mail", "Support & Tickets", "Statusseiten", "KI-Assistenten"],
+      "pageDescription": "Kommunikationslösungen von Astoria Systems: DSL und VoIP, Firmenchat, Videomeetings, E-Mail mit eigener Domain, Ticketsysteme, Feedback-Portale, Statusseiten und KI-Assistenten.",
+      "intro": "Anfragen, Rückmeldungen und Störungen sollen dort ankommen, wo sie bearbeitet werden. Wir richten Telefonie, Chat und E-Mail ein und bauen die Werkzeuge, mit denen Sie Ihr Team und Ihre Kunden auf dem Laufenden halten.",
       "detailSections": [
+        {
+          "title": "Telefonie & Internet",
+          "description": "DSL-Anschluss und VoIP-Telefonanlage für Ihr Unternehmen, mit Rufnummernverwaltung und Weiterleitungen.",
+          "icon": "phone"
+        },
+        {
+          "title": "Firmenchat",
+          "description": "Chat für Ihr Team und Ihre Projekte, auf Wunsch auch für den Kontakt mit Kunden auf der Website oder in der App.",
+          "icon": "chat"
+        },
+        {
+          "title": "Videomeetings",
+          "description": "Besprechungen und Webinare per Video, mit dem eigenen Team ebenso wie mit Kunden.",
+          "icon": "video"
+        },
         {
           "title": "E-Mail mit eigener Domain",
           "description": "Wir richten E-Mail unter Ihrer Domain ein, einschließlich SPF, DKIM und DMARC. So erkennen andere Mailserver, dass Ihre Nachrichten wirklich von Ihnen stammen.",
@@ -71,16 +86,16 @@
           "icon": "automation"
         }
       ],
-      "portfolio": ["E-Mail mit eigener Domain", "SPF, DKIM und DMARC", "E-Mail-Versand aus Anwendungen", "Postfach-Umzug per IMAP", "Ticketsysteme", "Feedback-Portale", "Statusseiten mit eigener Domain", "Kontaktformulare", "KI-Assistenten über MCP anbinden"],
+      "portfolio": ["DSL-Anschlüsse", "VoIP-Telefonanlagen", "Firmenchat", "Kundenchat für Website und App", "Videomeetings", "Webinare", "E-Mail mit eigener Domain", "SPF, DKIM und DMARC", "E-Mail-Versand aus Anwendungen", "Postfach-Umzug per IMAP", "Ticketsysteme", "Feedback-Portale", "Statusseiten mit eigener Domain", "Kontaktformulare", "KI-Assistenten über MCP anbinden"],
       "benefits": ["Eigene Domain statt Sammeladresse", "Anfragen an einem Ort", "Störungen offen kommuniziert", "KI mit klaren Rechten"],
       "portfolioNote": "Ihr Vorhaben ist nicht dabei? Sprechen Sie uns an.",
       "learnMore": "Mehr erfahren"
     },
     "security": {
       "title": "IT-Sicherheit",
-      "description": "Sichere Anmeldung, Verschlüsselung und gehärtete Systeme, von Anfang an mitgeplant.",
-      "features": ["Sichere Anmeldung", "Verschlüsselung", "Härtung", "Netzsegmentierung", "Monitoring", "Sicherheitskonzepte"],
-      "pageDescription": "IT-Sicherheit von Astoria Systems: sichere Anmeldung mit zweitem Faktor, Verschlüsselung, Härtung, Netzsegmentierung, Monitoring und individuelle Sicherheitskonzepte.",
+      "description": "Sichere Anmeldung, Verschlüsselung, gehärtete Systeme und auf Wunsch die Übernahme der IT-Haftung.",
+      "features": ["Sichere Anmeldung", "Verschlüsselung", "Härtung", "IT-Haftung", "Online-Schulungen", "Sicherheitskonzepte"],
+      "pageDescription": "IT-Sicherheit von Astoria Systems: sichere Anmeldung, Verschlüsselung, Härtung, Monitoring, Online-Schulungen, Sicherheitskonzepte und Übernahme der IT-Haftung.",
       "intro": "Sicherheit funktioniert am besten, wenn sie von Anfang an dazugehört. Wir planen sie in jede Anwendung ein, härten bestehende Systeme und behalten sie im Blick.",
       "detailSections": [
         {
@@ -112,9 +127,24 @@
           "title": "Sicherheitskonzepte",
           "description": "Wir untersuchen, wo Ihre Systeme angreifbar sind, und legen mit Ihnen fest, was zuerst zu tun ist.",
           "icon": "training"
+        },
+        {
+          "title": "Übernahme der IT-Haftung",
+          "description": "Auf Wunsch übernehmen wir die Haftung für Ihre IT-Sicherheit. Den Umfang legen wir im Vertrag fest.",
+          "icon": "encryption"
+        },
+        {
+          "title": "Online-Schulungen",
+          "description": "Ihr Team lernt online, Phishing und andere Angriffe zu erkennen und mit Daten sicher umzugehen.",
+          "icon": "training"
+        },
+        {
+          "title": "Monitoring & Reaktion",
+          "description": "Wir überwachen Ihre Systeme, gehen Auffälligkeiten nach und helfen bei der Wiederherstellung.",
+          "icon": "sensor"
         }
       ],
-      "portfolio": ["Zwei-Faktor-Anmeldung", "Rollen und Rechte", "Verschlüsselte Datenbanken", "Verschlüsselte Dateiablage", "Zentrale Verwaltung von Zugangsdaten", "Server-Härtung", "Netzsegmentierung", "Sichere API-Schnittstellen", "Signierte Webhooks", "Monitoring", "Bedrohungsanalysen", "Sicherheitskonzepte"],
+      "portfolio": ["Zwei-Faktor-Anmeldung", "Rollen und Rechte", "Verschlüsselte Datenbanken", "Verschlüsselte Dateiablage", "Zentrale Verwaltung von Zugangsdaten", "Server-Härtung", "Netzsegmentierung", "Sichere API-Schnittstellen", "Signierte Webhooks", "Monitoring", "Bedrohungsanalysen", "Sicherheitskonzepte", "Übernahme der IT-Haftung", "Online-Schulungen", "Unterstützung bei Vorfällen"],
       "benefits": ["Von Anfang an mitgeplant", "Klare Rollen und Rechte", "Datenschutz mitgedacht", "Büro-IT und Produktion"],
       "portfolioNote": "Ihr Vorhaben ist nicht dabei? Sprechen Sie uns an.",
       "learnMore": "Mehr erfahren"
@@ -122,8 +152,8 @@
     "infrastructure": {
       "title": "Websites, Portale & Hosting",
       "description": "Schnelle Websites, Kundenportale für Ihre Abläufe und der Betrieb dahinter, mit Astoria Studio.",
-      "features": ["Websites", "Kundenportale", "Domains & DNS", "Hosting & Betrieb", "Monitoring", "Virtualisierung"],
-      "pageDescription": "Websites, Kundenportale und Hosting von Astoria Systems: Websites mit Astoria Studio, Portale für Ihre Abläufe, Domains und DNS, Betrieb, Monitoring und Virtualisierung mit Proxmox.",
+      "features": ["Websites", "Kundenportale", "Hosting & Betrieb", "24/7-Support", "Buchhaltung & DATEV", "Kassensysteme"],
+      "pageDescription": "Websites, Kundenportale und Hosting von Astoria Systems: Astoria Studio, Domains, Betrieb mit 24/7-Support, Buchhaltung mit DATEV-Export, Kassensysteme und Virtualisierung mit Proxmox.",
       "intro": "Ihre Website, Ihr Kundenportal und die Server dahinter kommen bei uns aus einer Hand. Mit Astoria Studio pflegen Sie Ihre Website selbst: Sie beschreiben Ihrem KI-Assistenten in eigenen Worten, was sich ändern soll, prüfen das Ergebnis auf einer Testseite und geben es frei.",
       "detailSections": [
         {
@@ -155,9 +185,24 @@
           "title": "Virtualisierung mit Proxmox",
           "description": "Planung, Betrieb und Rettung von Proxmox-Umgebungen, mit Ceph oder LINSTOR als Speicher und auf Wunsch als Umzug von VMware oder Hyper-V.",
           "icon": "database"
+        },
+        {
+          "title": "Buchhaltung mit DATEV",
+          "description": "Digitale Buchhaltung und Rechnungen mit DATEV-Export für Ihre Steuerberatung.",
+          "icon": "accounting"
+        },
+        {
+          "title": "Kassensysteme",
+          "description": "Kassen für Einzelhandel und Gastronomie, verbunden mit Ihrer Buchhaltung.",
+          "icon": "erp"
+        },
+        {
+          "title": "24/7-Support",
+          "description": "Wenn Ihre Systeme rund um die Uhr laufen müssen, sind wir auch rund um die Uhr erreichbar.",
+          "icon": "phone"
         }
       ],
-      "portfolio": ["Websites mit Astoria Studio", "Erneuerung bestehender Websites", "Kundenportale", "Auftrags- und Freigabeabläufe", "Domains und DNS", "Server-Hosting in der EU", "Automatische Auslieferung neuer Versionen", "Monitoring", "Proxmox-Cluster", "Umzug von VMware und Hyper-V", "Ceph und LINSTOR", "Notfall-Wiederherstellung"],
+      "portfolio": ["Websites mit Astoria Studio", "Erneuerung bestehender Websites", "Kundenportale", "Auftrags- und Freigabeabläufe", "Domains und DNS", "Server-Hosting in der EU", "Automatische Auslieferung neuer Versionen", "Monitoring", "Proxmox-Cluster", "Umzug von VMware und Hyper-V", "Ceph und LINSTOR", "Notfall-Wiederherstellung", "Buchhaltung mit DATEV-Export", "Kassensysteme", "24/7-Support"],
       "benefits": ["Website selbst pflegen", "Online erst nach Ihrer Freigabe", "Bestehende Domain behalten", "Entwicklung und Betrieb aus einer Hand"],
       "portfolioNote": "Ihr Vorhaben ist nicht dabei? Sprechen Sie uns an.",
       "learnMore": "Mehr erfahren"
@@ -233,7 +278,7 @@
     "title": "Über Astoria Systems",
     "subtitle": "Das ultimative Erlebnis der Vernetzung",
     "description": "Innovation setzt Möglichkeiten in die Tat um. Unser Team aus Spezialisten in IT, Vertrieb, Sicherheitsberatung, Maschinenbau und Architektur vereint sich zu einem ganzheitlichen Unternehmen.",
-    "founded": "Gegründet 2021, 2025 neu aufgestellt mit neuem Team, neuen Konzepten und starken Connections – als kollektives Unternehmen, das individuelle Spezialisten zu einer leistungsfähigen Einheit verbindet.",
+    "founded": "Gegründet 2021. Wir verbinden Spezialisten aus unterschiedlichen Fachgebieten zu einem leistungsfähigen Team.",
     "cta": "Mehr erfahren",
     "pageTitle": "Über uns",
     "pageDescription": "Lernen Sie Astoria Systems kennen - ein Team aus diversen Spezialisten, das IT-Expertise mit Unternehmensberatung, Sicherheit und Ingenieurwesen kombiniert.",
@@ -310,13 +355,13 @@
       "name": "Professional",
       "price": "Auf Anfrage",
       "description": "Für wachsende Unternehmen mit höheren Anforderungen",
-      "features": ["Alles aus Starter", "Kundenportal mit Anmeldung", "Zwei-Faktor-Anmeldung", "E-Mail mit eigener Domain", "Anbindung vorhandener Systeme", "Monitoring"]
+      "features": ["Alles aus Starter", "Kundenportal mit Anmeldung", "Zwei-Faktor-Anmeldung", "Telefonie, Chat und Videomeetings", "E-Mail mit eigener Domain", "Anbindung vorhandener Systeme", "Monitoring"]
     },
     "enterprise": {
       "name": "Enterprise",
       "price": "Individuell",
       "description": "Maßgeschneiderte Lösungen für große Unternehmen",
-      "features": ["Individuelle Software und Apps", "iOS, Android, Desktop und Web", "LiDAR, GPS und IoT", "Sicherheitskonzept und Härtung", "Proxmox und eigene Infrastruktur", "Betrieb nach Vereinbarung"]
+      "features": ["Individuelle Software und Apps", "iOS, Android, Desktop und Web", "LiDAR, GPS und IoT", "Sicherheitskonzept und Härtung", "Proxmox und eigene Infrastruktur", "Betrieb nach Vereinbarung", "24/7-Support"]
     }
   },
   "help": {

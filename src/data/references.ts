@@ -120,6 +120,53 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+// Weitere eigene Entwicklungen. `status` ehrlich halten: erst „Verfügbar“, wenn Kunden es nutzen können.
+export const projects: { name: string; status: Bilingual; desc: Bilingual; href?: string }[] = [
+  {
+    name: 'Astoria Studio',
+    status: { de: 'Verfügbar', en: 'Available' },
+    desc: {
+      de: 'Websites, die Sie mit Ihrem eigenen KI-Assistenten pflegen. Online geht eine Änderung erst nach Ihrer Freigabe.',
+      en: 'Websites you maintain with your own AI assistant. A change only goes live once you approve it.',
+    },
+    href: 'https://studio.astoria.systems',
+  },
+  {
+    name: 'DogNav',
+    status: { de: 'Verfügbar', en: 'Available' },
+    desc: {
+      de: 'App für Nachsuche, Mantrailing und Hundearbeit: GPS-Aufzeichnung, Karten und Auswertung der Fährte.',
+      en: 'App for tracking, mantrailing and working dogs: GPS recording, maps and trail analysis.',
+    },
+    href: 'https://dognav.app',
+  },
+  {
+    name: 'Symtag',
+    status: { de: 'Bald verfügbar', en: 'Coming soon' },
+    desc: {
+      de: 'Privates Symptom- und Ernährungstagebuch für den nächsten Arzttermin. Verschlüsselt, offline und ohne Benutzerkonto.',
+      en: 'Private symptom and food diary for your next doctor’s appointment. Encrypted, offline and without an account.',
+    },
+    href: 'https://www.symtag.app',
+  },
+  {
+    name: 'Astoria Mail',
+    status: { de: 'In Entwicklung', en: 'In development' },
+    desc: {
+      de: 'Mail-App für iOS, Android, Windows, macOS und Linux, mit mehreren Konten, Offline-Nutzung und verschlüsselter Datenbank auf dem Gerät.',
+      en: 'Mail app for iOS, Android, Windows, macOS and Linux, with multiple accounts, offline use and an encrypted database on the device.',
+    },
+  },
+  {
+    name: 'Astoria Cloud',
+    status: { de: 'In Entwicklung', en: 'In development' },
+    desc: {
+      de: 'Dateiablage, die Dateien schon im Browser verschlüsselt und in der EU speichert.',
+      en: 'File storage that encrypts files in the browser and stores them in the EU.',
+    },
+  },
+];
+
 // Allgemeine Leistungs-/Schwerpunkt-Karten (keine konkreten Projekte)
 export const focusAreas: { tag: Bilingual; title: Bilingual; desc: Bilingual }[] = [
   {

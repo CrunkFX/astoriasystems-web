@@ -3,7 +3,7 @@ import type { Locale } from '../../i18n/config';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import GlassCard from '../ui/GlassCard.astro';
-import { caseStudies, focusAreas } from '../../data/references';
+import { caseStudies, focusAreas, projects } from '../../data/references';
 
 interface Props {
   locale: Locale;
@@ -12,8 +12,8 @@ interface Props {
 const { locale } = Astro.props;
 
 const ui = {
-  de: { eyebrow: 'Referenzen', title: 'Projekte & Partner, die auf uns setzen', subtitle: 'Von Kommunikation über IT-Sicherheit bis zu individueller Software – ein Einblick in unsere Arbeit und unser Partnernetzwerk.', highlights: 'Weitere Schwerpunkte' },
-  en: { eyebrow: 'References', title: 'Projects & partners who rely on us', subtitle: 'From communication and IT security to custom software – a look at our work and our partner network.', highlights: 'More focus areas' },
+  de: { eyebrow: 'Referenzen', title: 'Projekte & Partner, die auf uns setzen', subtitle: 'Von Kommunikation über IT-Sicherheit bis zu individueller Software – ein Einblick in unsere Arbeit und unser Partnernetzwerk.', projects: 'Weitere Projekte von uns', visit: 'Ansehen', highlights: 'Weitere Schwerpunkte' },
+  en: { eyebrow: 'References', title: 'Projects & partners who rely on us', subtitle: 'From communication and IT security to custom software – a look at our work and our partner network.', projects: 'More of our projects', visit: 'Visit', highlights: 'More focus areas' },
 }[locale];
 ---
 
@@ -124,6 +124,25 @@ const ui = {
         </div>
       </article>
     ))}
+
+    <!-- Eigene Entwicklungen -->
+    <h2 class="text-2xl md:text-3xl font-bold mt-20 mb-8" data-reveal>{ui.projects}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+      {projects.map((p, i) => (
+        <GlassCard class:list={['p-6 glass-hover flex flex-col', i < 3 ? 'md:col-span-2' : 'md:col-span-3']}>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xl font-bold">{p.name}</h3>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--color-border)] dark:border-white/15 text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)]">{p.status[locale]}</span>
+          </div>
+          <p class="text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)] leading-relaxed break-words">{p.desc[locale]}</p>
+          {p.href && (
+            <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: ${ui.visit}`} class="mt-auto pt-4 text-sm font-medium text-[var(--color-accent-dark)] dark:text-[var(--color-accent)] hover:underline">
+              {ui.visit} →
+            </a>
+          )}
+        </GlassCard>
+      ))}
+    </div>
 
     <!-- Allgemeine Schwerpunkte -->
     <h2 class="text-2xl md:text-3xl font-bold mt-20 mb-8" data-reveal>{ui.highlights}</h2>
