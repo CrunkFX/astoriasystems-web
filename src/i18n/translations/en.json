@@ -94,10 +94,15 @@
     "security": {
       "title": "IT Security",
       "description": "Secure sign-in, encryption, hardened systems and, on request, assumption of IT liability.",
-      "features": ["Secure Sign-In", "Encryption", "Hardening", "IT Liability", "Online Training", "Security Concepts"],
+      "features": ["OT Security", "Secure Sign-In", "Encryption", "Hardening", "IT Liability", "Online Training", "Security Concepts"],
       "pageDescription": "IT security from Astoria Systems: secure sign-in, encryption, hardening, monitoring, online training, security concepts and assumption of IT liability.",
       "intro": "Security works best when it is part of the plan from day one. We design it into every application, harden existing systems and keep an eye on them.",
       "detailSections": [
+        {
+          "title": "OT Security for Production",
+          "description": "Controllers, plants and production networks: inventory, zones following IEC 62443, secure remote maintenance and monitoring, without slowing production down.",
+          "icon": "server"
+        },
         {
           "title": "Secure Sign-In",
           "description": "Two-factor sign-in, one-time links and clearly separated roles. Everyone sees only what they need for their work.",

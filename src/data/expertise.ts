@@ -47,6 +47,82 @@ const ICONS = {
 
 export const expertiseAreas: ExpertiseArea[] = [
   {
+    slug: 'industrie-it-security',
+    category: { de: 'OT-Security & Industrie-IT', en: 'OT security & industrial IT' },
+    title: { de: 'OT-Security für Produktion und Anlagen', en: 'OT security for production and plants' },
+    summary: {
+      de: 'Wir sichern Steuerungen, Anlagen und Produktionsnetze ab, ohne die Produktion auszubremsen: Bestandsaufnahme, Zonen, sichere Fernwartung, Überwachung und Hilfe im Ernstfall.',
+      en: 'We secure controllers, plants and production networks without slowing production down: asset inventory, zones, secure remote maintenance, monitoring and help in an emergency.',
+    },
+    lead: {
+      de: 'In der Produktion zählt Verfügbarkeit. Steuerungen, Bedienpanels und Maschinen laufen oft viele Jahre, lassen sich nicht einfach patchen und hängen trotzdem immer öfter am Firmennetz. Wir verbinden IT-Security mit dem Verständnis für Anlagen und Maschinen: Unser Team bringt Maschinenbau, technisches Zeichnen und Sicherheitsberatung mit. So schützen wir, was Ihren Betrieb am Laufen hält.',
+      en: 'In production, availability comes first. Controllers, HMIs and machines often run for many years, cannot simply be patched and are still connected to the company network more and more often. We combine IT security with a real understanding of plants and machines: our team includes mechanical engineering, technical drawing and security consulting. That is how we protect what keeps your operation running.',
+    },
+    tags: ['OT-Security', 'IEC 62443', 'NIS2', 'Netzsegmentierung', 'Sichere Fernwartung', 'Monitoring', 'Industrie-IT', 'Firewalling'],
+    icon: ICONS.shield,
+    image: '/images/expertise/industrial.webp',
+    sections: [
+      {
+        heading: { de: 'Erst sehen, was im Netz hängt', en: 'First see what is on the network' },
+        body: {
+          de: 'Am Anfang steht eine Bestandsaufnahme: Welche Steuerungen, Panels, Switches und Rechner gibt es, wer spricht mit wem, und wo führen Wege nach außen? Daraus entsteht ein Netzplan, der die tatsächliche Lage zeigt, und eine Liste der Risiken, sortiert nach dem, was zuerst zu tun ist.',
+          en: 'It starts with an inventory: which controllers, panels, switches and computers are there, who talks to whom, and where do paths lead outside? The result is a network map that shows the real situation and a list of risks, sorted by what to tackle first.',
+        },
+        bullets: {
+          de: ['Inventar der Anlagen und Netzkomponenten', 'Kommunikationsbeziehungen und Verbindungen nach außen', 'Risikobewertung mit klarer Reihenfolge der Maßnahmen'],
+          en: ['Inventory of plants and network components', 'Communication relationships and connections to the outside', 'Risk assessment with a clear order of measures'],
+        },
+      },
+      {
+        heading: { de: 'OT und IT sauber trennen', en: 'Separating OT and IT cleanly' },
+        body: {
+          de: 'Produktions- und Büro-IT wachsen zusammen, mit allen Chancen und Risiken. Wir teilen Netze in Zonen, legen fest, welche Verbindungen zwischen ihnen erlaubt sind, und setzen das mit Firewalls zwischen OT und IT um. Ein Angriff auf das Büronetz erreicht so nicht die Maschine.',
+          en: 'Production and office IT are converging, with all the opportunities and risks that brings. We divide networks into zones, define which connections between them are allowed and enforce that with firewalls between OT and IT. That way an attack on the office network does not reach the machine.',
+        },
+        bullets: {
+          de: ['Zonen und Übergänge nach IEC 62443 und Purdue-Modell', 'Firewalling und VLANs zwischen OT und IT', 'Demilitarisierte Zone für Datenaustausch und Updates'],
+          en: ['Zones and conduits following IEC 62443 and the Purdue model', 'Firewalling and VLANs between OT and IT', 'Demilitarised zone for data exchange and updates'],
+        },
+      },
+      {
+        heading: { de: 'Sichere Fernwartung', en: 'Secure remote maintenance' },
+        body: {
+          de: 'Maschinenhersteller und Dienstleister brauchen Zugriff, aber nicht dauerhaft und nicht auf alles. Wir richten Fernwartung so ein, dass jeder Zugang freigegeben, zeitlich begrenzt, mit zweitem Faktor geschützt und protokolliert ist.',
+          en: 'Machine builders and service providers need access, but not permanently and not to everything. We set up remote maintenance so that every access is approved, time-limited, protected with a second factor and logged.',
+        },
+        bullets: {
+          de: ['Zugang nur nach Freigabe und nur zur betroffenen Anlage', 'Zwei-Faktor-Anmeldung und Protokoll jeder Sitzung', 'Keine offenen Ports und keine Dauer-VPNs von außen'],
+          en: ['Access only after approval and only to the plant concerned', 'Two-factor sign-in and a log of every session', 'No open ports and no permanent VPNs from outside'],
+        },
+      },
+      {
+        heading: { de: 'Härtung, Überwachung und Reaktion', en: 'Hardening, monitoring and response' },
+        body: {
+          de: 'Wir härten Systeme und Equipment, sichern Konfigurationen und Programme der Steuerungen und überwachen den Netzverkehr auf Auffälligkeiten. Im Ernstfall unterstützen wir bei Analyse und Wiederherstellung, damit aus einem Vorfall kein Stillstand wird.',
+          en: 'We harden systems and equipment, back up controller configurations and programs and monitor network traffic for anomalies. In an incident we support analysis and recovery, so an event does not turn into downtime.',
+        },
+        bullets: {
+          de: ['Härtung von Bedien- und Engineering-Rechnern', 'Sicherung von Steuerungsprogrammen und Konfigurationen', 'Überwachung des Netzverkehrs und Notfallplan'],
+          en: ['Hardening of HMI and engineering workstations', 'Backups of controller programs and configurations', 'Network traffic monitoring and an emergency plan'],
+        },
+      },
+      {
+        heading: { de: 'Vorbereitet auf NIS2', en: 'Prepared for NIS2' },
+        body: {
+          de: 'Mit NIS2 müssen viele Industrieunternehmen ihr Risikomanagement nachweisen. Wir helfen, die technischen Maßnahmen umzusetzen und so zu dokumentieren, dass sie bei Prüfungen und gegenüber Versicherern Bestand haben.',
+          en: 'Under NIS2 many industrial companies have to demonstrate their risk management. We help implement the technical measures and document them so they hold up in audits and with insurers.',
+        },
+      },
+      {
+        heading: { de: 'Robuste Infrastruktur für raue Umgebungen', en: 'Robust infrastructure for harsh environments' },
+        body: {
+          de: 'Industrielle Standorte verzeihen keine fragile Technik. Wir planen und betreiben Infrastruktur, die mit Staub, Temperatur, Vibration und Dauerlast zurechtkommt, mit der nötigen Redundanz für den Betrieb rund um die Uhr.',
+          en: 'Industrial sites do not tolerate fragile technology. We plan and operate infrastructure that copes with dust, temperature, vibration and continuous load, with the redundancy needed for round-the-clock operation.',
+        },
+      },
+    ],
+  },
+  {
     slug: 'proxmox',
     category: { de: 'Virtualisierung & Storage', en: 'Virtualization & Storage' },
     title: { de: 'Proxmox-Support & -Rescue', en: 'Proxmox Support & Rescue' },
@@ -94,49 +170,6 @@ export const expertiseAreas: ExpertiseArea[] = [
         bullets: {
           de: ['Cluster down, Split-Brain, defektes Quorum', 'Degradierte/„down" OSDs, Ceph-Recovery', 'Performance-Einbrüche & Storage-Engpässe', 'Migration von VMware/Hyper-V zu Proxmox'],
           en: ['Cluster down, split-brain, broken quorum', 'Degraded/“down” OSDs, Ceph recovery', 'Performance drops & storage bottlenecks', 'Migration from VMware/Hyper-V to Proxmox'],
-        },
-      },
-    ],
-  },
-  {
-    slug: 'industrie-it-security',
-    category: { de: 'OT & IT-Sicherheit', en: 'OT & IT Security' },
-    title: { de: 'Industrielle Infrastruktur & IT-Security', en: 'Industrial Infrastructure & IT Security' },
-    summary: {
-      de: 'Planung, Betrieb und Absicherung von Infrastruktur und IT-Equipment in industriellen und unternehmenskritischen Umgebungen.',
-      en: 'Planning, operating and securing infrastructure and IT equipment in industrial and business-critical environments.',
-    },
-    lead: {
-      de: 'Industrielle und unternehmenskritische IT stellt besondere Anforderungen an Verfügbarkeit, Robustheit und Sicherheit. Wir verbinden klassische IT-Security mit dem Verständnis für OT, Anlagen und industrielles Equipment – und schützen, was Ihren Betrieb am Laufen hält.',
-      en: 'Industrial and business-critical IT places special demands on availability, robustness and security. We combine classic IT security with a real understanding of OT, plants and industrial equipment – protecting what keeps your operation running.',
-    },
-    tags: ['OT-Security', 'Netzsegmentierung', 'Hardening', 'Monitoring', 'Industrie-IT', 'Firewalling'],
-    icon: ICONS.shield,
-    image: '/images/expertise/industrial.webp',
-    sections: [
-      {
-        heading: { de: 'OT/IT-Konvergenz sicher gestalten', en: 'Securing OT/IT convergence' },
-        body: {
-          de: 'Produktions- und Büro-IT wachsen zusammen – mit allen Chancen und Risiken. Wir trennen Netze sauber, definieren klare Übergänge zwischen OT und IT und sorgen dafür, dass Angriffsflächen minimiert werden, ohne die Produktion auszubremsen.',
-          en: 'Production and office IT are converging – with all the opportunities and risks that brings. We segment networks cleanly, define clear boundaries between OT and IT and minimize the attack surface without slowing down production.',
-        },
-        bullets: {
-          de: ['Netzsegmentierung & Zonenkonzepte (z. B. Purdue-Modell)', 'Sichere Fernwartung & Zugriffskontrolle', 'Firewalling zwischen OT und IT'],
-          en: ['Network segmentation & zoning (e.g. Purdue model)', 'Secure remote maintenance & access control', 'Firewalling between OT and IT'],
-        },
-      },
-      {
-        heading: { de: 'Härtung, Monitoring & Reaktion', en: 'Hardening, monitoring & response' },
-        body: {
-          de: 'Wir härten Systeme und Equipment, etablieren kontinuierliches Monitoring und sorgen dafür, dass Auffälligkeiten früh erkannt werden. Im Ernstfall unterstützen wir bei Analyse und Wiederherstellung – damit aus einem Vorfall kein Stillstand wird.',
-          en: 'We harden systems and equipment, establish continuous monitoring and ensure anomalies are detected early. In an incident we support analysis and recovery – so an event does not turn into downtime.',
-        },
-      },
-      {
-        heading: { de: 'Robuste Infrastruktur für raue Umgebungen', en: 'Robust infrastructure for harsh environments' },
-        body: {
-          de: 'Industrielle Standorte verzeihen keine fragile Technik. Wir planen und betreiben Infrastruktur, die mit Staub, Temperatur, Vibration und Dauerlast zurechtkommt – mit der nötigen Redundanz und Ausfallsicherheit für den 24/7-Betrieb.',
-          en: 'Industrial sites do not tolerate fragile technology. We plan and operate infrastructure that copes with dust, temperature, vibration and continuous load – with the redundancy and resilience required for 24/7 operation.',
         },
       },
     ],

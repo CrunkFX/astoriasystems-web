@@ -94,10 +94,15 @@
     "security": {
       "title": "IT-Sicherheit",
       "description": "Sichere Anmeldung, Verschlüsselung, gehärtete Systeme und auf Wunsch die Übernahme der IT-Haftung.",
-      "features": ["Sichere Anmeldung", "Verschlüsselung", "Härtung", "IT-Haftung", "Online-Schulungen", "Sicherheitskonzepte"],
+      "features": ["OT-Security", "Sichere Anmeldung", "Verschlüsselung", "Härtung", "IT-Haftung", "Online-Schulungen", "Sicherheitskonzepte"],
       "pageDescription": "IT-Sicherheit von Astoria Systems: sichere Anmeldung, Verschlüsselung, Härtung, Monitoring, Online-Schulungen, Sicherheitskonzepte und Übernahme der IT-Haftung.",
       "intro": "Sicherheit funktioniert am besten, wenn sie von Anfang an dazugehört. Wir planen sie in jede Anwendung ein, härten bestehende Systeme und behalten sie im Blick.",
       "detailSections": [
+        {
+          "title": "OT-Security für Produktion",
+          "description": "Steuerungen, Anlagen und Produktionsnetze: Bestandsaufnahme, Zonen nach IEC 62443, sichere Fernwartung und Überwachung, ohne die Produktion auszubremsen.",
+          "icon": "server"
+        },
         {
           "title": "Sichere Anmeldung",
           "description": "Zwei-Faktor-Anmeldung, Einmal-Links und klar abgegrenzte Rollen. Jede Person sieht nur, was sie für ihre Arbeit braucht.",
