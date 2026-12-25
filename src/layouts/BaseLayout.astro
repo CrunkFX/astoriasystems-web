@@ -126,6 +126,7 @@ const {
         if (saison === 'weihnachten') html.classList.add('weihnachten');
       })();
     </script>
+    <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col bg-[var(--color-surface-primary)] dark:bg-[var(--color-dark-bg)] text-[var(--color-text-primary)] dark:text-[var(--color-dark-text-primary)] transition-colors duration-300">
     <AnimatedBackground />
