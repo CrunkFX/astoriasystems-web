@@ -1,579 +1,1312 @@
-// Mercy UI: small, dependency-free behaviour. Everything is optional, the CSS works without it.
+/*! Mercy UI 1.2.0 | Copyright (c) Astoria Systems GmbH | MIT License */
 
-/** Theme: 'light' | 'soft' | 'warm' | 'dim' | 'dark' | 'system' */
-export function setTheme(theme, root = document.documentElement) {
-  if (theme === 'system') root.removeAttribute('data-mc-theme');
-  else root.setAttribute('data-mc-theme', theme);
+// src/components/appearance.ts
+var DEFAULT_VALUES = /* @__PURE__ */ new Set(["system", "default", "compact", "100"]);
+function setTheme(theme, root = document.documentElement) {
+  setAppearance({ theme }, root);
 }
-
-/** Selectable table rows: arrow keys, Home and End move, Enter or click selects. */
-export function selectableTable(table, onSelect) {
-  const rows = () => [...table.querySelectorAll('tbody tr[aria-selected]')].filter((r) => !r.hidden);
-  const select = (row, focus = true) => {
-    for (const r of table.querySelectorAll('tbody tr[aria-selected]')) {
-      r.setAttribute('aria-selected', String(r === row));
-      r.tabIndex = r === row ? 0 : -1;
-    }
-    if (row && focus) row.focus({ preventScroll: false });
-    onSelect?.(row);
-  };
-  table.addEventListener('click', (e) => {
-    const row = e.target.closest('tr[aria-selected]');
-    if (row) select(row);
-  });
-  table.addEventListener('keydown', (e) => {
-    const list = rows();
-    const i = list.indexOf(e.target.closest('tr[aria-selected]'));
-    if (i < 0) return;
-    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1, Enter: i }[e.key];
-    if (to === undefined) return;
-    e.preventDefault();
-    select(list[Math.max(0, Math.min(list.length - 1, to))]);
-  });
-  return { select, rows };
-}
-
-/** Combobox: a searchable select. Markup see docs. */
-export function combobox(el, onChange) {
-  const input = el.querySelector('input');
-  const list = el.querySelector('[role="listbox"]');
-  const empty = el.querySelector('.mc-combobox__empty');
-  const options = [...list.querySelectorAll('[role="option"]')];
-  let active = null;
-  let value = input.value;
-  const visible = () => options.filter((o) => !o.hidden);
-  const mark = (o) => {
-    active = o;
-    options.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
-    if (o) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); }
-    else input.removeAttribute('aria-activedescendant');
-  };
-  const filter = (q) => {
-    options.forEach((o) => { o.hidden = !o.textContent.toLowerCase().includes(q.toLowerCase()); });
-    if (empty) empty.hidden = visible().length > 0;
-  };
-  const open = (q = '') => { filter(q); list.hidden = false; input.setAttribute('aria-expanded', 'true'); mark(options.find((o) => !o.hidden && o.dataset.value === value) ?? null); };
-  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); mark(null); input.value = value; };
-  const choose = (o) => { value = o.dataset.value; close(); onChange?.(value); };
-  input.addEventListener('click', () => { if (list.hidden) { open(); input.select(); } });
-  input.addEventListener('input', () => { open(input.value); mark(visible()[0] ?? null); });
-  input.addEventListener('blur', close);
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !list.hidden) { e.stopPropagation(); close(); return; }
-    if (e.key === 'Enter' && !list.hidden && active) { e.preventDefault(); choose(active); return; }
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    e.preventDefault();
-    if (list.hidden) { open(); return; }
-    const v = visible();
-    if (!v.length) return;
-    const i = v.indexOf(active) + (e.key === 'ArrowDown' ? 1 : -1);
-    mark(v[(i + v.length) % v.length]);
-  });
-  list.addEventListener('mousedown', (e) => {
-    e.preventDefault();
-    const o = e.target.closest('[role="option"]');
-    if (o) choose(o);
-  });
-  return { get value() { return value; }, set value(v) { value = v; input.value = v; } };
-}
-
-const ICON = { ok: 'M4 12.5l5 5L20 6.5', danger: 'M12 8v5m0 3.5v.01M12 3l9.5 17h-19z' };
-
-/** Message. Success disappears after 6 s, errors stay until someone closes them. */
-export function toast(container, { title, text = '', kind = 'ok', closeLabel = 'Close' }) {
-  const el = document.createElement('div');
-  el.className = `mc-toast mc-toast--${kind}`;
-  el.setAttribute('role', kind === 'danger' ? 'alert' : 'status');
-  el.innerHTML = `<svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[kind] ?? ICON.ok}"/></svg><div class="mc-toast__text"><p class="mc-toast__title"></p><p class="mc-muted"></p></div><button type="button" class="mc-button mc-button--icon"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
-  el.querySelector('.mc-toast__title').textContent = title;
-  el.querySelector('.mc-muted').textContent = text;
-  const button = el.querySelector('button');
-  button.setAttribute('aria-label', closeLabel);
-  button.addEventListener('click', () => el.remove());
-  container.append(el);
-  if (kind === 'ok') setTimeout(() => el.remove(), 6000);
-  return el;
-}
-
-/** Groups in a table: <button aria-controls="id-of-tbody" aria-expanded="…"> */
-export function groupTable(table) {
-  table.addEventListener('click', (e) => {
-    const b = e.target.closest('.mc-table__toggle');
-    if (!b) return;
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open));
-    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
-  });
-}
-
-/** Menu: button with aria-expanded followed by [role="menu"]. */
-export function menu(el) {
-  const button = el.querySelector('[aria-haspopup]');
-  const list = el.querySelector('[role="menu"]');
-  const items = () => [...list.querySelectorAll('[role="menuitem"]:not(:disabled)')];
-  const close = (focus) => { list.hidden = true; button.setAttribute('aria-expanded', 'false'); if (focus) button.focus(); };
-  const open = (last) => { list.hidden = false; button.setAttribute('aria-expanded', 'true'); items().at(last ? -1 : 0)?.focus(); };
-  button.addEventListener('click', () => (list.hidden ? open() : close(true)));
-  button.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowUp'); } });
-  list.addEventListener('click', (e) => { if (e.target.closest('[role="menuitem"]')) close(true); });
-  list.addEventListener('keydown', (e) => {
-    const all = items();
-    const i = all.indexOf(document.activeElement);
-    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key];
-    if (e.key === 'Escape') { e.stopPropagation(); close(true); }
-    if (to === undefined) return;
-    e.preventDefault();
-    all.at(to % all.length).focus();
-  });
-  el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) close(false); });
-  return { open, close };
-}
-
-/** Tabs: [role="tab"] with aria-controls. */
-export function tabs(list, onChange) {
-  const all = [...list.querySelectorAll('[role="tab"]')];
-  const pick = (tab, focus) => {
-    for (const t of all) {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !on;
-    }
-    if (focus) tab.focus({ preventScroll: true });
-    onChange?.(tab);
-  };
-  list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) pick(t); });
-  list.addEventListener('keydown', (e) => {
-    const i = all.indexOf(document.activeElement);
-    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: -1 }[e.key];
-    if (to === undefined || i < 0) return;
-    e.preventDefault();
-    pick(all.at(to % all.length), true);
-  });
-  return { pick };
-}
-
-/** Sortable table: th[aria-sort] with .mc-table__sort. A cell may set data-value for sorting. */
-export function sortableTable(table, locale) {
-  const collator = new Intl.Collator(locale, { numeric: true });
-  table.tHead.addEventListener('click', (e) => {
-    const th = e.target.closest('.mc-table__sort')?.closest('th');
-    if (!th) return;
-    const up = th.getAttribute('aria-sort') !== 'ascending';
-    for (const h of table.tHead.querySelectorAll('[aria-sort]')) h.setAttribute('aria-sort', h === th ? (up ? 'ascending' : 'descending') : 'none');
-    const value = (row) => row.cells[th.cellIndex].dataset.value ?? row.cells[th.cellIndex].textContent.trim();
-    const body = table.tBodies[0];
-    body.append(...[...body.rows].sort((a, b) => collator.compare(value(a), value(b)) * (up ? 1 : -1)));
-  });
-}
-
-/** Checkbox column: a checkbox in the head selects all rows. onChange receives the selected rows. */
-export function selectRows(table, onChange) {
-  const head = table.tHead.querySelector('input[type="checkbox"]');
-  const boxes = () => [...table.tBodies[0].querySelectorAll('td:first-child input[type="checkbox"]')].filter((b) => !b.closest('tr').hidden);
-  const update = () => {
-    const on = boxes().filter((b) => b.checked);
-    head.checked = on.length > 0 && on.length === boxes().length;
-    head.indeterminate = on.length > 0 && !head.checked;
-    onChange?.(on.map((b) => b.closest('tr')));
-  };
-  table.addEventListener('change', (e) => {
-    if (e.target === head) boxes().forEach((b) => { b.checked = head.checked; });
-    if (e.target.type === 'checkbox') update();
-  });
-  return { clear() { boxes().forEach((b) => { b.checked = false; }); update(); } };
-}
-
-/** File field with drag and drop. onFiles receives an array of files. */
-export function fileDrop(el, onFiles) {
-  const input = el.querySelector('input[type="file"]');
-  input.addEventListener('change', () => onFiles([...input.files]));
-  for (const [type, on] of [['dragenter', true], ['dragleave', false], ['drop', false]]) el.addEventListener(type, () => el.classList.toggle('mc-file--over', on));
-}
-
-/** Copy button: copies the input of an .mc-inputgroup or the <pre> of an .mc-codeblock. */
-export function copyField(el, { copied = 'Copied', failed = 'Press Ctrl+C' } = {}) {
-  const source = el.querySelector('input, pre');
-  const button = el.querySelector('button');
-  const label = button.textContent;
-  button.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(source.value ?? source.textContent); button.textContent = copied; } catch { if (source.select) source.select(); else getSelection().selectAllChildren(source); button.textContent = failed; }
-    setTimeout(() => { button.textContent = label; }, 2000);
-  });
-}
-
-/** Month as a table. events: [{ date: 'YYYY-MM-DD', title, color?: 1-4 }] */
-export function monthCalendar(table, { year, month, events = [], locale = 'en-GB', weekStart = 1, today = new Date() }) {
-  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const first = new Date(year, month - 1, 1);
-  const start = new Date(year, month - 1, 1 - ((first.getDay() - weekStart + 7) % 7));
-  const weeks = Math.ceil((Math.round((first - start) / 864e5) + new Date(year, month, 0).getDate()) / 7);
-  const day = (i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-  const make = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
-  const head = make('thead', {}, make('tr', {}, ...Array.from({ length: 7 }, (_, i) => {
-    const th = make('th', { scope: 'col', textContent: day(i).toLocaleDateString(locale, { weekday: 'short' }) });
-    th.abbr = day(i).toLocaleDateString(locale, { weekday: 'long' });
-    return th;
-  })));
-  const body = make('tbody');
-  for (let w = 0; w < weeks; w += 1) {
-    body.append(make('tr', {}, ...Array.from({ length: 7 }, (_, i) => {
-      const d = day(w * 7 + i);
-      const td = make('td', { className: d.getMonth() === month - 1 ? '' : 'mc-out' }, make('span', { className: 'mc-month__day', textContent: d.getDate() }));
-      if (iso(d) === iso(today)) td.setAttribute('aria-current', 'date');
-      for (const e of events) if (e.date === iso(d)) td.append(make('span', { className: `mc-event${e.color > 1 ? ` mc-event--${e.color}` : ''}`, textContent: e.title, title: e.title }));
-      return td;
-    })));
+function setAppearance(appearance, root = document.documentElement) {
+  for (const [name, value] of Object.entries(appearance)) {
+    const attribute = `data-mc-${name}`;
+    if (DEFAULT_VALUES.has(String(value))) root.removeAttribute(attribute);
+    else root.setAttribute(attribute, String(value));
   }
-  table.replaceChildren(make('caption', { className: 'mc-visually-hidden', textContent: first.toLocaleDateString(locale, { month: 'long', year: 'numeric' }) }), head, body);
 }
 
-// Places a fixed element next to a rectangle and keeps it inside the window.
-function place(el, rect, { side = 'bottom', align = 'start', gap = 4 } = {}) {
-  const { offsetWidth: w, offsetHeight: h } = el;
-  const rtl = getComputedStyle(el).direction === 'rtl';
-  const x = (align === 'start') === !rtl ? rect.left : rect.right - w;
-  const below = rect.bottom + gap;
-  const above = rect.top - gap - h;
-  const y = side === 'bottom' ? (below + h <= innerHeight || above < 0 ? below : above) : (above >= 0 ? above : below);
-  el.style.left = `${Math.max(8, Math.min(x, innerWidth - w - 8))}px`;
-  el.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8))}px`;
+// src/utilities/dates.ts
+function toIsoDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+function parseIsoDate(value) {
+  return /* @__PURE__ */ new Date(`${value}T00:00`);
+}
+function addDays(value, days) {
+  const date = parseIsoDate(value);
+  date.setDate(date.getDate() + days);
+  return toIsoDate(date);
+}
+function addMonths(value, months) {
+  const date = parseIsoDate(value);
+  const day = date.getDate();
+  date.setDate(1);
+  date.setMonth(date.getMonth() + months);
+  date.setDate(Math.min(day, daysInMonth(date.getFullYear(), date.getMonth())));
+  return toIsoDate(date);
+}
+function daysInMonth(year, month) {
+  return new Date(year, month + 1, 0).getDate();
+}
+function daysSinceWeekStart(date, weekStart) {
+  return (date.getDay() - weekStart + 7) % 7;
 }
 
-/** Popover: button with aria-controls and an element with the popover attribute. */
-export function popover(button, panel, { hover = false, ...position } = {}) {
-  const show = () => { if (panel.matches(':popover-open')) return; panel.showPopover(); place(panel, button.getBoundingClientRect(), position); };
-  const hide = () => { if (panel.matches(':popover-open')) panel.hidePopover(); };
-  const follow = () => place(panel, button.getBoundingClientRect(), position);
-  panel.addEventListener('toggle', (e) => {
-    const open = e.newState === 'open';
-    if (!hover) button.setAttribute('aria-expanded', String(open));
-    for (const type of ['scroll', 'resize']) window[open ? 'addEventListener' : 'removeEventListener'](type, follow, true);
+// src/utilities/dom.ts
+function query(root, selector) {
+  const element = root.querySelector(selector);
+  if (!element) throw new Error(`Mercy UI: no element matches "${selector}".`);
+  return element;
+}
+function queryAll(root, selector) {
+  return [...root.querySelectorAll(selector)];
+}
+function closestTarget(event, selector) {
+  return event.target instanceof Element ? event.target.closest(selector) : null;
+}
+function createElement(tag, properties = {}, ...children) {
+  const element = Object.assign(document.createElement(tag), properties);
+  element.append(...children);
+  return element;
+}
+function isRightToLeft(element) {
+  return getComputedStyle(element).direction === "rtl";
+}
+function matchKey(event, values) {
+  return Object.hasOwn(values, event.key) ? values[event.key] : void 0;
+}
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+function dispatchValueEvents(input) {
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+// src/components/calendar-labels.ts
+var ENGLISH = {
+  previous: "Previous month",
+  next: "Next month",
+  previousYear: "Previous year",
+  nextYear: "Next year"
+};
+function calendarLabels(locale, labels = {}) {
+  const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  const today = format.format(0, "day");
+  const isEnglish = /^en\b/.test(locale);
+  return {
+    ...isEnglish ? ENGLISH : {
+      previous: format.format(-1, "month"),
+      next: format.format(1, "month"),
+      previousYear: format.format(-1, "year"),
+      nextYear: format.format(1, "year")
+    },
+    today: today.charAt(0).toLocaleUpperCase(locale) + today.slice(1),
+    clear: "Clear",
+    open: "Choose date",
+    ...labels
+  };
+}
+
+// src/components/calendar.ts
+function calendar(element, options = {}) {
+  const { min, max, locale = "en-GB", weekStart = 1, footer = false, clearable = false } = options;
+  const labels = calendarLabels(locale, options.labels);
+  const isDisabled = (date) => !!min && date < min || !!max && date > max;
+  const limit = (date) => {
+    if (min && date < min) return min;
+    if (max && date > max) return max;
+    return date;
+  };
+  let selected = options.value ? [options.value].flat() : [];
+  let focused = limit(selected[0] ?? toIsoDate(/* @__PURE__ */ new Date()));
+  let showMonths = false;
+  const titleText = createElement("span", { ariaLive: "polite" });
+  const title = createElement(
+    "button",
+    { type: "button", className: "mc-button mc-calendar__title" },
+    titleText
+  );
+  const previous = createArrow("‹", -1);
+  const next = createArrow("›", 1);
+  const dayTable = createElement("table");
+  const monthGrid = createElement("div", { className: "mc-calendar__months", role: "group" });
+  element.replaceChildren(
+    createElement("div", { className: "mc-calendar__head" }, previous, title, next),
+    dayTable,
+    monthGrid,
+    ...footer || clearable ? [createFooter()] : []
+  );
+  function createArrow(symbol, step) {
+    const button = createElement(
+      "button",
+      { type: "button", className: "mc-button mc-button--icon" },
+      symbol
+    );
+    button.addEventListener("click", () => {
+      focused = limit(addMonths(focused, showMonths ? step * 12 : step));
+      render();
+    });
+    return button;
+  }
+  function createFooter() {
+    const container = createElement("div", { className: "mc-calendar__foot" });
+    const addButton = (label, onClick) => {
+      const button = createElement("button", { type: "button", className: "mc-button" }, label);
+      button.addEventListener("click", onClick);
+      container.append(button);
+      return button;
+    };
+    if (clearable) {
+      addButton(labels.clear, () => {
+        selected = [];
+        render();
+        if (options.range) options.onChange?.([]);
+        else options.onChange?.("");
+      });
+    }
+    if (footer) {
+      const today = toIsoDate(/* @__PURE__ */ new Date());
+      const button = addButton(labels.today, () => {
+        showMonths = false;
+        choose(today);
+      });
+      button.disabled = isDisabled(today);
+    }
+    return container;
+  }
+  function choose(date) {
+    const completesRange = options.range && selected.length === 1;
+    selected = completesRange ? [...selected, date].sort() : [date];
+    focused = date;
+    render(true);
+    if (!options.range) options.onChange?.(date);
+    else if (completesRange) options.onChange?.(selected);
+  }
+  function render(moveFocus2 = false) {
+    dayTable.hidden = showMonths;
+    monthGrid.hidden = !showMonths;
+    title.setAttribute("aria-expanded", String(showMonths));
+    previous.setAttribute("aria-label", showMonths ? labels.previousYear : labels.previous);
+    next.setAttribute("aria-label", showMonths ? labels.nextYear : labels.next);
+    if (showMonths) renderMonths();
+    else renderDays();
+    if (moveFocus2) query(showMonths ? monthGrid : dayTable, '[tabindex="0"]').focus();
+  }
+  function renderDays() {
+    const date = parseIsoDate(focused);
+    const [year, month] = [date.getFullYear(), date.getMonth()];
+    const first = new Date(year, month, 1);
+    const leadingDays = daysSinceWeekStart(first, weekStart);
+    const start = addDays(toIsoDate(first), -leadingDays);
+    const weeks = Math.ceil((leadingDays + daysInMonth(year, month)) / 7);
+    const monthName = first.toLocaleDateString(locale, { month: "long", year: "numeric" });
+    titleText.textContent = monthName;
+    dayTable.setAttribute("aria-label", monthName);
+    const createRow = (week, createCell) => createElement(
+      "tr",
+      {},
+      ...Array.from(
+        { length: 7 },
+        (_, weekday) => createCell(addDays(start, week * 7 + weekday))
+      )
+    );
+    const createDay = (day) => parseIsoDate(day).getMonth() === month ? createDayCell(day) : createElement("td");
+    dayTable.replaceChildren(
+      createElement("thead", {}, createRow(0, createWeekdayHeader)),
+      createElement(
+        "tbody",
+        {},
+        ...Array.from({ length: weeks }, (_, week) => createRow(week, createDay))
+      )
+    );
+  }
+  function createWeekdayHeader(day) {
+    const date = parseIsoDate(day);
+    return createElement("th", {
+      scope: "col",
+      abbr: date.toLocaleDateString(locale, { weekday: "long" }),
+      textContent: date.toLocaleDateString(locale, { weekday: "short" })
+    });
+  }
+  function createDayCell(day) {
+    const date = parseIsoDate(day);
+    const button = createElement("button", {
+      type: "button",
+      className: "mc-calendar__day",
+      textContent: String(date.getDate()),
+      disabled: isDisabled(day),
+      tabIndex: day === focused ? 0 : -1
+    });
+    button.dataset.date = day;
+    button.setAttribute("aria-label", date.toLocaleDateString(locale, { dateStyle: "full" }));
+    button.setAttribute("aria-pressed", String(selected.includes(day)));
+    if (day === toIsoDate(/* @__PURE__ */ new Date())) button.setAttribute("aria-current", "date");
+    const inRange = selected.length === 2 && day >= selected[0] && day <= selected[1];
+    return createElement("td", { className: inRange ? "mc-calendar__range" : "" }, button);
+  }
+  function renderMonths() {
+    const date = parseIsoDate(focused);
+    const year = date.getFullYear();
+    titleText.textContent = String(year);
+    monthGrid.setAttribute("aria-label", String(year));
+    monthGrid.replaceChildren(
+      ...Array.from(
+        { length: 12 },
+        (_, month) => createMonthButton(year, month, month === date.getMonth())
+      )
+    );
+  }
+  function createMonthButton(year, month, isFocused) {
+    const first = new Date(year, month, 1);
+    const firstDay = toIsoDate(first);
+    const lastDay = toIsoDate(new Date(year, month + 1, 0));
+    const button = createElement("button", {
+      type: "button",
+      className: "mc-calendar__day",
+      textContent: first.toLocaleDateString(locale, { month: "short" }),
+      disabled: !!min && lastDay < min || !!max && firstDay > max,
+      tabIndex: isFocused ? 0 : -1
+    });
+    button.dataset.month = String(month);
+    button.setAttribute(
+      "aria-label",
+      first.toLocaleDateString(locale, { month: "long", year: "numeric" })
+    );
+    const isSelected = selected.some((day) => day >= firstDay && day <= lastDay);
+    button.setAttribute("aria-pressed", String(isSelected));
+    return button;
+  }
+  title.addEventListener("click", () => {
+    showMonths = !showMonths;
+    render();
+  });
+  dayTable.addEventListener("click", (event) => {
+    const day = closestTarget(event, "[data-date]")?.dataset.date;
+    if (day) choose(day);
+  });
+  dayTable.addEventListener("keydown", (event) => {
+    const forward = isRightToLeft(element) ? -1 : 1;
+    const weekday = daysSinceWeekStart(parseIsoDate(focused), weekStart);
+    const months = event.shiftKey ? 12 : 1;
+    const target = matchKey(event, {
+      ArrowLeft: addDays(focused, -forward),
+      ArrowRight: addDays(focused, forward),
+      ArrowUp: addDays(focused, -7),
+      ArrowDown: addDays(focused, 7),
+      Home: addDays(focused, -weekday),
+      End: addDays(focused, 6 - weekday),
+      PageUp: addMonths(focused, -months),
+      PageDown: addMonths(focused, months)
+    });
+    if (!target) return;
+    event.preventDefault();
+    focused = limit(target);
+    render(true);
+  });
+  monthGrid.addEventListener("click", (event) => {
+    const month = closestTarget(event, "[data-month]")?.dataset.month;
+    if (!month) return;
+    focused = limit(addMonths(focused, Number(month) - parseIsoDate(focused).getMonth()));
+    showMonths = false;
+    render(true);
+  });
+  monthGrid.addEventListener("keydown", (event) => {
+    const forward = isRightToLeft(element) ? -1 : 1;
+    const months = matchKey(event, {
+      ArrowLeft: -forward,
+      ArrowRight: forward,
+      ArrowUp: -3,
+      ArrowDown: 3,
+      PageUp: -12,
+      PageDown: 12
+    });
+    if (!months) return;
+    event.preventDefault();
+    focused = limit(addMonths(focused, months));
+    render(true);
+  });
+  render();
+}
+
+// src/utilities/listbox.ts
+var ActiveOptions = class {
+  constructor(root, input) {
+    this.input = input;
+    this.options = queryAll(root, '[role="option"]');
+  }
+  input;
+  options;
+  active = null;
+  get visible() {
+    return this.options.filter((option) => !option.hidden);
+  }
+  activate(active) {
+    this.active = active;
+    for (const option of this.options) {
+      option.setAttribute("aria-selected", String(option === active));
+    }
+    if (active) {
+      this.input.setAttribute("aria-activedescendant", active.id);
+      active.scrollIntoView({ block: "nearest" });
+    } else {
+      this.input.removeAttribute("aria-activedescendant");
+    }
+  }
+  /** Moves the highlight and continues at the other end of the list. */
+  move(step) {
+    const visible = this.visible;
+    if (!visible.length) return;
+    const index = this.active ? visible.indexOf(this.active) : step > 0 ? -1 : 0;
+    this.activate(visible[(index + step + visible.length) % visible.length]);
+  }
+};
+
+// src/components/combobox.ts
+function combobox(element, onChange) {
+  const input = query(element, "input");
+  const list = query(element, '[role="listbox"]');
+  const emptyMessage = element.querySelector(".mc-combobox__empty");
+  const items = new ActiveOptions(list, input);
+  let value = input.value;
+  function open(search = "") {
+    const term = search.toLowerCase();
+    for (const option of items.options) {
+      option.hidden = !option.textContent?.toLowerCase().includes(term);
+    }
+    if (emptyMessage) emptyMessage.hidden = items.visible.length > 0;
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    items.activate(items.visible.find((option) => option.dataset.value === value) ?? null);
+  }
+  function close() {
+    list.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    items.activate(null);
+    input.value = value;
+  }
+  function choose(option) {
+    value = option.dataset.value ?? "";
+    close();
+    onChange?.(value);
+  }
+  input.addEventListener("click", () => {
+    if (!list.hidden) return;
+    open();
+    input.select();
+  });
+  input.addEventListener("input", () => {
+    open(input.value);
+    items.activate(items.visible[0] ?? null);
+  });
+  input.addEventListener("blur", close);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !list.hidden) {
+      event.stopPropagation();
+      close();
+      return;
+    }
+    if (event.key === "Enter" && !list.hidden && items.active) {
+      event.preventDefault();
+      choose(items.active);
+      return;
+    }
+    const step = matchKey(event, { ArrowDown: 1, ArrowUp: -1 });
+    if (!step) return;
+    event.preventDefault();
+    if (list.hidden) open();
+    else items.move(step);
+  });
+  list.addEventListener("mousedown", (event) => {
+    event.preventDefault();
+    const option = closestTarget(event, '[role="option"]');
+    if (option) choose(option);
+  });
+  return {
+    get value() {
+      return value;
+    },
+    set value(next) {
+      value = next;
+      input.value = next;
+    }
+  };
+}
+
+// src/components/command.ts
+function command(dialog, onRun, { key = "k" } = {}) {
+  const input = query(dialog, "input");
+  const emptyMessage = dialog.querySelector(".mc-command__empty");
+  const items = new ActiveOptions(dialog, input);
+  items.options.forEach((option, index) => {
+    option.id ||= `mc-command-${index + 1}`;
+  });
+  function filter() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    for (const option of items.options) {
+      const text = `${option.textContent} ${option.dataset.keywords ?? ""}`.toLowerCase();
+      option.hidden = !words.every((word) => text.includes(word));
+    }
+    for (const group of queryAll(dialog, '[role="group"]')) {
+      group.hidden = !group.querySelector('[role="option"]:not([hidden])');
+    }
+    if (emptyMessage) emptyMessage.hidden = items.visible.length > 0;
+    items.activate(items.visible[0] ?? null);
+  }
+  function open() {
+    if (dialog.open) return;
+    input.value = "";
+    dialog.showModal();
+    filter();
+    input.focus();
+  }
+  function run(option) {
+    dialog.close();
+    onRun(option.dataset.value ?? option.textContent?.trim() ?? "", option);
+  }
+  input.addEventListener("input", filter);
+  input.addEventListener("keydown", (event) => {
+    const step = matchKey(event, { ArrowDown: 1, ArrowUp: -1 });
+    if (step) {
+      event.preventDefault();
+      items.move(step);
+    }
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      if (items.active) run(items.active);
+    }
+  });
+  dialog.addEventListener("click", (event) => {
+    const option = closestTarget(event, '[role="option"]');
+    if (option) run(option);
+    else if (event.target === dialog) dialog.close();
+  });
+  function handleShortcut(event) {
+    const modifier = (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey;
+    if (!key || !modifier || event.key.toLowerCase() !== key) return;
+    if (dialog.parentElement?.checkVisibility?.() === false) return;
+    event.preventDefault();
+    open();
+  }
+  document.addEventListener("keydown", handleShortcut);
+  return {
+    open,
+    destroy() {
+      document.removeEventListener("keydown", handleShortcut);
+    }
+  };
+}
+
+// src/utilities/position.ts
+var WINDOW_MARGIN = 8;
+function getZoom(element) {
+  return element.currentCSSZoom ?? 1;
+}
+function placeNextTo(element, anchor, { side = "bottom", align = "start", gap = 4 } = {}) {
+  const zoom = getZoom(element);
+  const width = element.offsetWidth * zoom;
+  const height = element.offsetHeight * zoom;
+  const alignLeft = align === "start" !== isRightToLeft(element);
+  const left = alignLeft ? anchor.left : anchor.right - width;
+  const below = anchor.bottom + gap;
+  const above = anchor.top - gap - height;
+  const fitsBelow = below + height <= innerHeight;
+  const fitsAbove = above >= 0;
+  const useBelow = side === "bottom" ? fitsBelow || !fitsAbove : !fitsAbove;
+  element.style.left = `${clampToWindow(left, width, innerWidth) / zoom}px`;
+  element.style.top = `${clampToWindow(useBelow ? below : above, height, innerHeight) / zoom}px`;
+}
+function clampToWindow(position, size, windowSize) {
+  return clamp(position, WINDOW_MARGIN, Math.max(WINDOW_MARGIN, windowSize - size - WINDOW_MARGIN));
+}
+
+// src/components/popover.ts
+var HOVER_OPEN_DELAY = 250;
+var HOVER_CLOSE_DELAY = 200;
+function popover(button, panel, { hover = false, anchor = button, ...placement } = {}) {
+  const isOpen = () => panel.matches(":popover-open");
+  const updatePosition = () => placeNextTo(panel, anchor.getBoundingClientRect(), placement);
+  function show() {
+    if (isOpen()) return;
+    panel.showPopover();
+    updatePosition();
+  }
+  function hide() {
+    if (isOpen()) panel.hidePopover();
+  }
+  panel.addEventListener("toggle", (event) => {
+    const open = event.newState === "open";
+    if (!hover) button.setAttribute("aria-expanded", String(open));
+    for (const type of ["scroll", "resize"]) {
+      if (open) window.addEventListener(type, updatePosition, true);
+      else window.removeEventListener(type, updatePosition, true);
+    }
   });
   if (hover) {
-    let timer;
-    const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
-    for (const el of [button, panel]) { el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') later(show, 250); }); el.addEventListener('pointerleave', () => later(hide, 200)); }
-    button.addEventListener('focus', () => { if (button.matches(':focus-visible')) show(); });
-    button.addEventListener('blur', () => later(hide, 200));
-    button.addEventListener('click', show);
+    openOnHover(button, panel, show, hide);
   } else {
-    button.setAttribute('aria-expanded', 'false');
-    // The native invoker relation keeps "click again to close" and the focus order correct.
+    button.setAttribute("aria-expanded", "false");
     button.popoverTargetElement = panel;
-    panel.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') requestAnimationFrame(follow); });
+    panel.addEventListener("beforetoggle", (event) => {
+      if (event.newState === "open") requestAnimationFrame(updatePosition);
+    });
   }
   return { show, hide };
 }
-
-/** Context menu: right click, long press or the menu key on area. list is a [role="menu"] with the popover attribute. */
-export function contextMenu(area, list) {
-  const items = () => [...list.querySelectorAll('[role="menuitem"]:not(:disabled)')];
-  let back;
-  // Manual, because releasing the right button would close an automatic popover in some browsers.
-  list.popover = 'manual';
-  document.addEventListener('pointerdown', (e) => { if (list.matches(':popover-open') && !list.contains(e.target)) list.hidePopover(); }, true);
-  area.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-    back = document.activeElement;
-    const box = e.target.getBoundingClientRect();
-    const [x, y] = e.clientX || e.clientY ? [e.clientX, e.clientY] : [box.left + 8, box.top + 8];
-    if (!list.matches(':popover-open')) list.showPopover();
-    place(list, { left: x, right: x, top: y, bottom: y }, { gap: 0 });
-    items()[0]?.focus({ preventScroll: true });
-  });
-  const close = () => { list.hidePopover(); back?.focus?.({ preventScroll: true }); };
-  list.addEventListener('click', (e) => { if (e.target.closest('[role="menuitem"]')) close(); });
-  list.addEventListener('keydown', (e) => {
-    const all = items();
-    const i = all.indexOf(document.activeElement);
-    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key];
-    if (e.key === 'Tab' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
-    if (to === undefined) return;
-    e.preventDefault();
-    all.at(to % all.length).focus();
-  });
-}
-
-/** Menu bar: several .mc-menu in one [role="menubar"], arrow keys move between them. */
-export function menubar(bar) {
-  const menus = [...bar.querySelectorAll('.mc-menu')].map((el) => ({ el, button: el.querySelector('[aria-haspopup]'), ...menu(el) }));
-  menus.forEach((m, i) => { m.button.tabIndex = i ? -1 : 0; });
-  bar.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    const i = menus.findIndex((m) => m.el.contains(document.activeElement));
-    if (!step || i < 0) return;
-    e.preventDefault();
-    const open = menus[i].button.getAttribute('aria-expanded') === 'true';
-    const next = menus.at((i + step * (getComputedStyle(bar).direction === 'rtl' ? -1 : 1)) % menus.length);
-    menus.forEach((m) => { m.button.tabIndex = m === next ? 0 : -1; });
-    next.button.focus();
-    if (open) next.open();
-  });
-}
-
-/** Command palette: dialog with an input and [role="option"] items. Opens with Ctrl or Cmd and the given key. */
-export function command(dialog, onRun, { key = 'k' } = {}) {
-  const input = dialog.querySelector('input');
-  const options = [...dialog.querySelectorAll('[role="option"]')];
-  const empty = dialog.querySelector('.mc-command__empty');
-  let current;
-  const visible = () => options.filter((o) => !o.hidden);
-  const mark = (o) => {
-    current = o;
-    for (const x of options) x.setAttribute('aria-selected', String(x === o));
-    if (o) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+function openOnHover(button, panel, show, hide) {
+  let timer;
+  const schedule = (action, delay) => {
+    clearTimeout(timer);
+    timer = setTimeout(action, delay);
   };
-  const filter = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    for (const o of options) o.hidden = !words.every((w) => `${o.textContent} ${o.dataset.keywords ?? ''}`.toLowerCase().includes(w));
-    for (const g of dialog.querySelectorAll('[role="group"]')) g.hidden = !g.querySelector('[role="option"]:not([hidden])');
-    if (empty) empty.hidden = visible().length > 0;
-    mark(visible()[0]);
-  };
-  const open = () => { if (dialog.open) return; input.value = ''; dialog.showModal(); filter(); input.focus(); };
-  const run = (o) => { dialog.close(); onRun(o.dataset.value ?? o.textContent.trim(), o); };
-  options.forEach((o, i) => { o.id ||= `mc-command-${i + 1}`; });
-  input.addEventListener('input', filter);
-  input.addEventListener('keydown', (e) => {
-    const all = visible();
-    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-    if (step && all.length) { e.preventDefault(); mark(all.at((all.indexOf(current) + step) % all.length)); }
-    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (current) run(current); }
+  for (const element of [button, panel]) {
+    element.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") schedule(show, HOVER_OPEN_DELAY);
+    });
+    element.addEventListener("pointerleave", () => schedule(hide, HOVER_CLOSE_DELAY));
+  }
+  button.addEventListener("focus", () => {
+    if (button.matches(":focus-visible")) show();
   });
-  dialog.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (o) run(o); else if (e.target === dialog) dialog.close(); });
-  const shortcut = (e) => { if (key && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === key && dialog.parentElement.checkVisibility?.() !== false) { e.preventDefault(); open(); } };
-  document.addEventListener('keydown', shortcut);
-  return { open, destroy() { document.removeEventListener('keydown', shortcut); } };
+  button.addEventListener("blur", () => schedule(hide, HOVER_CLOSE_DELAY));
+  button.addEventListener("click", show);
 }
 
-/** Toggle buttons with aria-pressed. single: only one can be active. */
-export function toggles(el, onChange, { single = false } = {}) {
-  el.addEventListener('click', (e) => {
-    const b = e.target.closest('[aria-pressed]');
-    if (!b) return;
-    const on = b.getAttribute('aria-pressed') !== 'true';
-    if (single) for (const x of el.querySelectorAll('[aria-pressed]')) x.setAttribute('aria-pressed', 'false');
-    b.setAttribute('aria-pressed', String(single || on));
-    onChange?.([...el.querySelectorAll('[aria-pressed="true"]')]);
+// src/components/date-field.ts
+var CALENDAR_ICON = `
+  <svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 6h16v14H4zM4 10.5h16M8 3.5V8m8-4.5V8"/>
+  </svg>`;
+function dateField(input, { locale = pageLanguage(input), weekStart, labels } = {}) {
+  if (matchMedia("(pointer: coarse)").matches) return;
+  const text = calendarLabels(locale, labels);
+  const accessibleName = [fieldName(input), text.open].filter(Boolean).join(": ");
+  const button = createElement("button", { type: "button", className: "mc-date__button" });
+  button.innerHTML = CALENDAR_ICON;
+  button.setAttribute("aria-label", accessibleName);
+  const content = createElement("div", { className: "mc-calendar" });
+  const panel = createElement(
+    "div",
+    { className: "mc-popover", popover: "auto", role: "dialog" },
+    content
+  );
+  panel.setAttribute("aria-label", accessibleName);
+  const container = createElement("span", { className: "mc-date" });
+  input.replaceWith(container);
+  container.append(input, button, panel);
+  const isLocked = () => input.matches(":disabled") || input.readOnly;
+  button.disabled = isLocked();
+  const { show, hide } = popover(button, panel, { anchor: container });
+  panel.addEventListener("beforetoggle", (event) => {
+    if (event.newState !== "open") return;
+    if (isLocked()) {
+      event.preventDefault();
+      return;
+    }
+    calendar(content, {
+      value: input.value,
+      min: input.min,
+      max: input.max,
+      locale,
+      weekStart,
+      labels: text,
+      footer: true,
+      clearable: !input.required,
+      onChange(date) {
+        input.value = date;
+        dispatchValueEvents(input);
+        hide();
+        button.focus();
+      }
+    });
+  });
+  panel.addEventListener("toggle", (event) => {
+    if (event.newState !== "open") return;
+    query(panel, 'table [tabindex="0"]').focus({ preventScroll: true });
+  });
+  input.addEventListener("click", (event) => event.preventDefault());
+  input.addEventListener("keydown", (event) => {
+    const opensPicker = event.key === "F4" || event.key === " " || event.altKey && event.key === "ArrowDown";
+    if (!opensPicker) return;
+    event.preventDefault();
+    show();
   });
 }
+function pageLanguage(element) {
+  return element.closest("[lang]")?.lang || "en-GB";
+}
+function fieldName(input) {
+  return input.getAttribute("aria-label") ?? input.labels?.[0]?.textContent?.trim();
+}
 
-/** Number field with buttons for less and more. */
-export function numberField(el) {
-  const input = el.querySelector('input');
-  const [less, more] = el.querySelectorAll('button');
-  const update = () => {
-    less.disabled = input.min !== '' && input.valueAsNumber <= +input.min;
-    more.disabled = input.max !== '' && input.valueAsNumber >= +input.max;
+// src/components/fields.ts
+var FEEDBACK_DURATION = 2e3;
+function fileDrop(element, onFiles) {
+  const input = query(element, 'input[type="file"]');
+  input.addEventListener("change", () => onFiles([...input.files ?? []]));
+  const highlight = (active) => () => {
+    element.classList.toggle("mc-file--over", active);
   };
-  for (const [b, fn] of [[less, 'stepDown'], [more, 'stepUp']]) b.addEventListener('click', () => { input[fn](); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); });
-  input.addEventListener('input', update);
+  element.addEventListener("dragenter", highlight(true));
+  element.addEventListener("dragleave", highlight(false));
+  element.addEventListener("drop", highlight(false));
+}
+function copyField(element, { copied = "Copied", failed = "Press Ctrl+C" } = {}) {
+  const source = query(element, "input, pre");
+  const button = query(element, "button");
+  const label = button.textContent;
+  async function copy() {
+    const isInput = source instanceof HTMLInputElement;
+    try {
+      await navigator.clipboard.writeText(isInput ? source.value : source.textContent ?? "");
+      button.textContent = copied;
+    } catch {
+      if (isInput) source.select();
+      else getSelection()?.selectAllChildren(source);
+      button.textContent = failed;
+    }
+    setTimeout(() => {
+      button.textContent = label;
+    }, FEEDBACK_DURATION);
+  }
+  button.addEventListener("click", () => void copy());
+}
+function toggles(element, onChange, { single = false } = {}) {
+  element.addEventListener("click", (event) => {
+    const button = closestTarget(event, "[aria-pressed]");
+    if (!button) return;
+    const pressed = single || button.getAttribute("aria-pressed") !== "true";
+    if (single) {
+      for (const other of queryAll(element, "[aria-pressed]")) {
+        other.setAttribute("aria-pressed", "false");
+      }
+    }
+    button.setAttribute("aria-pressed", String(pressed));
+    onChange?.(queryAll(element, '[aria-pressed="true"]'));
+  });
+}
+function numberField(element) {
+  const input = query(element, "input");
+  const [less, more] = queryAll(element, "button");
+  function update() {
+    less.disabled = input.min !== "" && input.valueAsNumber <= Number(input.min);
+    more.disabled = input.max !== "" && input.valueAsNumber >= Number(input.max);
+  }
+  less.addEventListener("click", () => {
+    input.stepDown();
+    dispatchValueEvents(input);
+  });
+  more.addEventListener("click", () => {
+    input.stepUp();
+    dispatchValueEvents(input);
+  });
+  input.addEventListener("input", update);
   update();
 }
-
-/** One-time code: one input per character. Supports paste and autofill. */
-export function codeInput(el, onComplete) {
-  const all = [...el.querySelectorAll('input')];
-  const fill = (from, text) => {
-    const chars = [...text.replace(/\s|-/g, '')].slice(0, all.length - from);
-    chars.forEach((c, i) => { all[from + i].value = c; });
-    all[Math.min(from + chars.length, all.length - 1)].focus();
-    if (all.every((x) => x.value)) onComplete?.(all.map((x) => x.value).join(''));
-  };
-  all.forEach((input, i) => {
-    input.addEventListener('focus', () => input.select());
-    input.addEventListener('input', () => { const v = input.value; if (v) { input.value = ''; fill(i, v); } });
-    input.addEventListener('paste', (e) => { e.preventDefault(); fill(i, e.clipboardData.getData('text')); });
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Backspace' && !input.value && i) { e.preventDefault(); all[i - 1].value = ''; all[i - 1].focus(); }
-      const to = { ArrowLeft: i - 1, ArrowRight: i + 1 }[e.key];
-      if (to !== undefined && all[to]) { e.preventDefault(); all[to].focus(); }
+function codeInput(element, onComplete) {
+  const inputs = queryAll(element, "input");
+  function fill(start, text) {
+    const characters = Array.from(text.replace(/[\s-]/g, "")).slice(0, inputs.length - start);
+    characters.forEach((character, offset) => {
+      inputs[start + offset].value = character;
+    });
+    inputs[Math.min(start + characters.length, inputs.length - 1)].focus();
+    if (inputs.every((input) => input.value)) {
+      onComplete?.(inputs.map((input) => input.value).join(""));
+    }
+  }
+  inputs.forEach((input, index) => {
+    input.addEventListener("focus", () => input.select());
+    input.addEventListener("input", () => {
+      const text = input.value;
+      if (!text) return;
+      input.value = "";
+      fill(index, text);
+    });
+    input.addEventListener("paste", (event) => {
+      event.preventDefault();
+      fill(index, event.clipboardData?.getData("text") ?? "");
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Backspace" && !input.value && index > 0) {
+        event.preventDefault();
+        inputs[index - 1].value = "";
+        inputs[index - 1].focus();
+        return;
+      }
+      const next = matchKey(event, { ArrowLeft: index - 1, ArrowRight: index + 1 });
+      if (next === void 0 || !inputs[next]) return;
+      event.preventDefault();
+      inputs[next].focus();
     });
   });
 }
 
-/** Calendar for choosing a day, or a period with range: true. Values are 'YYYY-MM-DD'. */
-export function calendar(el, { value, range = false, min, max, locale = 'en-GB', weekStart = 1, onChange, labels = {} } = {}) {
-  const text = { previous: 'Previous month', next: 'Next month', ...labels };
-  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const parse = (s) => new Date(`${s}T00:00`);
-  const add = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
-  const addMonth = (s, n) => { const d = parse(s); const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
-  let chosen = [value ?? []].flat();
-  let focus = chosen[0] ?? iso(new Date());
-  const make = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
-  const off = (s) => (min && s < min) || (max && s > max);
-  const title = make('span', { ariaLive: 'polite' });
-  const arrow = (label, sign, step) => { const b = make('button', { type: 'button', className: 'mc-button mc-button--icon', textContent: sign }); b.setAttribute('aria-label', label); b.addEventListener('click', () => { focus = addMonth(focus, step); draw(); }); return b; };
-  const table = make('table');
-  el.replaceChildren(make('div', { className: 'mc-calendar__head' }, arrow(text.previous, '‹', -1), title, arrow(text.next, '›', 1)), table);
-  function draw(move) {
-    const d = parse(focus);
-    const first = new Date(d.getFullYear(), d.getMonth(), 1);
-    const start = add(iso(first), -((first.getDay() - weekStart + 7) % 7));
-    title.textContent = first.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
-    table.setAttribute('aria-label', title.textContent);
-    const head = make('tr', {}, ...Array.from({ length: 7 }, (_, i) => make('th', { scope: 'col', abbr: parse(add(start, i)).toLocaleDateString(locale, { weekday: 'long' }), textContent: parse(add(start, i)).toLocaleDateString(locale, { weekday: 'short' }) })));
-    const rows = [];
-    for (let s = start; s <= iso(new Date(d.getFullYear(), d.getMonth() + 1, 0));) {
-      const row = make('tr');
-      for (let i = 0; i < 7; i += 1, s = add(s, 1)) {
-        const cell = make('td');
-        if (parse(s).getMonth() === d.getMonth()) {
-          const b = make('button', { type: 'button', className: 'mc-calendar__day', textContent: parse(s).getDate(), disabled: Boolean(off(s)), tabIndex: s === focus ? 0 : -1 });
-          b.dataset.date = s;
-          b.setAttribute('aria-label', parse(s).toLocaleDateString(locale, { dateStyle: 'full' }));
-          b.setAttribute('aria-pressed', String(chosen.includes(s)));
-          if (s === iso(new Date())) b.setAttribute('aria-current', 'date');
-          if (chosen.length === 2 && s >= chosen[0] && s <= chosen[1]) cell.className = 'mc-calendar__range';
-          cell.append(b);
-        }
-        row.append(cell);
-      }
-      rows.push(row);
+// src/components/kanban.ts
+var CARD = "mc-kanban__card";
+var LIFTED = "mc-kanban__card--lifted";
+var DRAGGING = "mc-kanban__card--dragging";
+var LIST_OVER = "mc-kanban__list--over";
+var DEFAULT_LABELS = {
+  lifted: "Lifted. Use the arrow keys to move, Space to drop, Escape to cancel.",
+  moved: (column, position, total) => `${column}, position ${position} of ${total}`,
+  dropped: "Dropped.",
+  cancelled: "Cancelled."
+};
+function kanban(board, onMove, labels = {}) {
+  const text = { ...DEFAULT_LABELS, ...labels };
+  const lists = queryAll(board, ".mc-kanban__list");
+  let active = null;
+  const announcer = createElement("div", { className: "mc-visually-hidden" });
+  announcer.setAttribute("aria-live", "assertive");
+  board.after(announcer);
+  const announce = (message) => {
+    announcer.textContent = message;
+  };
+  function updateCounts() {
+    for (const list of lists) {
+      const count = list.closest(".mc-kanban__column")?.querySelector(".mc-kanban__count");
+      if (count) count.textContent = String(list.children.length);
     }
-    table.replaceChildren(make('thead', {}, head), make('tbody', {}, ...rows));
-    if (move) table.querySelector('[tabindex="0"]')?.focus();
   }
-  table.addEventListener('click', (e) => {
-    const s = e.target.closest('[data-date]')?.dataset.date;
-    if (!s) return;
-    chosen = range && chosen.length === 1 ? [...chosen, s].sort() : [s];
-    focus = s;
-    draw(true);
-    if (!range) onChange?.(s);
-    else if (chosen.length === 2) onChange?.(chosen);
+  function start(card) {
+    active = { card, list: card.parentElement, next: card.nextElementSibling };
+  }
+  function finish() {
+    if (!active) return;
+    const { card, list: from, next } = active;
+    const to = card.parentElement;
+    const hasMoved = to !== from || card.nextElementSibling !== next;
+    reset();
+    if (hasMoved) onMove?.({ card, from, to, index: indexOf(card) });
+  }
+  function cancel() {
+    if (!active) return;
+    active.list.insertBefore(active.card, active.next);
+    reset();
+  }
+  function reset() {
+    active?.card.classList.remove(LIFTED, DRAGGING);
+    active = null;
+    clearHighlight();
+    updateCounts();
+  }
+  function clearHighlight() {
+    for (const list of lists) list.classList.remove(LIST_OVER);
+  }
+  board.addEventListener("dragstart", (event) => {
+    const card = closestTarget(event, `.${CARD}`);
+    if (!card || !event.dataTransfer) return;
+    cancel();
+    start(card);
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", card.id);
+    requestAnimationFrame(() => card.classList.add(DRAGGING));
   });
-  table.addEventListener('keydown', (e) => {
-    const side = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
-    const week = (parse(focus).getDay() - weekStart + 7) % 7;
-    const to = { ArrowLeft: () => add(focus, -side), ArrowRight: () => add(focus, side), ArrowUp: () => add(focus, -7), ArrowDown: () => add(focus, 7), Home: () => add(focus, -week), End: () => add(focus, 6 - week), PageUp: () => addMonth(focus, -1), PageDown: () => addMonth(focus, 1) }[e.key];
-    if (!to) return;
-    e.preventDefault();
-    const next = to();
-    if (!off(next)) { focus = next; draw(true); }
+  function dragOver(event) {
+    const column = closestTarget(event, ".mc-kanban__column");
+    const list = column?.querySelector(".mc-kanban__list");
+    if (!active || !list) return;
+    event.preventDefault();
+    clearHighlight();
+    list.classList.add(LIST_OVER);
+    const { card } = active;
+    const next = cardBelow(list, card, event.clientY);
+    if (card.parentElement !== list || card.nextElementSibling !== next) {
+      list.insertBefore(card, next);
+    }
+  }
+  board.addEventListener("dragenter", dragOver);
+  board.addEventListener("dragover", dragOver);
+  board.addEventListener("drop", (event) => {
+    if (!active) return;
+    event.preventDefault();
+    finish();
   });
-  draw();
-}
-
-/** Carousel: scrolling track with buttons for back and forward. */
-export function carousel(el, { of = '/' } = {}) {
-  const track = el.querySelector('.mc-carousel__track');
-  const [back, next] = el.querySelectorAll('.mc-carousel__foot button');
-  const label = el.querySelector('.mc-carousel__foot [aria-live]');
-  const slides = [...track.children];
-  const start = () => Math.abs(track.scrollLeft);
-  const width = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
-  const go = (step) => track.scrollBy({ left: step * width() * (getComputedStyle(track).direction === 'rtl' ? -1 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  const update = () => {
-    const end = start() + track.clientWidth >= track.scrollWidth - 2;
-    back.disabled = start() < 2;
-    next.disabled = end;
-    if (label) label.textContent = `${end ? slides.length : Math.round(start() / width()) + 1} ${of} ${slides.length}`;
-  };
-  back.addEventListener('click', () => go(-1));
-  next.addEventListener('click', () => go(1));
-  track.addEventListener('scroll', update, { passive: true });
-  new ResizeObserver(update).observe(track);
-}
-
-/** Two resizable areas with a [role="separator"] between them. */
-export function resizable(el, { min = 20, max = 80, onChange } = {}) {
-  const bar = el.querySelector('[role="separator"]');
-  const set = (v) => { const n = Math.round(Math.max(min, Math.min(max, v))); el.style.setProperty('--size', n); bar.setAttribute('aria-valuenow', n); onChange?.(n); };
-  const rtl = () => getComputedStyle(el).direction === 'rtl';
-  bar.addEventListener('pointerdown', (e) => { e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.focus(); });
-  bar.addEventListener('pointermove', (e) => { if (!bar.hasPointerCapture(e.pointerId)) return; const r = el.getBoundingClientRect(); const share = ((e.clientX - r.left) / r.width) * 100; set(rtl() ? 100 - share : share); });
-  bar.addEventListener('keydown', (e) => {
-    const now = +bar.getAttribute('aria-valuenow');
-    const to = { ArrowLeft: now + (rtl() ? 5 : -5), ArrowRight: now + (rtl() ? -5 : 5), Home: min, End: max }[e.key];
-    if (to !== undefined) { e.preventDefault(); set(to); }
-  });
-}
-
-/** Kanban board. Drag with the mouse, or Space to lift, arrow keys to move, Space to drop, Escape to cancel. */
-export function kanban(board, onMove, labels = {}) {
-  const text = { lifted: 'Lifted. Use the arrow keys to move, Space to drop, Escape to cancel.', moved: (column, i, n) => `${column}, position ${i} of ${n}`, dropped: 'Dropped.', cancelled: 'Cancelled.', ...labels };
-  const lists = [...board.querySelectorAll('.mc-kanban__list')];
-  const live = Object.assign(document.createElement('div'), { className: 'mc-visually-hidden' });
-  live.setAttribute('aria-live', 'assertive');
-  board.after(live);
-  const name = (list) => list.getAttribute('aria-label') ?? '';
-  const count = () => lists.forEach((l) => { const n = l.closest('.mc-kanban__column').querySelector('.mc-kanban__count'); if (n) n.textContent = l.children.length; });
-  let card = null;
-  let from = null;
-  const lift = (c) => { card = c; from = { list: c.parentElement, next: c.nextElementSibling }; };
-  const drop = () => {
-    const c = card;
-    const changed = c.parentElement !== from.list || c.nextElementSibling !== from.next;
-    card = null;
-    count();
-    if (changed) onMove?.({ card: c, from: from.list, to: c.parentElement, index: [...c.parentElement.children].indexOf(c) });
-  };
-  const cancel = () => { from.list.insertBefore(card, from.next); card = null; count(); };
-  const clear = () => lists.forEach((l) => l.classList.remove('mc-kanban__list--over'));
-
-  board.addEventListener('dragstart', (e) => {
-    const c = e.target.closest?.('.mc-kanban__card');
-    if (!c) return;
-    if (card) { card.classList.remove('mc-kanban__card--lifted'); cancel(); }
-    lift(c);
-    e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/plain', c.id);
-    requestAnimationFrame(() => c.classList.add('mc-kanban__card--dragging'));
-  });
-  const over = (e) => {
-    const list = card && e.target.closest('.mc-kanban__column')?.querySelector('.mc-kanban__list');
-    if (!list) return;
-    e.preventDefault();
-    clear();
-    list.classList.add('mc-kanban__list--over');
-    const next = [...list.children].find((c) => c !== card && e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2) ?? null;
-    if (card.parentElement !== list || card.nextElementSibling !== next) list.insertBefore(card, next);
-  };
-  board.addEventListener('dragenter', over);
-  board.addEventListener('dragover', over);
-  board.addEventListener('drop', (e) => { if (card) { e.preventDefault(); card.classList.remove('mc-kanban__card--dragging'); clear(); drop(); } });
-  board.addEventListener('dragend', () => { if (card) { card.classList.remove('mc-kanban__card--dragging'); cancel(); } clear(); });
-
-  board.addEventListener('keydown', (e) => {
-    const c = e.target;
-    if (!c.classList.contains('mc-kanban__card')) return;
-    const lifted = card === c;
-    if (e.key === ' ') {
-      e.preventDefault();
-      if (lifted) { c.classList.remove('mc-kanban__card--lifted'); drop(); live.textContent = text.dropped; } else { lift(c); c.classList.add('mc-kanban__card--lifted'); live.textContent = text.lifted; }
+  board.addEventListener("dragend", cancel);
+  board.addEventListener("keydown", (event) => {
+    const card = event.target;
+    if (!card.classList.contains(CARD)) return;
+    const isLifted = active?.card === card;
+    if (event.key === " ") {
+      event.preventDefault();
+      if (isLifted) {
+        finish();
+        announce(text.dropped);
+      } else {
+        start(card);
+        card.classList.add(LIFTED);
+        announce(text.lifted);
+      }
       return;
     }
-    if (e.key === 'Escape' && lifted) { e.stopPropagation(); c.classList.remove('mc-kanban__card--lifted'); cancel(); c.focus(); live.textContent = text.cancelled; return; }
-    const side = getComputedStyle(board).direction === 'rtl' ? -1 : 1;
-    const [dx, dy] = { ArrowLeft: [-side, 0], ArrowRight: [side, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key] ?? [];
-    if (dx === undefined) return;
-    e.preventDefault();
-    const list = c.parentElement;
-    const i = [...list.children].indexOf(c);
-    const target = lists[lists.indexOf(list) + dx];
-    if (!target) return;
-    if (!lifted) { const all = [...target.children]; all[dx ? Math.min(i, all.length - 1) : i + dy]?.focus(); return; }
-    if (dx) target.insertBefore(c, target.children[i] ?? null);
-    else if (dy < 0) c.previousElementSibling?.before(c);
-    else c.nextElementSibling?.after(c);
-    c.focus();
-    count();
-    live.textContent = text.moved(name(c.parentElement), [...c.parentElement.children].indexOf(c) + 1, c.parentElement.children.length);
+    if (event.key === "Escape" && isLifted) {
+      event.stopPropagation();
+      cancel();
+      card.focus();
+      announce(text.cancelled);
+      return;
+    }
+    const forward = isRightToLeft(board) ? -1 : 1;
+    const columns = matchKey(event, { ArrowLeft: -forward, ArrowRight: forward }) ?? 0;
+    const rows = matchKey(event, { ArrowUp: -1, ArrowDown: 1 }) ?? 0;
+    if (!columns && !rows) return;
+    event.preventDefault();
+    const targetList = lists[lists.indexOf(card.parentElement) + columns];
+    if (!targetList) return;
+    if (isLifted) moveCard(card, targetList, rows);
+    else focusNeighbour(card, targetList, rows);
   });
-  // Losing focus while lifted cancels. Moving in the document also triggers focusout, so check afterwards.
-  board.addEventListener('focusout', () => requestAnimationFrame(() => { if (card?.classList.contains('mc-kanban__card--lifted') && document.activeElement !== card) { card.classList.remove('mc-kanban__card--lifted'); cancel(); } }));
-  count();
+  function moveCard(card, list, rows) {
+    if (rows < 0) card.previousElementSibling?.before(card);
+    else if (rows > 0) card.nextElementSibling?.after(card);
+    else list.insertBefore(card, list.children[indexOf(card)] ?? null);
+    card.focus();
+    updateCounts();
+    const column = list.getAttribute("aria-label") ?? "";
+    announce(text.moved(column, indexOf(card) + 1, list.children.length));
+  }
+  function focusNeighbour(card, list, rows) {
+    const index = rows ? indexOf(card) + rows : Math.min(indexOf(card), list.children.length - 1);
+    list.children[index]?.focus();
+  }
+  board.addEventListener("focusout", () => {
+    requestAnimationFrame(() => {
+      const isLifted = active?.card.classList.contains(LIFTED);
+      if (isLifted && document.activeElement !== active?.card) cancel();
+    });
+  });
+  updateCounts();
+}
+function indexOf(card) {
+  return card.parentElement ? [...card.parentElement.children].indexOf(card) : -1;
+}
+function cardBelow(list, dragged, pointerY) {
+  const isBelow = (card) => {
+    const { top, height } = card.getBoundingClientRect();
+    return card !== dragged && pointerY < top + height / 2;
+  };
+  return [...list.children].find(isBelow) ?? null;
 }
 
-/** Message list: stays at the end while new messages arrive, unless the reader has scrolled up. */
-export function followEnd(el) {
-  let atEnd = true;
-  el.addEventListener('scroll', () => { atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 24; }, { passive: true });
-  const down = () => { if (atEnd) el.scrollTop = el.scrollHeight; };
-  new MutationObserver(down).observe(el, { childList: true, subtree: true, characterData: true });
-  new ResizeObserver(down).observe(el);
+// src/components/layout.ts
+var KEYBOARD_STEP = 5;
+var END_TOLERANCE = 24;
+function carousel(element, { of = "/" } = {}) {
+  const track = query(element, ".mc-carousel__track");
+  const [back, forward] = queryAll(element, ".mc-carousel__foot button");
+  const status = element.querySelector(".mc-carousel__foot [aria-live]");
+  const slides = [...track.children];
+  const position = () => Math.abs(track.scrollLeft);
+  const slideWidth = () => slides[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+  function scroll(step) {
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({
+      left: step * slideWidth() * (isRightToLeft(track) ? -1 : 1),
+      behavior: reduceMotion ? "auto" : "smooth"
+    });
+  }
+  function update() {
+    const isAtEnd = position() + track.clientWidth >= track.scrollWidth - 2;
+    back.disabled = position() < 2;
+    forward.disabled = isAtEnd;
+    if (!status) return;
+    const current = isAtEnd ? slides.length : Math.round(position() / slideWidth()) + 1;
+    status.textContent = `${current} ${of} ${slides.length}`;
+  }
+  back.addEventListener("click", () => scroll(-1));
+  forward.addEventListener("click", () => scroll(1));
+  track.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(track);
 }
+function resizable(element, { min = 20, max = 80, onChange } = {}) {
+  const separator = query(element, '[role="separator"]');
+  function setSize(value) {
+    const size = Math.round(clamp(value, min, max));
+    element.style.setProperty("--size", String(size));
+    separator.setAttribute("aria-valuenow", String(size));
+    onChange?.(size);
+  }
+  separator.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    separator.setPointerCapture(event.pointerId);
+    separator.focus();
+  });
+  separator.addEventListener("pointermove", (event) => {
+    if (!separator.hasPointerCapture(event.pointerId)) return;
+    const { left, width } = element.getBoundingClientRect();
+    const share = (event.clientX - left) / width * 100;
+    setSize(isRightToLeft(element) ? 100 - share : share);
+  });
+  separator.addEventListener("keydown", (event) => {
+    const size = Number(separator.getAttribute("aria-valuenow"));
+    const step = isRightToLeft(element) ? -KEYBOARD_STEP : KEYBOARD_STEP;
+    const next = matchKey(event, {
+      ArrowLeft: size - step,
+      ArrowRight: size + step,
+      Home: min,
+      End: max
+    });
+    if (next === void 0) return;
+    event.preventDefault();
+    setSize(next);
+  });
+}
+function followEnd(element) {
+  let isAtEnd = true;
+  const scrollToEnd = () => {
+    if (isAtEnd) element.scrollTop = element.scrollHeight;
+  };
+  element.addEventListener(
+    "scroll",
+    () => {
+      const distance = element.scrollHeight - element.scrollTop - element.clientHeight;
+      isAtEnd = distance < END_TOLERANCE;
+    },
+    { passive: true }
+  );
+  new MutationObserver(scrollToEnd).observe(element, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
+  new ResizeObserver(scrollToEnd).observe(element);
+}
+
+// src/components/menu.ts
+var MENU_ITEM = '[role="menuitem"]';
+function menu(element) {
+  const button = query(element, "[aria-haspopup]");
+  const list = query(element, '[role="menu"]');
+  function open(last = false) {
+    list.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    enabledItems(list).at(last ? -1 : 0)?.focus();
+  }
+  function close(focusButton = false) {
+    list.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    if (focusButton) button.focus();
+  }
+  button.addEventListener("click", () => {
+    if (list.hidden) open();
+    else close(true);
+  });
+  button.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    open(event.key === "ArrowUp");
+  });
+  list.addEventListener("click", (event) => {
+    if (closestTarget(event, MENU_ITEM)) close(true);
+  });
+  list.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      close(true);
+      return;
+    }
+    moveFocus(event, list);
+  });
+  element.addEventListener("focusout", (event) => {
+    if (!element.contains(event.relatedTarget)) close();
+  });
+  return { open, close };
+}
+function menubar(bar) {
+  const menus = queryAll(bar, ".mc-menu").map((element) => ({
+    element,
+    button: query(element, "[aria-haspopup]"),
+    ...menu(element)
+  }));
+  const makeTabbable = (active) => {
+    for (const item of menus) item.button.tabIndex = item === active ? 0 : -1;
+  };
+  if (menus.length) makeTabbable(menus[0]);
+  bar.addEventListener("keydown", (event) => {
+    const step = matchKey(event, { ArrowRight: 1, ArrowLeft: -1 });
+    const index = menus.findIndex(({ element }) => element.contains(document.activeElement));
+    if (!step || index < 0) return;
+    event.preventDefault();
+    const wasOpen = menus[index].button.getAttribute("aria-expanded") === "true";
+    const direction = isRightToLeft(bar) ? -step : step;
+    const next = menus[(index + direction + menus.length) % menus.length];
+    makeTabbable(next);
+    next.button.focus();
+    if (wasOpen) next.open();
+  });
+}
+function contextMenu(area, list) {
+  let previousFocus = null;
+  list.popover = "manual";
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (isOpen() && !list.contains(event.target)) list.hidePopover();
+    },
+    true
+  );
+  const isOpen = () => list.matches(":popover-open");
+  function close() {
+    list.hidePopover();
+    if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+  }
+  area.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    previousFocus = document.activeElement;
+    if (!isOpen()) list.showPopover();
+    const { x, y } = menuPosition(event);
+    placeNextTo(list, { left: x, right: x, top: y, bottom: y }, { gap: 0 });
+    enabledItems(list)[0]?.focus({ preventScroll: true });
+  });
+  list.addEventListener("click", (event) => {
+    if (closestTarget(event, MENU_ITEM)) close();
+  });
+  list.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" || event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
+    moveFocus(event, list);
+  });
+}
+function enabledItems(list) {
+  return queryAll(list, `${MENU_ITEM}:not(:disabled)`);
+}
+function moveFocus(event, list) {
+  const items = enabledItems(list);
+  const index = items.indexOf(document.activeElement);
+  const next = matchKey(event, { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: -1 });
+  if (next === void 0) return;
+  event.preventDefault();
+  items.at(next % items.length)?.focus();
+}
+function menuPosition(event) {
+  if (event.clientX || event.clientY) return { x: event.clientX, y: event.clientY };
+  const { left, top } = event.target.getBoundingClientRect();
+  return { x: left + 8, y: top + 8 };
+}
+
+// src/components/month-calendar.ts
+function monthCalendar(table, {
+  year,
+  month,
+  events = [],
+  locale = "en-GB",
+  weekStart = 1,
+  today = /* @__PURE__ */ new Date()
+}) {
+  const first = new Date(year, month - 1, 1);
+  const leadingDays = daysSinceWeekStart(first, weekStart);
+  const weeks = Math.ceil((leadingDays + daysInMonth(year, month - 1)) / 7);
+  const start = addDays(toIsoDate(first), -leadingDays);
+  const todayIso = toIsoDate(today);
+  const createWeek = (week, createCell) => Array.from({ length: 7 }, (_, weekday) => createCell(addDays(start, week * 7 + weekday)));
+  const createHeader = (date) => createElement("th", {
+    scope: "col",
+    abbr: parseIsoDate(date).toLocaleDateString(locale, { weekday: "long" }),
+    textContent: parseIsoDate(date).toLocaleDateString(locale, { weekday: "short" })
+  });
+  function createDay(iso) {
+    const date = parseIsoDate(iso);
+    const cell = createElement(
+      "td",
+      { className: date.getMonth() === month - 1 ? "" : "mc-out" },
+      createElement("span", { className: "mc-month__day" }, String(date.getDate()))
+    );
+    if (iso === todayIso) cell.setAttribute("aria-current", "date");
+    cell.append(...events.filter((event) => event.date === iso).map(createEvent));
+    return cell;
+  }
+  const caption = first.toLocaleDateString(locale, { month: "long", year: "numeric" });
+  table.replaceChildren(
+    createElement("caption", { className: "mc-visually-hidden" }, caption),
+    createElement("thead", {}, createElement("tr", {}, ...createWeek(0, createHeader))),
+    createElement(
+      "tbody",
+      {},
+      ...Array.from(
+        { length: weeks },
+        (_, week) => createElement("tr", {}, ...createWeek(week, createDay))
+      )
+    )
+  );
+}
+function createEvent({ title, color = 1 }) {
+  const className = color > 1 ? `mc-event mc-event--${color}` : "mc-event";
+  return createElement("span", { className, title }, title);
+}
+
+// src/components/table.ts
+var SELECTABLE_ROW = "tr[aria-selected]";
+function selectableTable(table, onSelect) {
+  const allRows = () => queryAll(table, `tbody ${SELECTABLE_ROW}`);
+  const rows = () => allRows().filter((row) => !row.hidden);
+  function select(selected, focus = true) {
+    for (const row of allRows()) {
+      row.setAttribute("aria-selected", String(row === selected));
+      row.tabIndex = row === selected ? 0 : -1;
+    }
+    if (focus) selected?.focus();
+    onSelect?.(selected);
+  }
+  table.addEventListener("click", (event) => {
+    const row = closestTarget(event, SELECTABLE_ROW);
+    if (row) select(row);
+  });
+  table.addEventListener("keydown", (event) => {
+    const current = closestTarget(event, SELECTABLE_ROW);
+    const visible = rows();
+    const index = current ? visible.indexOf(current) : -1;
+    if (index < 0) return;
+    const last = visible.length - 1;
+    const next = matchKey(event, {
+      ArrowDown: index + 1,
+      ArrowUp: index - 1,
+      Home: 0,
+      End: last,
+      Enter: index
+    });
+    if (next === void 0) return;
+    event.preventDefault();
+    select(visible[clamp(next, 0, last)]);
+  });
+  return { select, rows };
+}
+function groupTable(table) {
+  table.addEventListener("click", (event) => {
+    const toggle = closestTarget(event, ".mc-table__toggle");
+    if (!toggle) return;
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    const body = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+    if (body) body.hidden = !expanded;
+  });
+}
+function sortableTable(table, locale) {
+  const collator = new Intl.Collator(locale, { numeric: true });
+  const head = query(table, "thead");
+  head.addEventListener("click", (event) => {
+    const header = closestTarget(event, ".mc-table__sort")?.closest("th");
+    if (!header) return;
+    const ascending = header.getAttribute("aria-sort") !== "ascending";
+    for (const other of queryAll(head, "[aria-sort]")) other.setAttribute("aria-sort", "none");
+    header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+    const sortValue = (row) => {
+      const cell = row.cells[header.cellIndex];
+      return cell.dataset.value ?? cell.textContent?.trim() ?? "";
+    };
+    const direction = ascending ? 1 : -1;
+    const body = table.tBodies[0];
+    body.append(
+      ...[...body.rows].sort((a, b) => direction * collator.compare(sortValue(a), sortValue(b)))
+    );
+  });
+}
+function selectRows(table, onChange) {
+  const selectAll = query(table, 'thead input[type="checkbox"]');
+  const rowOf = (checkbox) => checkbox.closest("tr");
+  const checkboxes = () => queryAll(table.tBodies[0], 'td:first-child input[type="checkbox"]').filter(
+    (checkbox) => !rowOf(checkbox).hidden
+  );
+  function setAll(checked) {
+    for (const checkbox of checkboxes()) checkbox.checked = checked;
+  }
+  function update() {
+    const all = checkboxes();
+    const checked = all.filter((checkbox) => checkbox.checked);
+    selectAll.checked = checked.length > 0 && checked.length === all.length;
+    selectAll.indeterminate = checked.length > 0 && !selectAll.checked;
+    onChange?.(checked.map(rowOf));
+  }
+  table.addEventListener("change", (event) => {
+    if (event.target === selectAll) setAll(selectAll.checked);
+    if (event.target instanceof HTMLInputElement && event.target.type === "checkbox") update();
+  });
+  return {
+    clear() {
+      setAll(false);
+      update();
+    }
+  };
+}
+
+// src/components/tabs.ts
+function tabs(list, onChange) {
+  const all = queryAll(list, '[role="tab"]');
+  function pick(selected, focus = false) {
+    for (const tab of all) {
+      const isSelected = tab === selected;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
+      if (panel) panel.hidden = !isSelected;
+    }
+    if (focus) selected.focus({ preventScroll: true });
+    onChange?.(selected);
+  }
+  list.addEventListener("click", (event) => {
+    const tab = closestTarget(event, '[role="tab"]');
+    if (tab) pick(tab);
+  });
+  list.addEventListener("keydown", (event) => {
+    const index = all.indexOf(document.activeElement);
+    const next = matchKey(event, {
+      ArrowRight: index + 1,
+      ArrowLeft: index - 1,
+      Home: 0,
+      End: -1
+    });
+    if (next === void 0 || index < 0) return;
+    event.preventDefault();
+    pick(all.at(next % all.length), true);
+  });
+  return { pick };
+}
+
+// src/components/toast.ts
+var SUCCESS_DURATION = 6e3;
+var ICONS = {
+  ok: "M4 12.5l5 5L20 6.5",
+  danger: "M12 8v5m0 3.5v.01M12 3l9.5 17h-19z",
+  close: "M6 6l12 12M18 6L6 18"
+};
+function toast(container, { title, text = "", kind = "ok", closeLabel = "Close" }) {
+  const element = createElement("div", { className: `mc-toast mc-toast--${kind}` });
+  element.setAttribute("role", kind === "danger" ? "alert" : "status");
+  element.innerHTML = `
+    ${icon(ICONS[kind] ?? ICONS.ok)}
+    <div class="mc-toast__text"><p class="mc-toast__title"></p><p class="mc-muted"></p></div>
+    <button type="button" class="mc-button mc-button--icon">${icon(ICONS.close)}</button>`;
+  query(element, ".mc-toast__title").textContent = title;
+  query(element, ".mc-muted").textContent = text;
+  const closeButton = query(element, "button");
+  closeButton.setAttribute("aria-label", closeLabel);
+  closeButton.addEventListener("click", () => element.remove());
+  container.append(element);
+  if (kind === "ok") setTimeout(() => element.remove(), SUCCESS_DURATION);
+  return element;
+}
+function icon(path) {
+  return `<svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+}
+export {
+  calendar,
+  carousel,
+  codeInput,
+  combobox,
+  command,
+  contextMenu,
+  copyField,
+  dateField,
+  fileDrop,
+  followEnd,
+  groupTable,
+  kanban,
+  menu,
+  menubar,
+  monthCalendar,
+  numberField,
+  popover,
+  resizable,
+  selectRows,
+  selectableTable,
+  setAppearance,
+  setTheme,
+  sortableTable,
+  tabs,
+  toast,
+  toggles
+};

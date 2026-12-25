@@ -9,7 +9,7 @@ const de: Record<string, { name: string; text: string; words: Words }> = {
   combobox: { name: 'Suchbare Auswahl', text: 'Für lange Listen. Tippen filtert, Pfeiltasten wählen, Escape schließt.', words: [['Location', 'Standort'], ['No match. Try another spelling.', 'Kein Treffer.'], ['Copenhagen', 'Kopenhagen']] },
   choice: { name: 'Schalter, Optionen, Häkchen', text: 'Ein Schalter wirkt sofort. Häkchen und Optionen werden mit dem Formular gespeichert.', words: [['Email notifications', 'Benachrichtigungen per E-Mail'], ['Delivery', 'Lieferung'], ['Pickup', 'Abholung']] },
   segmented: { name: 'Umschalter', text: 'Für zwei bis fünf Ansichten derselben Daten.', words: [['Period', 'Zeitraum'], ['Day', 'Tag'], ['Week', 'Woche'], ['Month', 'Monat']] },
-  period: { name: 'Datum, Einheit, Kopierfeld', text: 'Zeitraum, Wert mit Einheit und ein Wert zum Kopieren.', words: [['Date range', 'Zeitraum'], ['From', 'Von'], ['to<', 'bis<'], ['To', 'Bis'], ['12.5', '12,5'], ['Weight', 'Gewicht'], ['ORD-2027-1042', 'A-2027-1042'], ['Order number', 'Auftragsnummer'], ['Copy', 'Kopieren']] },
+  period: { name: 'Datum, Einheit, Kopierfeld', text: 'Datumsfelder mit Kalender, Wert mit Einheit und ein Wert zum Kopieren.', words: [['Date range', 'Zeitraum'], ['From', 'Von'], ['to<', 'bis<'], ['To', 'Bis'], ['12.5', '12,5'], ['Weight', 'Gewicht'], ['ORD-2027-1042', 'A-2027-1042'], ['Order number', 'Auftragsnummer'], ['Copy', 'Kopieren'], ['Choose date', 'Datum auswählen'], ['Clear', 'Löschen']] },
   file: { name: 'Datei hochladen', text: 'Per Klick, Tastatur oder Ziehen und Ablegen.', words: [['Choose files or drop them here', 'Dateien auswählen oder hier ablegen'], ['PDF or image, up to 10 MB', 'PDF oder Bild, bis 10 MB']] },
   range: { name: 'Schieberegler', text: 'Für ungefähre Werte. Der genaue Wert steht daneben.', words: [['Discount', 'Rabatt']] },
   state: { name: 'Zustände', text: 'Punkt und Wort. Nur Warnung und Fehler sind hinterlegt.', words: [['Draft', 'Entwurf'], ['In progress', 'In Arbeit'], ['Shipped', 'Versendet'], ['Waiting for stock', 'Wartet auf Ware'], ['Address missing', 'Adresse fehlt']] },
@@ -18,9 +18,9 @@ const de: Record<string, { name: string; text: string; words: Words }> = {
   matrix: { name: 'Rechtematrix', text: 'Rollen als Spalten, Rechte als Zeilen.', words: [['Permission', 'Recht'], ['View orders: Reader', 'Aufträge ansehen: Lesen'], ['View orders: Editor', 'Aufträge ansehen: Bearbeiten'], ['View orders: Admin', 'Aufträge ansehen: Verwaltung'], ['Edit orders: Reader', 'Aufträge bearbeiten: Lesen'], ['Edit orders: Editor', 'Aufträge bearbeiten: Bearbeiten'], ['Edit orders: Admin', 'Aufträge bearbeiten: Verwaltung'], ['View orders', 'Aufträge ansehen'], ['Edit orders', 'Aufträge bearbeiten'], ['Reader', 'Lesen'], ['Editor', 'Bearbeiten'], ['Admin', 'Verwaltung']] },
   tiles: { name: 'Kennzahlen', text: 'Wert, Veränderung zum genannten Zeitraum und Verlauf.', words: [['New orders', 'Neue Aufträge'], ['Returns', 'Retouren'], ['+18 % vs last week', '+18 % zur Vorwoche'], ['+2 vs last week', '+2 zur Vorwoche']] },
   compare: { name: 'Vergleich', text: 'Alter und neuer Wert nebeneinander, für Freigaben und Korrekturen.', words: [['Field', 'Feld'], ['Before', 'Vorher'], ['After', 'Nachher'], ['Quantity', 'Menge'], ['Location', 'Standort']] },
-  line: { name: 'Liniendiagramm', text: 'Mehrere Reihen, Lücken bei fehlenden Werten, Grenzwerte mit markiertem Bereich.', words: [['Temperature', 'Temperatur'], ['Office', 'Büro'], ['Archive', 'Archiv'], ['Maximum', 'Höchstwert']] },
-  area: { name: 'Flächendiagramm', text: 'Eine Reihe im Zeitverlauf, beginnend bei null.', words: [['Requests per day', 'Anfragen pro Tag'], ['Requests', 'Anfragen'], ...days, ['Sun', 'So']] },
-  columns: { name: 'Säulendiagramm', text: 'Gruppiert oder mit der Option <code>stacked</code> gestapelt.', words: [['Orders per month', 'Aufträge pro Monat'], ['Oct', 'Okt'], ['Dec', 'Dez'], ['Store', 'Filiale']] },
+  line: { name: 'Liniendiagramm', text: 'Mehrere Reihen, Lücken bei fehlenden Werten, Grenzwerte mit markiertem Bereich. Mit <code>time</code> zeigt die Achse volle Stunden, Tage oder Monate.', words: [['Temperature', 'Temperatur'], ['Office', 'Büro'], ['Archive', 'Archiv'], ['Maximum', 'Höchstwert']] },
+  area: { name: 'Flächendiagramm', text: 'Eine Reihe im Zeitverlauf, beginnend bei null. Spitzen bleiben auch bei Tausenden Werten sichtbar.', words: [['Requests per day', 'Anfragen pro Tag'], ['Requests', 'Anfragen']] },
+  columns: { name: 'Säulendiagramm', text: 'Gruppiert oder mit der Option <code>stacked</code> gestapelt.', words: [['Orders per day', 'Aufträge pro Tag'], ['Store', 'Filiale']] },
   bars: { name: 'Balkendiagramm', text: 'Für Rangfolgen und lange Namen.', words: [['Stock by item', 'Bestand je Artikel'], ['Desk lamp', 'Schreibtischlampe'], ['Shelf', 'Regal'], ['Office chair', 'Bürostuhl'], ['Filing cabinet', 'Aktenschrank'], ['Stock', 'Bestand']] },
   share: { name: 'Anteile', text: 'Teile eines Ganzen, für bis zu sechs Teile.', words: [['Paid 62 %, open 27 %, overdue 11 %', 'Bezahlt 62 %, offen 27 %, überfällig 11 %'], ['Paid', 'Bezahlt'], ['Open', 'Offen'], ['Overdue', 'Überfällig']] },
   heat: { name: 'Heatmap', text: 'Eine Tabelle mit Werten von 0 bis 100 als <code>--value</code>.', words: days.slice(0, 3) },
@@ -43,6 +43,7 @@ const de: Record<string, { name: string; text: string; words: Words }> = {
   group: { name: 'Buttongruppe und Umschaltknöpfe', text: 'Zusammengehörige Aktionen in einer Gruppe. Umschaltknöpfe zeigen ihren Zustand über <code>aria-pressed</code>.', words: [['Pages', 'Seiten'], ['Previous', 'Zurück'], ['Next', 'Weiter'], ['Format', 'Formatierung'], ['Bold', 'Fett'], ['Italic', 'Kursiv'], ['Underline', 'Unterstrichen']] },
   number: { name: 'Anzahl und Einmalcode', text: 'Kleine Mengen per Button. Das Codefeld nimmt auch eingefügte Codes an.', words: [['Quantity', 'Menge'], ['Less', 'Weniger'], ['More', 'Mehr'], ['Security code', 'Sicherheitscode'], ['Digit', 'Ziffer']] },
   choices: { name: 'Auswahlkarten', text: 'Optionen mit Erklärung, für Umfragen und Einrichtungsschritte.', words: [['How should we deliver?', 'Wie sollen wir liefern?'], ['Three to five days', 'Drei bis fünf Tage'], ['Next working day', 'Nächster Werktag']] },
+  appearance: { name: 'Themenwahl', text: 'Vorschau jedes Themas in seinen eigenen Farben. <code>setAppearance</code> setzt auch Akzentfarbe, Ecken, Dichte und Größe.', words: [['Theme', 'Thema'], ['Automatic', 'Automatisch'], ['Light', 'Hell'], ['Soft', 'Sanft'], ['Dim', 'Gedämpft'], ['Dark', 'Dunkel']] },
   datepicker: { name: 'Datumswahl', text: 'Kalender zum Aufklappen, für einen Tag oder mit <code>range</code> für einen Zeitraum.', words: [['Delivery date', 'Lieferdatum'], ['14 Jan 2027', '14.01.2027'], ['Choose a date', 'Datum auswählen'], ['en-GB', 'de-DE']] },
   items: { name: 'Eintragsliste', text: 'Symbol oder Person, Titel, Beschreibung und eine Aktion.', words: [['Sales', 'Verkauf'], ['Warehouse, Copenhagen', 'Lager, Kopenhagen'], ['Write message', 'Nachricht schreiben']] },
   prose: { name: 'Fließtext', text: 'Überschriften, Listen, Zitate und Links in längeren Texten.', words: [['Returns', 'Rückgabe'], ['Items can be returned within', 'Artikel können innerhalb von'], ['30 days', '30 Tagen'], ['. The <', ' zurückgegeben werden. Das <'], ['return form', 'Rückgabeformular'], [' is part of every delivery.', ' liegt jeder Lieferung bei.'], ['Unused items in the original packaging', 'Unbenutzte Artikel in der Originalverpackung'], ['Proof of purchase', 'Kaufbeleg'], ['Refunds are paid within five working days.', 'Die Erstattung erfolgt innerhalb von fünf Werktagen.']] },
@@ -96,13 +97,13 @@ export const examples = source.map((e: { id: string; group: string; name: string
 // Die Vorschau führt genau den gezeigten Code aus, jedes Beispiel nur in seinem eigenen Bereich.
 export function previewScript(locale: 'de' | 'en') {
   const names = new Map<string, Set<string>>();
-  const blocks = examples.filter((e) => e[locale].js && !['toast', 'dialog'].includes(e.id)).map((e) => {
+  const blocks = examples.filter((e) => e[locale].js && !['toast', 'dialog', 'appearance'].includes(e.id)).map((e) => {
     const body = e[locale].js.replace(/import \{ (.+?) \} from '\.\/(.+?)';\n/g, (_, list: string, file: string) => {
       list.split(', ').forEach((n) => names.set(file, (names.get(file) ?? new Set()).add(n)));
       return '';
     }).replace(/, \([^()]*\) => console\.log\([^\n]*\)\);$/gm, ');').replace(/\(\{[^}]*\}\) => console\.log\([^\n]*\)\)/g, ')');
     return `{ const document = stage('${e.id}');\n${body.replaceAll('console.log', 'void ')}\n}`;
   });
-  const imports = [...names].map(([file, list]) => `import { ${[...list].join(', ')} } from '/mercy-ui/${file}?v=c555bf59';`);
+  const imports = [...names].map(([file, list]) => `import { ${[...list].join(', ')} } from '/mercy-ui/${file}?v=f77d012f';`);
   return `${imports.join('\n')}\nconst stage = (id) => document.querySelector('.mercy-stage--' + id);\n${blocks.join('\n')}`;
 }
