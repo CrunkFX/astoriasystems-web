@@ -28,8 +28,8 @@ const raw: [string, string, string, string, string, number, string][] = [
 const money = (n: number) => n.toLocaleString(de ? 'de-DE' : 'en-GB', { minimumFractionDigits: 2 });
 const orders = raw.map(([no, a, b, contact, state, sum, date]) => ({ no, customer: de ? a : b, contact, state, sum: money(sum), date: de ? date : `${+date.slice(0, 2)} Jan`, note: '' }));
 const T = de
-  ? { month: 'Dezember 2026', planMonth: 'Januar 2027', stable: 'Unverändert', data: 'Daten anzeigen', byMonth: 'Aufträge pro Monat', byItem: 'Bestand je Artikel', temp: 'Raumtemperatur', max: 'Höchstwert', office: 'Büro', archive: 'Archiv', store: 'Filiale', team: 'Team', schedule: 'Teamplan', days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], months: ['Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'], goods: ['Schreibtischlampe', 'Regal', 'Bürostuhl', 'Stehtisch', 'Aktenschrank'], kinds: ['Urlaub', 'Schulung', 'Homeoffice'], events: ['Lieferung', 'Inventur', 'Teamrunde'] }
-  : { month: 'December 2026', planMonth: 'January 2027', stable: 'Unchanged', data: 'Show data', byMonth: 'Orders per month', byItem: 'Stock by item', temp: 'Room temperature', max: 'Maximum', office: 'Office', archive: 'Archive', store: 'Store', team: 'Team', schedule: 'Team schedule', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], months: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], goods: ['Desk lamp', 'Shelf', 'Office chair', 'Standing desk', 'Filing cabinet'], kinds: ['Holiday', 'Training', 'Remote'], events: ['Delivery', 'Stocktaking', 'Team meeting'] };
+  ? { month: 'Dezember 2026', planMonth: 'Januar 2027', stable: 'Unverändert', data: 'Daten anzeigen', byDay: 'Aufträge pro Tag', byItem: 'Bestand je Artikel', temp: 'Raumtemperatur', max: 'Höchstwert', office: 'Büro', archive: 'Archiv', store: 'Filiale', team: 'Team', schedule: 'Teamplan', days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], goods: ['Schreibtischlampe', 'Regal', 'Bürostuhl', 'Stehtisch', 'Aktenschrank'], kinds: ['Urlaub', 'Schulung', 'Homeoffice'], events: ['Lieferung', 'Inventur', 'Teamrunde'] }
+  : { month: 'December 2026', planMonth: 'January 2027', stable: 'Unchanged', data: 'Show data', byDay: 'Orders per day', byItem: 'Stock by item', temp: 'Room temperature', max: 'Maximum', office: 'Office', archive: 'Archive', store: 'Store', team: 'Team', schedule: 'Team schedule', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], goods: ['Desk lamp', 'Shelf', 'Office chair', 'Standing desk', 'Filing cabinet'], kinds: ['Holiday', 'Training', 'Remote'], events: ['Delivery', 'Stocktaking', 'Team meeting'] };
 // Kennzahl: Name, Wert, Einheit, Veränderung, Art, Verlauf
 const tiles: [string, string, string, string, string, number[]][] = [
   [L.orders, '239', '', de ? '+20 % zum November' : '+20 % vs November', 'good', [146, 149, 159, 173, 200, 239]],
@@ -37,11 +37,28 @@ const tiles: [string, string, string, string, string, number[]][] = [
   [de ? 'Retouren' : 'Returns', '31', '', de ? '+7 zum November' : '+7 vs November', 'bad', [22, 25, 21, 26, 24, 31]],
   [de ? 'Lieferzeit' : 'Delivery time', de ? '2,4' : '2.4', de ? 'Tage' : 'days', T.stable, '', [2.9, 2.8, 2.8, 2.6, 2.4, 2.4]],
 ];
+// Beispielwerte in hoher Auflösung: Schwankung ohne Zufall, damit jeder Build gleich aussieht
+const wobble = (i: number) => Math.sin(i * 1.9) * Math.sin(i * 0.7);
+const trend = (v: number[]) => Array.from({ length: 41 }, (_, i) => {
+  const [k, part] = [Math.floor(i / 8), (i % 8) / 8];
+  const next = v[Math.min(k + 1, v.length - 1)];
+  return +(v[k] + (next - v[k]) * part + (i % 8 ? wobble(i) * (Math.max(...v) - Math.min(...v)) * 0.18 : 0)).toFixed(2);
+});
+const december = Array.from({ length: 31 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
+// Verteilt die Monatssumme auf die Tage, am Wochenende weniger
+const spread = (sum: number, seed: number) => {
+  const w = december.map((_, i) => ((i + 1) % 7 > 4 ? 0.35 : 1) * (1 + 0.35 * wobble(i + seed)));
+  let [done, total] = [0, 0];
+  const all = w.reduce((a, b) => a + b);
+  return w.map((x) => { total += x; const v = Math.round((total / all) * sum) - done; done += v; return v; });
+};
+const times = Array.from({ length: 144 }, (_, i) => new Date(Date.UTC(2026, 11, 31, 0, i * 10)).toISOString().slice(0, 16));
+const curve = (mid: number, swing: number) => times.map((_, i) => +(mid - swing * Math.cos((i - 18) / 23) + 0.3 * wobble(i)).toFixed(1));
 const base = { locale: de ? 'de-DE' : 'en-GB', tableLabel: T.data };
 const charts = {
-  columns: { ...base, title: T.byMonth, stacked: true, labels: T.months, series: [{ name: 'Online', values: [82, 91, 88, 104, 126, 141] }, { name: T.store, values: [64, 58, 71, 69, 74, 98] }] },
+  columns: { ...base, title: T.byDay, stacked: true, time: true, labels: december, series: [{ name: 'Online', values: spread(141, 0) }, { name: T.store, values: spread(98, 5) }] },
   bars: { ...base, title: T.byItem, horizontal: true, labels: T.goods, series: [{ name: L.stock, values: [148, 96, 41, 26, 18] }] },
-  line: { ...base, title: T.temp, unit: '°C', labels: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'], series: [{ name: T.office, values: [19.5, 19.3, 19.2, 19.6, 21, 22.3, 23.4, 24.3, 24.1, 23, 21.8, 20.4] }, { name: T.archive, values: [17.1, 17, 17, 17.1, 17.3, 17.5, null, null, 18.2, 18, 17.8, 17.4] }], limits: [{ name: T.max, value: 26, zone: 'above' }] },
+  line: { ...base, title: T.temp, unit: '°C', time: true, labels: times, series: [{ name: T.office, values: curve(21.7, 2.4) }, { name: T.archive, values: curve(17.6, 0.5).map((v, i) => (i > 74 && i < 86 ? null : v)) }], limits: [{ name: T.max, value: 26, zone: 'above' }] },
 };
 const month = { year: 2027, month: 1, locale: base.locale, events: [{ date: '2027-01-12', title: T.events[0] }, { date: '2027-01-14', title: T.events[1], color: 2 }, { date: '2027-01-26', title: T.events[2], color: 3 }] };
 // Teamplan ab Montag, 11. Januar 2027: Person und je Tag die Art des Eintrags (0 = frei)
@@ -74,7 +91,7 @@ const I: Record<string, string> = {
       <div class="mc-pagehead"><h3 class="mc-pagehead__title">{L.board}</h3><p class="mc-pagehead__sub">{T.month}</p></div>
       <div class="mc-tiles">
         {tiles.map(([n, v, u, d, k, t]) => (
-          <div class="mc-tile"><div class="mc-tile__head">{n}</div><div class="mc-tile__value">{v} {u && <span class="mc-tile__unit">{u}</span>}</div><div class="mc-tile__trend" data-trend={JSON.stringify(t)}></div><p class={`mc-delta ${k && `mc-delta--${k}`}`}>{d}</p></div>
+          <div class="mc-tile"><div class="mc-tile__head">{n}</div><div class="mc-tile__value">{v} {u && <span class="mc-tile__unit">{u}</span>}</div><div class="mc-tile__trend" data-trend={JSON.stringify(trend(t))}></div><p class={`mc-delta ${k && `mc-delta--${k}`}`}>{d}</p></div>
         ))}
       </div>
       <div class="mercy-app__charts">
@@ -129,8 +146,8 @@ const I: Record<string, string> = {
 </div>
 
 <script is:inline type="module">
-  import { monthCalendar, selectableTable, toast } from '/mercy-ui/mercy.js?v=c555bf59';
-  import { barChart, lineChart, sparkline } from '/mercy-ui/mercy-charts.js?v=c555bf59';
+  import { monthCalendar, selectableTable, toast } from '/mercy-ui/mercy.js?v=a641a3be';
+  import { barChart, lineChart, sparkline } from '/mercy-ui/mercy-charts.js?v=a641a3be';
 
   const app = document.querySelector('[data-mercy-demo]');
   const $ = (s) => app.querySelector(s);
@@ -258,9 +275,11 @@ const I: Record<string, string> = {
 </script>
 
 <style>
-  .mercy-app { position: relative; height: 44rem; }
+  .mercy-app { position: relative; height: calc(44rem / var(--mc-zoom, 1)); }
   .mercy-app [data-page][hidden] { display: none; }
   .mercy-app__view { display: none; }
+  /* vier Kennzahlen bleiben auch bei 130 % in einer Reihe */
+  .mercy-app :global(.mc-tiles) { grid-template-columns: repeat(auto-fit, minmax(9.25rem, 1fr)); }
   .mercy-app__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
   .mercy-app__charts > :last-child { grid-column: 1 / -1; }
   .mercy-app__month { margin-top: 0.75rem; }
@@ -272,7 +291,7 @@ const I: Record<string, string> = {
   }
   .mercy-app :global(.mc-toolbar select) { flex: 0 1 10rem; }
   @media (max-width: 40rem) {
-    .mercy-app { height: 40rem; }
+    .mercy-app { height: calc(40rem / var(--mc-zoom, 1)); }
     .mercy-app :global(.mc-toolbar .mc-input) { flex: 1 1 100%; }
     .mercy-app :global([data-page="orders"] .mc-table :is(th, td)) { padding-inline: 0.375rem; }
     /* schmal: Nummer und Lieferung ausblenden, der Rest passt */

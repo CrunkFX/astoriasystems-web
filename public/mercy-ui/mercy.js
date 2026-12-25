@@ -6,6 +6,14 @@ export function setTheme(theme, root = document.documentElement) {
   else root.setAttribute('data-mc-theme', theme);
 }
 
+/** Appearance: theme, accent, radius, density and scale. 'system', 'default', 'compact' and 100 remove the attribute. Set all of them on the same element. */
+export function setAppearance(options, root = document.documentElement) {
+  for (const [name, value] of Object.entries(options)) {
+    if (['system', 'default', 'compact', '100'].includes(String(value))) root.removeAttribute(`data-mc-${name}`);
+    else root.setAttribute(`data-mc-${name}`, value);
+  }
+}
+
 /** Selectable table rows: arrow keys, Home and End move, Enter or click selects. */
 export function selectableTable(table, onSelect) {
   const rows = () => [...table.querySelectorAll('tbody tr[aria-selected]')].filter((r) => !r.hidden);
@@ -231,21 +239,23 @@ export function monthCalendar(table, { year, month, events = [], locale = 'en-GB
 
 // Places a fixed element next to a rectangle and keeps it inside the window.
 function place(el, rect, { side = 'bottom', align = 'start', gap = 4 } = {}) {
-  const { offsetWidth: w, offsetHeight: h } = el;
+  // Rectangles are in pixels of the window, left and top in pixels of the scaled element.
+  const zoom = el.currentCSSZoom ?? 1;
+  const [w, h] = [el.offsetWidth * zoom, el.offsetHeight * zoom];
   const rtl = getComputedStyle(el).direction === 'rtl';
   const x = (align === 'start') === !rtl ? rect.left : rect.right - w;
   const below = rect.bottom + gap;
   const above = rect.top - gap - h;
   const y = side === 'bottom' ? (below + h <= innerHeight || above < 0 ? below : above) : (above >= 0 ? above : below);
-  el.style.left = `${Math.max(8, Math.min(x, innerWidth - w - 8))}px`;
-  el.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8))}px`;
+  el.style.left = `${Math.max(8, Math.min(x, innerWidth - w - 8)) / zoom}px`;
+  el.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8)) / zoom}px`;
 }
 
 /** Popover: button with aria-controls and an element with the popover attribute. */
-export function popover(button, panel, { hover = false, ...position } = {}) {
-  const show = () => { if (panel.matches(':popover-open')) return; panel.showPopover(); place(panel, button.getBoundingClientRect(), position); };
+export function popover(button, panel, { hover = false, anchor = button, ...position } = {}) {
+  const show = () => { if (panel.matches(':popover-open')) return; panel.showPopover(); follow(); };
   const hide = () => { if (panel.matches(':popover-open')) panel.hidePopover(); };
-  const follow = () => place(panel, button.getBoundingClientRect(), position);
+  const follow = () => place(panel, anchor.getBoundingClientRect(), position);
   panel.addEventListener('toggle', (e) => {
     const open = e.newState === 'open';
     if (!hover) button.setAttribute('aria-expanded', String(open));
@@ -394,27 +404,72 @@ export function codeInput(el, onComplete) {
   });
 }
 
-/** Calendar for choosing a day, or a period with range: true. Values are 'YYYY-MM-DD'. */
-export function calendar(el, { value, range = false, min, max, locale = 'en-GB', weekStart = 1, onChange, labels = {} } = {}) {
-  const text = { previous: 'Previous month', next: 'Next month', ...labels };
+// Labels for the calendar. Languages other than English get "previous" and "next" from the browser.
+function calendarLabels(locale, labels) {
+  const near = (n, unit) => new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(n, unit);
+  const own = /^en\b/.test(locale) ? {} : { previous: near(-1, 'month'), next: near(1, 'month'), previousYear: near(-1, 'year'), nextYear: near(1, 'year') };
+  const today = near(0, 'day');
+  return { previous: 'Previous month', next: 'Next month', previousYear: 'Previous year', nextYear: 'Next year', today: today[0].toLocaleUpperCase(locale) + today.slice(1), clear: 'Clear', open: 'Choose date', ...own, ...labels };
+}
+
+/** Calendar for choosing a day, or a period with range: true. Values are 'YYYY-MM-DD'. The title switches to the months of the year. footer adds "Today", clearable adds "Clear", which reports ''. */
+export function calendar(el, { value, range = false, min, max, locale = 'en-GB', weekStart = 1, onChange, footer = false, clearable = false, labels } = {}) {
+  const text = calendarLabels(locale, labels);
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const parse = (s) => new Date(`${s}T00:00`);
   const add = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
   const addMonth = (s, n) => { const d = parse(s); const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
   let chosen = [value ?? []].flat();
-  let focus = chosen[0] ?? iso(new Date());
   const make = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
   const off = (s) => (min && s < min) || (max && s > max);
-  const title = make('span', { ariaLive: 'polite' });
-  const arrow = (label, sign, step) => { const b = make('button', { type: 'button', className: 'mc-button mc-button--icon', textContent: sign }); b.setAttribute('aria-label', label); b.addEventListener('click', () => { focus = addMonth(focus, step); draw(); }); return b; };
+  const clamp = (s) => (min && s < min ? min : max && s > max ? max : s);
+  let focus = clamp(chosen[0] ?? iso(new Date()));
+  let months = false;
+  const name = make('span', { ariaLive: 'polite' });
+  const title = make('button', { type: 'button', className: 'mc-button mc-calendar__title' }, name);
+  title.addEventListener('click', () => { months = !months; draw(); });
+  const arrow = (sign, step) => { const b = make('button', { type: 'button', className: 'mc-button mc-button--icon', textContent: sign }); b.addEventListener('click', () => { focus = clamp(addMonth(focus, months ? step * 12 : step)); draw(); }); return b; };
+  const back = arrow('‹', -1);
+  const forth = arrow('›', 1);
   const table = make('table');
-  el.replaceChildren(make('div', { className: 'mc-calendar__head' }, arrow(text.previous, '‹', -1), title, arrow(text.next, '›', 1)), table);
+  const year = make('div', { className: 'mc-calendar__months' });
+  year.setAttribute('role', 'group');
+  el.replaceChildren(make('div', { className: 'mc-calendar__head' }, back, title, forth), table, year);
+  if (footer || clearable) {
+    const action = (label, run) => { const b = make('button', { type: 'button', className: 'mc-button', textContent: label }); b.addEventListener('click', run); return b; };
+    const foot = make('div', { className: 'mc-calendar__foot' });
+    if (clearable) foot.append(action(text.clear, () => { chosen = []; draw(); onChange?.(range ? [] : ''); }));
+    if (footer) { const now = iso(new Date()); const b = action(text.today, () => { months = false; focus = now; draw(); pick(now); }); b.disabled = Boolean(off(now)); foot.append(b); }
+    el.append(foot);
+  }
+  // Months of one year, as a quick way to a date far away.
+  function drawMonths(move) {
+    const d = parse(focus);
+    name.textContent = d.getFullYear();
+    year.setAttribute('aria-label', name.textContent);
+    year.replaceChildren(...Array.from({ length: 12 }, (_, m) => {
+      const first = new Date(d.getFullYear(), m, 1);
+      const last = iso(new Date(d.getFullYear(), m + 1, 0));
+      const b = make('button', { type: 'button', className: 'mc-calendar__day', textContent: first.toLocaleDateString(locale, { month: 'short' }), disabled: Boolean((min && last < min) || (max && iso(first) > max)), tabIndex: m === d.getMonth() ? 0 : -1 });
+      b.dataset.month = m;
+      b.setAttribute('aria-label', first.toLocaleDateString(locale, { month: 'long', year: 'numeric' }));
+      b.setAttribute('aria-pressed', String(chosen.some((s) => s.startsWith(iso(first).slice(0, 7)))));
+      return b;
+    }));
+    if (move) year.querySelector('[tabindex="0"]').focus();
+  }
   function draw(move) {
+    table.hidden = months;
+    year.hidden = !months;
+    title.setAttribute('aria-expanded', String(months));
+    back.setAttribute('aria-label', months ? text.previousYear : text.previous);
+    forth.setAttribute('aria-label', months ? text.nextYear : text.next);
+    if (months) { drawMonths(move); return; }
     const d = parse(focus);
     const first = new Date(d.getFullYear(), d.getMonth(), 1);
     const start = add(iso(first), -((first.getDay() - weekStart + 7) % 7));
-    title.textContent = first.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
-    table.setAttribute('aria-label', title.textContent);
+    name.textContent = first.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+    table.setAttribute('aria-label', name.textContent);
     const head = make('tr', {}, ...Array.from({ length: 7 }, (_, i) => make('th', { scope: 'col', abbr: parse(add(start, i)).toLocaleDateString(locale, { weekday: 'long' }), textContent: parse(add(start, i)).toLocaleDateString(locale, { weekday: 'short' }) })));
     const rows = [];
     for (let s = start; s <= iso(new Date(d.getFullYear(), d.getMonth() + 1, 0));) {
@@ -437,25 +492,78 @@ export function calendar(el, { value, range = false, min, max, locale = 'en-GB',
     table.replaceChildren(make('thead', {}, head), make('tbody', {}, ...rows));
     if (move) table.querySelector('[tabindex="0"]')?.focus();
   }
-  table.addEventListener('click', (e) => {
-    const s = e.target.closest('[data-date]')?.dataset.date;
-    if (!s) return;
+  function pick(s) {
     chosen = range && chosen.length === 1 ? [...chosen, s].sort() : [s];
     focus = s;
     draw(true);
     if (!range) onChange?.(s);
     else if (chosen.length === 2) onChange?.(chosen);
+  }
+  table.addEventListener('click', (e) => { const s = e.target.closest('[data-date]')?.dataset.date; if (s) pick(s); });
+  year.addEventListener('click', (e) => {
+    const m = e.target.closest('[data-month]')?.dataset.month;
+    if (!m) return;
+    focus = clamp(addMonth(focus, m - parse(focus).getMonth()));
+    months = false;
+    draw(true);
+  });
+  year.addEventListener('keydown', (e) => {
+    const side = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
+    const step = { ArrowLeft: -side, ArrowRight: side, ArrowUp: -3, ArrowDown: 3, PageUp: -12, PageDown: 12 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    focus = clamp(addMonth(focus, step));
+    draw(true);
   });
   table.addEventListener('keydown', (e) => {
     const side = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
     const week = (parse(focus).getDay() - weekStart + 7) % 7;
-    const to = { ArrowLeft: () => add(focus, -side), ArrowRight: () => add(focus, side), ArrowUp: () => add(focus, -7), ArrowDown: () => add(focus, 7), Home: () => add(focus, -week), End: () => add(focus, 6 - week), PageUp: () => addMonth(focus, -1), PageDown: () => addMonth(focus, 1) }[e.key];
+    const to = { ArrowLeft: () => add(focus, -side), ArrowRight: () => add(focus, side), ArrowUp: () => add(focus, -7), ArrowDown: () => add(focus, 7), Home: () => add(focus, -week), End: () => add(focus, 6 - week), PageUp: () => addMonth(focus, e.shiftKey ? -12 : -1), PageDown: () => addMonth(focus, e.shiftKey ? 12 : 1) }[e.key];
     if (!to) return;
     e.preventDefault();
-    const next = to();
-    if (!off(next)) { focus = next; draw(true); }
+    focus = clamp(to());
+    draw(true);
   });
   draw();
+}
+
+/** Date field: <input type="date"> with the calendar of the design system instead of the one of the browser. Typing, min, max, required and form values stay native. Touch devices keep the picker of the system. */
+export function dateField(input, { locale = input.closest('[lang]')?.lang || 'en-GB', weekStart, labels } = {}) {
+  if (matchMedia('(pointer: coarse)').matches) return;
+  const text = calendarLabels(locale, labels);
+  const box = document.createElement('span');
+  box.className = 'mc-date';
+  input.replaceWith(box);
+  box.innerHTML = '<button type="button" class="mc-date__button"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5V8m8-4.5V8"/></svg></button><div class="mc-popover" popover role="dialog"><div class="mc-calendar"></div></div>';
+  box.prepend(input);
+  const [, button, panel] = box.children;
+  const label = [input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent.trim(), text.open].filter(Boolean).join(': ');
+  button.setAttribute('aria-label', label);
+  panel.setAttribute('aria-label', label);
+  const locked = () => input.matches(':disabled') || input.readOnly;
+  button.disabled = locked();
+  const { show, hide } = popover(button, panel, { anchor: box });
+  panel.addEventListener('beforetoggle', (e) => {
+    if (e.newState !== 'open') return;
+    if (locked()) { e.preventDefault(); return; }
+    calendar(panel.firstElementChild, {
+      value: input.value || undefined, min: input.min, max: input.max, locale, weekStart, labels: text, footer: true, clearable: !input.required,
+      onChange(date) {
+        input.value = date;
+        for (const type of ['input', 'change']) input.dispatchEvent(new Event(type, { bubbles: true }));
+        hide();
+        button.focus();
+      },
+    });
+  });
+  panel.addEventListener('toggle', (e) => { if (e.newState === 'open') panel.querySelector('table [tabindex="0"]').focus({ preventScroll: true }); });
+  // Keep the browser from opening its own calendar.
+  input.addEventListener('click', (e) => e.preventDefault());
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'F4' && e.key !== ' ' && !(e.altKey && e.key === 'ArrowDown')) return;
+    e.preventDefault();
+    show();
+  });
 }
 
 /** Carousel: scrolling track with buttons for back and forward. */
@@ -465,7 +573,7 @@ export function carousel(el, { of = '/' } = {}) {
   const label = el.querySelector('.mc-carousel__foot [aria-live]');
   const slides = [...track.children];
   const start = () => Math.abs(track.scrollLeft);
-  const width = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+  const width = () => slides[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap);
   const go = (step) => track.scrollBy({ left: step * width() * (getComputedStyle(track).direction === 'rtl' ? -1 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const update = () => {
     const end = start() + track.clientWidth >= track.scrollWidth - 2;
@@ -530,7 +638,7 @@ export function kanban(board, onMove, labels = {}) {
     e.preventDefault();
     clear();
     list.classList.add('mc-kanban__list--over');
-    const next = [...list.children].find((c) => c !== card && e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2) ?? null;
+    const next = [...list.children].find((c) => { const r = c.getBoundingClientRect(); return c !== card && e.clientY < r.top + r.height / 2; }) ?? null;
     if (card.parentElement !== list || card.nextElementSibling !== next) list.insertBefore(card, next);
   };
   board.addEventListener('dragenter', over);

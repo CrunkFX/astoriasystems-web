@@ -19,6 +19,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const c = mercy[locale];
+const look = Object.entries(c.look) as [string, [string, Record<string, string>]][];
 const routes = routeMap[locale];
 const products = t(locale, 'nav.products');
 const sec = 'text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)]';
@@ -44,7 +45,7 @@ const preview = (e: (typeof examples)[number]) =>
   serviceDescription={c.metaDescription}
   faqItems={c.faq.map(([question, answer]) => ({ question, answer }))}
 >
-  <link slot="head" rel="stylesheet" href="/mercy-ui/mercy.css?v=c555bf59" />
+  <link slot="head" rel="stylesheet" href="/mercy-ui/mercy.css?v=a641a3be" />
 
   <section class="relative pt-28 lg:pt-32 pb-16 lg:pb-24">
     <Container>
@@ -54,7 +55,7 @@ const preview = (e: (typeof examples)[number]) =>
           <h1 class="text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight text-balance mb-6">Mercy UI</h1>
           <p class={`text-lg lg:text-xl leading-relaxed text-pretty max-w-[38rem] mb-8 ${sec}`}>{c.lead}</p>
           <div class="flex flex-wrap gap-3">
-            <a href="/mercy-ui/mercy-ui.zip?v=c555bf59" download class={primary}>
+            <a href="/mercy-ui/mercy-ui.zip?v=a641a3be" download class={primary}>
               {c.download}
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={down} /></svg>
             </a>
@@ -88,17 +89,27 @@ const preview = (e: (typeof examples)[number]) =>
     <Container>
       <h2 class={h2}>{c.demoTitle}</h2>
       <p class={`text-lg leading-relaxed text-pretty max-w-[38rem] mb-8 ${sec}`}>{c.demoLead}</p>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-4">
-        <fieldset class="flex flex-wrap gap-2">
-          <legend class="sr-only">{c.theme}</legend>
-          {Object.entries(c.themes).map(([k, v]) => (
-            <label class={`mercy-theme sd-press cursor-pointer rounded-lg border ${line} px-4 py-2 text-sm font-medium`}>
-              <input type="radio" name="mercy-theme" value={k} class="sr-only" />{v}
-            </label>
-          ))}
+      <form class={`mc mercy-look rounded-xl border ${line} p-4 sm:p-5 mb-4`} data-mercy data-mc-theme="light" data-look data-copied={c.copied} data-failed={c.copyFailed}>
+        <fieldset class="mc-themes">
+          <legend class="mc-visually-hidden">{c.theme}</legend>
+          <label><input type="radio" name="theme" value="system" checked /><span class="mc-themes__preview"><span data-mc-theme="light"></span><span data-mc-theme="dark"></span></span>{c.auto}</label>
+          {Object.entries(c.themes).map(([k, v]) => <label><input type="radio" name="theme" value={k} /><span class="mc-themes__preview"><span data-mc-theme={k}></span></span>{v}</label>)}
         </fieldset>
-        <label class="inline-flex cursor-pointer items-center gap-2 py-2 text-sm font-medium"><input type="checkbox" class="h-4 w-4 accent-[var(--color-accent-dark)]" data-density />{c.comfortable}</label>
-      </div>
+        <div class="mercy-look__row">
+          {look.map(([name, [label, values]]) => (
+            <div class="mc-field">
+              <span class="mc-field__label" id={`look-${name}`}>{label}</span>
+              <div class="mc-segmented" role="radiogroup" aria-labelledby={`look-${name}`}>
+                {Object.entries(values).map(([k, v]) => <label><input type="radio" name={name} value={k} checked={['default', '100', 'compact'].includes(k)} />{name === 'accent' && <span class="mercy-look__dot" data-mc-theme="light" data-mc-accent={k}></span>}{v}</label>)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="mc-field">
+          <label class="mc-field__label" for="look-code">{c.lookCode}</label>
+          <div class="mc-inputgroup" data-look-code><input class="mc-input" id="look-code" readonly value="<html>" /><button type="button" class="mc-button">{c.copy}</button></div>
+        </div>
+      </form>
       <div class={`rounded-2xl overflow-hidden border ${line} shadow-2xl shadow-black/20`}>
         <MercyDemo locale={locale} />
       </div>
@@ -172,8 +183,8 @@ const preview = (e: (typeof examples)[number]) =>
         ))}
       </ol>
       <div class="flex flex-wrap gap-3">
-        <a href="/mercy-ui/mercy-ui-skill.zip?v=c555bf59" download class={primary}>{c.skillButton}</a>
-        <a href="/mercy-ui/instructions.md?v=c555bf59" download class={secondary}>{c.skillText}</a>
+        <a href="/mercy-ui/mercy-ui-skill.zip?v=a641a3be" download class={primary}>{c.skillButton}</a>
+        <a href="/mercy-ui/instructions.md?v=a641a3be" download class={secondary}>{c.skillText}</a>
       </div>
       <p class={`mt-4 text-sm ${sec}`}>{c.skillNote}</p>
     </Container>
@@ -186,7 +197,7 @@ const preview = (e: (typeof examples)[number]) =>
           <h2 class={h2}>{c.getTitle}</h2>
           <p class={`text-lg leading-relaxed text-pretty max-w-[36rem] mb-8 ${sec}`}>{c.getLead}</p>
           <div class="flex flex-wrap gap-3">
-            <a href="/mercy-ui/mercy-ui.zip?v=c555bf59" download class={primary}>{c.getButton}</a>
+            <a href="/mercy-ui/mercy-ui.zip?v=a641a3be" download class={primary}>{c.getButton}</a>
             <a href={github} class={secondary}>{c.github}</a>
           </div>
           <p class={`mt-4 text-sm ${sec}`}>{c.getNote}</p>
@@ -225,24 +236,28 @@ const preview = (e: (typeof examples)[number]) =>
 
   <script is:inline type="module" set:html={previewScript(locale)} />
   <script is:inline type="module">
-    import { tabs } from '/mercy-ui/mercy.js?v=c555bf59';
+    import { copyField, setAppearance, tabs } from '/mercy-ui/mercy.js?v=a641a3be';
     const html = document.documentElement;
 
-    // Thema: folgt der Website, bis jemand selbst wählt
-    const radios = [...document.querySelectorAll('input[name="mercy-theme"]')];
-    let own = false;
-    const paint = (theme) => {
-      document.querySelectorAll('[data-mercy]').forEach((n) => n.setAttribute('data-mc-theme', theme));
-      radios.forEach((r) => { r.checked = r.value === theme; });
+    // Darstellung: das Thema folgt der Website, bis jemand selbst wählt
+    const form = document.querySelector('[data-look]');
+    const pickers = [form.elements.theme, document.querySelector('.mercy-stage--appearance').querySelectorAll('input')];
+    const apply = () => {
+      const { theme, scale, density, ...look } = Object.fromEntries(new FormData(form));
+      const shown = theme === 'system' ? (html.classList.contains('dark') ? 'dark' : 'light') : theme;
+      document.querySelectorAll('[data-mercy]').forEach((n) => setAppearance(n === form ? { theme: shown, ...look } : { theme: shown, ...look, scale, density }, n));
+      document.querySelectorAll('.mc-themes [data-mc-theme]').forEach((n) => setAppearance({ accent: look.accent }, n));
+      pickers.forEach((list) => list.forEach((r) => { r.checked = r.value === theme; }));
+      const code = document.createElement('html');
+      setAppearance({ theme, ...look, scale, density }, code);
+      form.querySelector('#look-code').value = code.cloneNode().outerHTML.replace('</html>', '');
     };
-    const follow = () => { if (!own) paint(html.classList.contains('dark') ? 'dark' : 'light'); };
-    follow();
-    new MutationObserver(follow).observe(html, { attributes: true, attributeFilter: ['class'] });
-    radios.forEach((r) => r.addEventListener('change', () => { own = true; paint(r.value); }));
-    document.querySelector('[data-density]').addEventListener('change', (e) => {
-      document.querySelectorAll('[data-mercy]').forEach((n) => n.toggleAttribute('data-mc-density', false));
-      if (e.target.checked) document.querySelectorAll('[data-mercy]').forEach((n) => n.setAttribute('data-mc-density', 'comfortable'));
-    });
+    apply();
+    new MutationObserver(apply).observe(html, { attributes: true, attributeFilter: ['class'] });
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    pickers[1].forEach((r) => r.addEventListener('change', () => { form.elements.theme.value = r.value; apply(); }));
+    copyField(form.querySelector('[data-look-code]'), { copied: form.dataset.copied, failed: form.dataset.failed });
 
     // Bausteine zum Leben erwecken
     const stage = (id) => document.querySelector(`.mercy-stage--${id}`);
@@ -273,6 +288,11 @@ const preview = (e: (typeof examples)[number]) =>
   :is(.mercy-theme:has(:checked), .mercy-theme[aria-selected='true']) { border-color: var(--color-accent-dark); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
   .dark :is(.mercy-theme:has(:checked), .mercy-theme[aria-selected='true']) { border-color: var(--color-accent); }
   :is(.mercy-theme:has(:focus-visible), .mercy-theme:focus-visible) { outline: 2px solid var(--color-accent-dark); outline-offset: 2px; }
+  .mercy-look { display: grid; gap: 1rem; background: var(--mc-surface); }
+  .mercy-look__row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+  .mercy-look__row .mc-field { min-width: 0; max-width: 100%; }
+  .mercy-look__dot { width: 0.625rem; height: 0.625rem; margin-inline-end: 0.375rem; border-radius: 50%; background: var(--mc-primary); }
+  .mercy-look #look-code { font-family: var(--mc-font-mono); }
   .mercy-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .mercy-stage > figure { margin: 0; }
   :is(.mercy-stage--button, .mercy-stage--state) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }

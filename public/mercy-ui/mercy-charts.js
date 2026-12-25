@@ -25,6 +25,52 @@ export function ticks(min, max, count = 4) {
   return Array.from({ length: to - from + 1 }, (_, i) => Number(((from + i) * step).toPrecision(12)));
 }
 
+const time = (l) => new Date(l.includes('T') ? l : `${l}T00:00`);
+const day = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5;
+const minutes = (n) => (d) => Math.floor((day(d) * 1440 + d.getHours() * 60 + d.getMinutes()) / n);
+const clock = { hour: '2-digit', minute: '2-digit' };
+const date = { day: 'numeric', month: 'short' };
+const steps = [
+  ...[5, 15, 30, 60, 180, 360, 720].map((n) => [minutes(n), (d, several) => (several && !d.getHours() && !d.getMinutes() ? date : clock)]),
+  [day, () => date],
+  [(d) => Math.floor((day(d) + 3) / 7), () => date],
+  [(d) => d.getFullYear() * 12 + d.getMonth(), (d) => (d.getMonth() ? { month: 'short' } : { year: 'numeric' })],
+  [(d) => d.getFullYear() * 4 + Math.floor(d.getMonth() / 3), (d) => (d.getMonth() ? { month: 'short' } : { year: 'numeric' })],
+  [(d) => d.getFullYear(), () => ({ year: 'numeric' })],
+];
+
+/** Axis labels at full hours, days, weeks, months or years. fits(indices, texts) tells whether they have enough room, texts() formats them. Returns [index, text] pairs. */
+export function timeTicks(labels, locale, fits) {
+  const d = labels.map(time);
+  if (!d.length) return [];
+  const several = day(d[0]) !== day(d.at(-1));
+  for (const [key, style] of labels[0].includes('T') ? steps : steps.slice(7)) {
+    const at = [];
+    let before = key(new Date(d[0] - 1));
+    d.forEach((x, i) => { const k = key(x); if (k !== before) at.push(i); before = k; });
+    if (at.length < 2) break;
+    const texts = () => at.map((i) => d[i].toLocaleString(locale, style(d[i], several)));
+    if (fits(at, texts)) { const all = texts(); return at.map((i, n) => [i, all[n]]); }
+  }
+  return [];
+}
+
+/** Indices to draw: first, lowest, highest and last value per pixel, so peaks stay visible with any number of values. */
+export function thin(run, values, x) {
+  const out = [];
+  let group = [];
+  const flush = () => {
+    if (!group.length) return;
+    let [lo, hi] = [group[0], group[0]];
+    for (const i of group) { if (values[i] < values[lo]) lo = i; if (values[i] > values[hi]) hi = i; }
+    out.push(...[...new Set([group[0], lo, hi, group.at(-1)])].sort((a, b) => a - b));
+    group = [];
+  };
+  for (const i of run) { if (group.length && Math.floor(x(i)) !== Math.floor(x(group[0]))) flush(); group.push(i); }
+  flush();
+  return out;
+}
+
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 const color = (s, i) => `mc-s${s.color ?? i + 1}`;
 
@@ -42,16 +88,20 @@ function chart(root, options, kind, draw) {
 
   const format = (v) => (isNumber(v) ? (o.format ? o.format(v) : `${v.toLocaleString(o.locale, { maximumFractionDigits: 2 })}${o.unit ? ` ${o.unit}` : ''}`) : '–');
 
+  const name = (i) => (o.time ? time(o.labels[i]).toLocaleString(o.locale, o.labels[i].includes('T') ? { ...date, ...clock } : { weekday: 'short', ...date, year: 'numeric' }) : o.labels[i]);
+
   function table() {
     const t = html('table', 'mc-table');
     const head = t.createTHead().insertRow();
     head.append(Object.assign(html('th', '', o.categoryLabel ?? ''), { scope: 'col' }), ...o.series.map((s) => Object.assign(html('th', 'mc-num', s.name), { scope: 'col' })));
     const body = t.createTBody();
-    o.labels.forEach((l, i) => {
+    const fill = () => o.labels.forEach((_, i) => {
       const r = body.insertRow();
-      r.append(html('td', 'mc-main', l), ...o.series.map((s) => html('td', 'mc-num', format(s.values[i]))));
+      r.append(html('td', 'mc-main', name(i)), ...o.series.map((s) => html('td', 'mc-num', format(s.values[i]))));
     });
     const d = html('details', 'mc-chart__data');
+    // Long tables are built when someone opens them.
+    if (o.labels.length > 100) d.addEventListener('toggle', fill, { once: true }); else fill();
     const wrap = html('div', 'mc-tablewrap');
     wrap.tabIndex = 0;
     wrap.append(t);
@@ -98,7 +148,7 @@ function chart(root, options, kind, draw) {
     const dl = html('dl');
     o.series.forEach((x, n) => dl.append(html('dt', color(x, n), x.name), html('dd', '', format(x.values[i]))));
     for (const l of o.limits ?? []) dl.append(html('dt', '', l.name), html('dd', '', format(l.value)));
-    tip.replaceChildren(html('p', 'mc-muted', o.labels[i]), dl);
+    tip.replaceChildren(html('p', 'mc-muted', name(i)), dl);
     const [x, y] = view.position(i);
     const w = tip.offsetWidth;
     const left = x + 12 + w > width ? x - 12 - w : x + 12;
@@ -107,14 +157,16 @@ function chart(root, options, kind, draw) {
 
   plot.addEventListener('pointermove', (e) => {
     const box = plot.getBoundingClientRect();
-    const i = view?.find(e.clientX - box.left, e.clientY - box.top) ?? -1;
+    const zoom = plot.currentCSSZoom ?? 1;
+    const i = view?.find((e.clientX - box.left) / zoom, (e.clientY - box.top) / zoom) ?? -1;
     if (i !== active) show(i);
   });
   plot.addEventListener('pointerleave', () => show(-1));
   plot.addEventListener('blur', () => show(-1));
   plot.addEventListener('keydown', (e) => {
     const last = o.labels.length - 1;
-    const to = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active < 0 ? last : active - 1, ArrowUp: active < 0 ? last : active - 1, Home: 0, End: last }[e.key];
+    const page = Math.ceil(o.labels.length / 10);
+    const to = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active < 0 ? last : active - 1, ArrowUp: active < 0 ? last : active - 1, Home: 0, End: last, PageUp: active - page, PageDown: active + page }[e.key];
     if (e.key === 'Escape' && active >= 0) { e.stopPropagation(); show(-1); }
     if (to === undefined) return;
     e.preventDefault();
@@ -139,7 +191,7 @@ const measure = (s, texts) => {
 function frame({ s, width, o }, values, zero) {
   const all = [...values.filter(isNumber), ...o.limits.map((l) => l.value)];
   if (zero || !all.length) all.push(0);
-  const t = ticks(Math.min(...all), Math.max(...all));
+  const t = ticks(all.reduce((a, b) => Math.min(a, b)), all.reduce((a, b) => Math.max(a, b)));
   const [lo, hi] = [t[0], t.at(-1)];
   const names = t.map((v) => v.toLocaleString(o.locale, Math.abs(hi) >= 1e4 ? { notation: 'compact' } : {}));
   const left = measure(s, names) + 8;
@@ -157,14 +209,19 @@ function frame({ s, width, o }, values, zero) {
   });
   if (o.unit) svg('text', { x: 0, y: 8 }, s).textContent = o.unit;
   const labels = (x) => {
-    const room = Math.max(1, Math.abs(x(1) - x(0)) || right - left);
-    const every = Math.ceil((measure(s, o.labels) + 10) / room);
-    const last = o.labels.length - 1;
-    o.labels.forEach((l, i) => {
-      if (i % every) return;
+    const room = Math.abs(x(1) - x(0)) || right - left;
+    const put = (i, l) => {
       const half = measure(s, [l]) / 2;
-      svg('text', { x: Math.min(width - half, Math.max(left, x(i))), y: o.height - 5, 'text-anchor': last < 0 ? 'start' : 'middle' }, s).textContent = l;
-    });
+      svg('text', { x: Math.min(width - half, Math.max(left, x(i))), y: o.height - 5, 'text-anchor': 'middle' }, s).textContent = l;
+    };
+    const longest = (texts) => measure(s, [...texts].sort((a, b) => b.length - a.length).slice(0, 8));
+    if (o.time) {
+      const fits = (at, texts) => at.length * 24 < right - left && Math.min(...at.slice(1).map((i, n) => i - at[n])) * room >= longest(texts()) + 12;
+      timeTicks(o.labels, o.locale, fits).forEach(([i, l]) => put(i, l));
+      return;
+    }
+    const every = Math.ceil((longest(o.labels) + 10) / room);
+    o.labels.forEach((l, i) => { if (i % every === 0) put(i, l); });
   };
   const limits = (format) => {
     for (const l of o.limits) {
@@ -178,7 +235,8 @@ function frame({ s, width, o }, values, zero) {
 /**
  * Line chart.
  * { labels, series: [{ name, values, color? }], unit?, title?, label?, area?, zero?, height?, locale?, format?,
- *   limits?: [{ name, value, zone?: 'above' | 'below' }], tableLabel?, categoryLabel? }
+ *   limits?: [{ name, value, zone?: 'above' | 'below' }], tableLabel?, categoryLabel?, time? }
+ * With time: true the labels are evenly spaced dates ('2027-01-14') or times ('2027-01-14T09:20').
  * A value of null leaves a gap.
  */
 export function lineChart(root, options) {
@@ -199,9 +257,9 @@ export function lineChart(root, options) {
         if (i && isNumber(r.values[i - 1])) runs.at(-1).push(i); else runs.push([i]);
       });
       for (const run of runs) {
-        const d = run.map((i, j) => `${j ? 'L' : 'M'}${x(i).toFixed(1)} ${f.y(r.values[i]).toFixed(1)}`).join('');
+        const d = (run.length > f.right - f.left ? thin(run, r.values, x) : run).map((i, j) => `${j ? 'L' : 'M'}${x(i).toFixed(1)} ${f.y(r.values[i]).toFixed(1)}`).join('');
         if (o.area) svg('path', { class: 'mc-chart__area', d: `${d}L${x(run.at(-1))} ${base}L${x(run[0])} ${base}Z` }, g);
-        svg('path', { class: 'mc-chart__line', d }, g);
+        svg('path', { class: `mc-chart__line${n > 100 ? ' mc-chart__line--dense' : ''}`, d }, g);
         if (run.length === 1) svg('circle', { class: 'mc-chart__dot', r: 4, cx: x(run[0]), cy: f.y(r.values[run[0]]) }, g);
       }
       const end = runs.at(-1)?.at(-1);
@@ -257,8 +315,10 @@ function columns(c) {
   const x = (i) => f.left + band * (i + 0.5);
   f.labels(x);
   const per = o.stacked ? 1 : o.series.length;
-  const w = Math.max(2, Math.min(24, (band * 0.75 - 2 * (per - 1)) / per));
-  const total = per * w + 2 * (per - 1);
+  // Many narrow columns: smaller gaps, so that neighbours never overlap.
+  const space = band < 16 ? Math.min(2, band * 0.08) : 2;
+  const w = Math.max(0.5, Math.min(24, (band * 0.75 - space * (per - 1)) / per));
+  const total = per * w + space * (per - 1);
   const groups = o.labels.map((_, i) => {
     let up = 0;
     let down = 0;
@@ -272,7 +332,7 @@ function columns(c) {
       const gap = o.stacked && from ? 2 : 0;
       const h = Math.max(1, Math.abs(a - b) - gap);
       const end = !o.stacked || !present.slice(order + 1).some(([q]) => q.values[i] > 0 === v > 0);
-      const left = x(i) - total / 2 + (o.stacked ? 0 : k * (w + 2));
+      const left = x(i) - total / 2 + (o.stacked ? 0 : k * (w + space));
       const g = svg('g', { class: color(r, k) }, s);
       paths.push(svg('path', { class: 'mc-chart__bar', d: bar(left, v > 0 ? b : a + gap, w, h, v > 0 ? 'up' : 'down', end) }, g));
     });

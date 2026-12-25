@@ -76,8 +76,8 @@
   "id": "period",
   "group": "forms",
   "name": "Dates, units, copy field",
-  "text": "Native date fields, a unit next to the value and a value to copy.",
-  "js": "import { copyField } from './mercy.js';\ncopyField(document.querySelector('#order-number'));",
+  "text": "Date fields with calendar, a unit next to the value and a value to copy.",
+  "js": "import { copyField, dateField } from './mercy.js';\nfor (const input of document.querySelectorAll('.mc-period input')) {\n  dateField(input, { labels: { open: 'Choose date', clear: 'Clear' } });\n}\ncopyField(document.querySelector('#order-number'));",
   "html": "<div class=\"mc-period\" role=\"group\" aria-label=\"Date range\">\n  <input class=\"mc-input\" type=\"date\" value=\"2027-01-04\" aria-label=\"From\">\n  <span class=\"mc-muted\">to</span>\n  <input class=\"mc-input\" type=\"date\" value=\"2027-01-31\" aria-label=\"To\">\n</div>\n<div class=\"mc-inputgroup\">\n  <input class=\"mc-input\" inputmode=\"decimal\" value=\"12.5\" aria-label=\"Weight\">\n  <span class=\"mc-inputgroup__unit\">kg</span>\n</div>\n<div class=\"mc-inputgroup\" id=\"order-number\">\n  <input class=\"mc-input\" readonly value=\"ORD-2027-1042\" aria-label=\"Order number\">\n  <button type=\"button\" class=\"mc-button\">Copy</button>\n</div>"
  },
  {
@@ -115,7 +115,7 @@
   "group": "data",
   "name": "Key figures",
   "text": "Value, change against a named period and trend.",
-  "js": "import { sparkline } from './mercy-charts.js';\nsparkline(document.querySelector('.mc-tile__trend'), [31, 34, 30, 38, 41, 39, 46]);",
+  "js": "import { sparkline } from './mercy-charts.js';\nsparkline(document.querySelector('.mc-tile__trend'), [31, 33, 30, 34, 36, 32, 29, 33, 37, 35, 38, 34, 36, 40, 37, 33, 38, 41, 39, 42, 38, 40, 44, 41, 37, 42, 45, 43, 41, 46]);",
   "html": "<div class=\"mc-tiles\">\n  <div class=\"mc-tile\">\n    <div class=\"mc-tile__head\">New orders</div>\n    <div class=\"mc-tile__value\">46</div>\n    <div class=\"mc-tile__trend\"></div>\n    <p class=\"mc-delta mc-delta--good\">+18 % vs last week</p>\n  </div>\n  <div class=\"mc-tile\">\n    <div class=\"mc-tile__head\">Returns</div>\n    <div class=\"mc-tile__value\">7</div>\n    <p class=\"mc-delta mc-delta--bad\">+2 vs last week</p>\n  </div>\n</div>"
  },
  {
@@ -129,16 +129,16 @@
   "id": "line",
   "group": "charts",
   "name": "Line chart",
-  "text": "Several series, gaps for missing values, limits with a shaded zone.",
-  "js": "import { lineChart } from './mercy-charts.js';\nlineChart(document.querySelector('#temperature'), {\n  title: 'Temperature',\n  unit: '°C',\n  labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],\n  series: [\n    { name: 'Office', values: [19.5, 19.2, 21.0, 23.4, 24.1, 21.8] },\n    { name: 'Archive', values: [17.1, 17.0, 17.3, null, 18.2, 17.8] },\n  ],\n  limits: [{ name: 'Maximum', value: 26, zone: 'above' }],\n});",
+  "text": "Several series, gaps for missing values, limits with a shaded zone. With <code>time</code> the axis shows full hours, days or months.",
+  "js": "import { lineChart } from './mercy-charts.js';\n\n// Sample data: one value every 10 minutes\nconst labels = Array.from({ length: 144 }, (_, i) => new Date(Date.UTC(2027, 0, 14, 0, i * 10)).toISOString().slice(0, 16));\nconst curve = (base, swing) => labels.map((_, i) => base - swing * Math.cos((i - 18) / 23) + 0.3 * Math.sin(i * 1.9) * Math.sin(i * 0.7));\nconst office = curve(21.7, 2.4);\nconst archive = curve(17.6, 0.5).map((v, i) => (i > 74 && i < 86 ? null : v));\n\nlineChart(document.querySelector('#temperature'), {\n  title: 'Temperature',\n  unit: '°C',\n  time: true,\n  labels,\n  series: [\n    { name: 'Office', values: office },\n    { name: 'Archive', values: archive },\n  ],\n  limits: [{ name: 'Maximum', value: 26, zone: 'above' }],\n});",
   "html": "<figure id=\"temperature\"></figure>"
  },
  {
   "id": "area",
   "group": "charts",
   "name": "Area chart",
-  "text": "One series over time, starting at zero.",
-  "js": "import { lineChart } from './mercy-charts.js';\nlineChart(document.querySelector('#visitors'), {\n  title: 'Requests per day',\n  area: true,\n  labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],\n  series: [{ name: 'Requests', values: [420, 510, 480, 630, 590, 210, 180] }],\n});",
+  "text": "One series over time, starting at zero. Peaks stay visible with thousands of values.",
+  "js": "import { lineChart } from './mercy-charts.js';\n\n// Sample data: one value per day\nconst labels = Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10));\nconst values = labels.map((_, i) => Math.round((420 + i * 0.7 + 60 * Math.sin(i / 40) + 45 * Math.sin(i * 1.9) * Math.sin(i * 0.7)) * ((i + 3) % 7 > 4 ? 0.45 : 1)));\n\nlineChart(document.querySelector('#visitors'), {\n  title: 'Requests per day',\n  area: true,\n  time: true,\n  labels,\n  series: [{ name: 'Requests', values }],\n});",
   "html": "<figure id=\"visitors\"></figure>"
  },
  {
@@ -146,7 +146,7 @@
   "group": "charts",
   "name": "Column chart",
   "text": "Grouped or stacked with the option <code>stacked</code>.",
-  "js": "import { barChart } from './mercy-charts.js';\nbarChart(document.querySelector('#revenue'), {\n  title: 'Orders per month',\n  labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],\n  series: [\n    { name: 'Online', values: [82, 91, 88, 104, 126, 141] },\n    { name: 'Store', values: [64, 58, 71, 69, 74, 98] },\n  ],\n  stacked: true,\n});",
+  "js": "import { barChart } from './mercy-charts.js';\n\n// Sample data: one value per day\nconst labels = Array.from({ length: 61 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));\nconst orders = (base) => labels.map((_, i) => Math.round((base + i * 0.3 + 5 * Math.sin(i * 1.9)) * (i % 7 && i % 7 < 6 ? 1 : 0.4)));\n\nbarChart(document.querySelector('#revenue'), {\n  title: 'Orders per day',\n  time: true,\n  labels,\n  series: [\n    { name: 'Online', values: orders(34) },\n    { name: 'Store', values: orders(20) },\n  ],\n  stacked: true,\n});",
   "html": "<figure id=\"revenue\"></figure>"
  },
  {
@@ -295,6 +295,14 @@
   "text": "Calendar in a popover, for a single day or a period with <code>range</code>.",
   "js": "import { calendar, popover } from './mercy.js';\nconst button = document.querySelector('#delivery-date');\nconst panel = document.querySelector('#delivery-calendar');\nconst { hide } = popover(button, panel);\ncalendar(panel.querySelector('.mc-calendar'), {\n  value: '2027-01-14',\n  min: '2027-01-04',\n  locale: 'en-GB',\n  onChange(date) {\n    button.textContent = new Date(`${date}T00:00`).toLocaleDateString('en-GB', { dateStyle: 'medium' });\n    hide();\n    button.focus();\n  },\n});",
   "html": "<button type=\"button\" class=\"mc-button\" id=\"delivery-date\" aria-label=\"Delivery date\">14 Jan 2027</button>\n<div class=\"mc-popover\" id=\"delivery-calendar\" popover role=\"dialog\" aria-label=\"Choose a date\"><div class=\"mc-calendar\"></div></div>"
+ },
+ {
+  "id": "appearance",
+  "group": "forms",
+  "name": "Theme picker",
+  "text": "Preview of each theme in its own colours. <code>setAppearance</code> also sets accent, corners, density and size.",
+  "js": "import { setAppearance } from './mercy.js';\ndocument.querySelector('.mc-themes').addEventListener('change', (event) => {\n  setAppearance({ theme: event.target.value });\n});",
+  "html": "<fieldset class=\"mc-themes\">\n  <legend class=\"mc-visually-hidden\">Theme</legend>\n  <label><input type=\"radio\" name=\"theme\" value=\"system\" checked><span class=\"mc-themes__preview\"><span data-mc-theme=\"light\"></span><span data-mc-theme=\"dark\"></span></span>Automatic</label>\n  <label><input type=\"radio\" name=\"theme\" value=\"light\"><span class=\"mc-themes__preview\"><span data-mc-theme=\"light\"></span></span>Light</label>\n  <label><input type=\"radio\" name=\"theme\" value=\"soft\"><span class=\"mc-themes__preview\"><span data-mc-theme=\"soft\"></span></span>Soft</label>\n  <label><input type=\"radio\" name=\"theme\" value=\"warm\"><span class=\"mc-themes__preview\"><span data-mc-theme=\"warm\"></span></span>Warm</label>\n  <label><input type=\"radio\" name=\"theme\" value=\"dim\"><span class=\"mc-themes__preview\"><span data-mc-theme=\"dim\"></span></span>Dim</label>\n  <label><input type=\"radio\" name=\"theme\" value=\"dark\"><span class=\"mc-themes__preview\"><span data-mc-theme=\"dark\"></span></span>Dark</label>\n</fieldset>"
  },
  {
   "id": "items",
