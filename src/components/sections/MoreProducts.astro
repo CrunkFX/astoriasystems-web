@@ -1,0 +1,31 @@
+---
+// Links zu den übrigen Produkten, am Ende jeder Produktseite
+import type { Locale } from '../../i18n/config';
+import { routeMap } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  current: string;
+}
+const { locale, current } = Astro.props;
+const routes = routeMap[locale];
+const label = locale === 'de' ? 'Weitere Produkte' : 'More products';
+const items = ['communication', 'security', 'infrastructure', 'development', 'mercy']
+  .filter((k) => k !== current)
+  .map((k) => ({ href: routes[k === 'mercy' ? 'mercy' : `products.${k}`], label: t(locale, `services.${k}.title`) }));
+---
+
+<nav aria-label={label} data-reveal>
+  <h3 class="text-sm font-medium mb-4 text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)]">{label}</h3>
+  <ul class="flex flex-wrap gap-3">
+    {items.map((s) => (
+      <li>
+        <a href={s.href} class="sd-press sd-chip group inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] dark:border-white/10 px-5 py-2.5 font-medium">
+          {s.label}
+          <svg class="sd-nudge h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
+import { isActiveNav } from '../../i18n/config';
 
 interface NavItem {
   label: string;
@@ -91,7 +92,7 @@ export default function MobileNav({ locale, navItems, currentPath, portalHref, p
             </div>
             <nav class="p-4 space-y-1" aria-label="Mobile navigation">
               {navItems.map((item) => {
-                const isActive = currentPath === item.href || (item.href !== '/' && item.href !== '/en' && currentPath.startsWith(item.href));
+                const isActive = isActiveNav(item.href, currentPath);
                 return (
                   <a
                     href={item.href}

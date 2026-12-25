@@ -44,10 +44,11 @@ const year = new Date().getFullYear();
       <div>
         <h3 class="text-sm font-semibold mb-4">{t(locale, 'footer.services')}</h3>
         <ul class="space-y-2.5 text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)]">
-          <li><a href={routes.products} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.communication.title')}</a></li>
-          <li><a href={routes.products} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.security.title')}</a></li>
-          <li><a href={routes.products} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.infrastructure.title')}</a></li>
-          <li><a href={routes.products} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.development.title')}</a></li>
+          <li><a href={routes['products.communication']} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.communication.title')}</a></li>
+          <li><a href={routes['products.security']} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.security.title')}</a></li>
+          <li><a href={routes['products.infrastructure']} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.infrastructure.title')}</a></li>
+          <li><a href={routes['products.development']} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'services.development.title')}</a></li>
+          <li><a href={routes.mercy} class="hover:text-[var(--color-accent)] transition-colors">Mercy UI</a></li>
           <li><a href={routes.pricing} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'pricing.title')}</a></li>
         </ul>
       </div>
@@ -59,7 +60,6 @@ const year = new Date().getFullYear();
           <li><a href={routes.about} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'nav.about')}</a></li>
           <li><a href={routes.expertise} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'nav.expertise')}</a></li>
           <li><a href={routes.references} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'nav.references')}</a></li>
-          <li><a href={routes.mercy} class="hover:text-[var(--color-accent)] transition-colors">Mercy UI</a></li>
           <li><a href={routes.jobs} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'nav.jobs')}</a></li>
           <li><a href={routes.contact} class="hover:text-[var(--color-accent)] transition-colors">{t(locale, 'nav.contact')}</a></li>
         </ul>

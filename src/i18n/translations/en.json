@@ -33,6 +33,18 @@
   "services": {
     "title": "Our Services",
     "subtitle": "Holistic solutions for your digital business",
+    "mercy": {
+      "title": "Mercy UI",
+      "description": "Our open source design system for business applications, with forms, tables and charts.",
+      "features": [
+        "More than 70 components",
+        "Charts",
+        "Kanban & calendars",
+        "Five themes",
+        "Keyboard support",
+        "MIT licence"
+      ]
+    },
     "communication": {
       "title": "Communication",
       "description": "Telephony, chat, video meetings, email and status pages: keep your team and customers in touch.",
