@@ -1,4 +1,4 @@
-/*! Mercy UI 1.2.0 | Copyright (c) Astoria Systems GmbH | MIT License */
+/*! Mercy UI 1.2.0 | Copyright (c) 2021-2026 Astoria Systems GmbH | MIT License */
 
 // src/charts/svg.ts
 var SVG_NAMESPACE = "http://www.w3.org/2000/svg";

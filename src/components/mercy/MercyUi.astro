@@ -45,7 +45,7 @@ const preview = (e: (typeof examples)[number]) =>
   serviceDescription={c.metaDescription}
   faqItems={c.faq.map(([question, answer]) => ({ question, answer }))}
 >
-  <link slot="head" rel="stylesheet" href="/mercy-ui/mercy.css?v=f77d012f" />
+  <link slot="head" rel="stylesheet" href="/mercy-ui/mercy.css?v=32e9124e" />
 
   <section class="relative pt-28 lg:pt-32 pb-16 lg:pb-24">
     <Container>
@@ -55,7 +55,7 @@ const preview = (e: (typeof examples)[number]) =>
           <h1 class="text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight text-balance mb-6">Mercy UI</h1>
           <p class={`text-lg lg:text-xl leading-relaxed text-pretty max-w-[38rem] mb-8 ${sec}`}>{c.lead}</p>
           <div class="flex flex-wrap gap-3">
-            <a href="/mercy-ui/mercy-ui.zip?v=f77d012f" download class={primary}>
+            <a href="/mercy-ui/mercy-ui.zip?v=32e9124e" download class={primary}>
               {c.download}
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={down} /></svg>
             </a>
@@ -183,8 +183,8 @@ const preview = (e: (typeof examples)[number]) =>
         ))}
       </ol>
       <div class="flex flex-wrap gap-3">
-        <a href="/mercy-ui/mercy-ui-skill.zip?v=f77d012f" download class={primary}>{c.skillButton}</a>
-        <a href="/mercy-ui/instructions.md?v=f77d012f" download class={secondary}>{c.skillText}</a>
+        <a href="/mercy-ui/mercy-ui-skill.zip?v=32e9124e" download class={primary}>{c.skillButton}</a>
+        <a href="/mercy-ui/instructions.md?v=32e9124e" download class={secondary}>{c.skillText}</a>
       </div>
       <p class={`mt-4 text-sm ${sec}`}>{c.skillNote}</p>
     </Container>
@@ -197,7 +197,7 @@ const preview = (e: (typeof examples)[number]) =>
           <h2 class={h2}>{c.getTitle}</h2>
           <p class={`text-lg leading-relaxed text-pretty max-w-[36rem] mb-8 ${sec}`}>{c.getLead}</p>
           <div class="flex flex-wrap gap-3">
-            <a href="/mercy-ui/mercy-ui.zip?v=f77d012f" download class={primary}>{c.getButton}</a>
+            <a href="/mercy-ui/mercy-ui.zip?v=32e9124e" download class={primary}>{c.getButton}</a>
             <a href={github} class={secondary}>{c.github}</a>
           </div>
           <p class={`mt-4 text-sm ${sec}`}>{c.getNote}</p>
@@ -236,7 +236,7 @@ const preview = (e: (typeof examples)[number]) =>
 
   <script is:inline type="module" set:html={previewScript(locale)} />
   <script is:inline type="module">
-    import { copyField, setAppearance, tabs } from '/mercy-ui/mercy.js?v=f77d012f';
+    import { copyField, setAppearance, tabs } from '/mercy-ui/mercy.js?v=32e9124e';
     const html = document.documentElement;
 
     // Darstellung: das Thema folgt der Website, bis jemand selbst wählt

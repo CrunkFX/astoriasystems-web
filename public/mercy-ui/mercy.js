@@ -1,4 +1,4 @@
-/*! Mercy UI 1.2.0 | Copyright (c) Astoria Systems GmbH | MIT License */
+/*! Mercy UI 1.2.0 | Copyright (c) 2021-2026 Astoria Systems GmbH | MIT License */
 
 // src/components/appearance.ts
 var DEFAULT_VALUES = /* @__PURE__ */ new Set(["system", "default", "compact", "100"]);
