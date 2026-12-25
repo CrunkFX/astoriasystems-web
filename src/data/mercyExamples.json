@@ -115,7 +115,7 @@
   "group": "data",
   "name": "Key figures",
   "text": "Value, change against a named period and trend.",
-  "js": "import { sparkline } from './mercy-charts.js';\nsparkline(document.querySelector('.mc-tile__trend'), [31, 33, 30, 34, 36, 32, 29, 33, 37, 35, 38, 34, 36, 40, 37, 33, 38, 41, 39, 42, 38, 40, 44, 41, 37, 42, 45, 43, 41, 46]);",
+  "js": "import { sparkline } from './mercy-charts.js';\nsparkline(\n  document.querySelector('.mc-tile__trend'),\n  [\n    31, 33, 30, 34, 36, 32, 29, 33, 37, 35, 38, 34, 36, 40, 37, 33, 38, 41, 39, 42, 38, 40, 44, 41,\n    37, 42, 45, 43, 41, 46,\n  ],\n);",
   "html": "<div class=\"mc-tiles\">\n  <div class=\"mc-tile\">\n    <div class=\"mc-tile__head\">New orders</div>\n    <div class=\"mc-tile__value\">46</div>\n    <div class=\"mc-tile__trend\"></div>\n    <p class=\"mc-delta mc-delta--good\">+18 % vs last week</p>\n  </div>\n  <div class=\"mc-tile\">\n    <div class=\"mc-tile__head\">Returns</div>\n    <div class=\"mc-tile__value\">7</div>\n    <p class=\"mc-delta mc-delta--bad\">+2 vs last week</p>\n  </div>\n</div>"
  },
  {
@@ -130,7 +130,7 @@
   "group": "charts",
   "name": "Line chart",
   "text": "Several series, gaps for missing values, limits with a shaded zone. With <code>time</code> the axis shows full hours, days or months.",
-  "js": "import { lineChart } from './mercy-charts.js';\n\n// Sample data: one value every 10 minutes\nconst labels = Array.from({ length: 144 }, (_, i) => new Date(Date.UTC(2027, 0, 14, 0, i * 10)).toISOString().slice(0, 16));\nconst curve = (base, swing) => labels.map((_, i) => base - swing * Math.cos((i - 18) / 23) + 0.3 * Math.sin(i * 1.9) * Math.sin(i * 0.7));\nconst office = curve(21.7, 2.4);\nconst archive = curve(17.6, 0.5).map((v, i) => (i > 74 && i < 86 ? null : v));\n\nlineChart(document.querySelector('#temperature'), {\n  title: 'Temperature',\n  unit: '°C',\n  time: true,\n  labels,\n  series: [\n    { name: 'Office', values: office },\n    { name: 'Archive', values: archive },\n  ],\n  limits: [{ name: 'Maximum', value: 26, zone: 'above' }],\n});",
+  "js": "import { lineChart } from './mercy-charts.js';\n\n// Sample data: one value every 10 minutes\nconst labels = Array.from({ length: 144 }, (_, i) =>\n  new Date(Date.UTC(2027, 0, 14, 0, i * 10)).toISOString().slice(0, 16),\n);\nconst curve = (base, swing) =>\n  labels.map(\n    (_, i) => base - swing * Math.cos((i - 18) / 23) + 0.3 * Math.sin(i * 1.9) * Math.sin(i * 0.7),\n  );\nconst office = curve(21.7, 2.4);\nconst archive = curve(17.6, 0.5).map((v, i) => (i > 74 && i < 86 ? null : v));\n\nlineChart(document.querySelector('#temperature'), {\n  title: 'Temperature',\n  unit: '°C',\n  time: true,\n  labels,\n  series: [\n    { name: 'Office', values: office },\n    { name: 'Archive', values: archive },\n  ],\n  limits: [{ name: 'Maximum', value: 26, zone: 'above' }],\n});",
   "html": "<figure id=\"temperature\"></figure>"
  },
  {
@@ -138,7 +138,7 @@
   "group": "charts",
   "name": "Area chart",
   "text": "One series over time, starting at zero. Peaks stay visible with thousands of values.",
-  "js": "import { lineChart } from './mercy-charts.js';\n\n// Sample data: one value per day\nconst labels = Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10));\nconst values = labels.map((_, i) => Math.round((420 + i * 0.7 + 60 * Math.sin(i / 40) + 45 * Math.sin(i * 1.9) * Math.sin(i * 0.7)) * ((i + 3) % 7 > 4 ? 0.45 : 1)));\n\nlineChart(document.querySelector('#visitors'), {\n  title: 'Requests per day',\n  area: true,\n  time: true,\n  labels,\n  series: [{ name: 'Requests', values }],\n});",
+  "js": "import { lineChart } from './mercy-charts.js';\n\n// Sample data: one value per day\nconst labels = Array.from({ length: 365 }, (_, i) =>\n  new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10),\n);\nconst values = labels.map((_, i) =>\n  Math.round(\n    (420 + i * 0.7 + 60 * Math.sin(i / 40) + 45 * Math.sin(i * 1.9) * Math.sin(i * 0.7)) *\n      ((i + 3) % 7 > 4 ? 0.45 : 1),\n  ),\n);\n\nlineChart(document.querySelector('#visitors'), {\n  title: 'Requests per day',\n  area: true,\n  time: true,\n  labels,\n  series: [{ name: 'Requests', values }],\n});",
   "html": "<figure id=\"visitors\"></figure>"
  },
  {
@@ -146,7 +146,7 @@
   "group": "charts",
   "name": "Column chart",
   "text": "Grouped or stacked with the option <code>stacked</code>.",
-  "js": "import { barChart } from './mercy-charts.js';\n\n// Sample data: one value per day\nconst labels = Array.from({ length: 61 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));\nconst orders = (base) => labels.map((_, i) => Math.round((base + i * 0.3 + 5 * Math.sin(i * 1.9)) * (i % 7 && i % 7 < 6 ? 1 : 0.4)));\n\nbarChart(document.querySelector('#revenue'), {\n  title: 'Orders per day',\n  time: true,\n  labels,\n  series: [\n    { name: 'Online', values: orders(34) },\n    { name: 'Store', values: orders(20) },\n  ],\n  stacked: true,\n});",
+  "js": "import { barChart } from './mercy-charts.js';\n\n// Sample data: one value per day\nconst labels = Array.from({ length: 61 }, (_, i) =>\n  new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10),\n);\nconst orders = (base) =>\n  labels.map((_, i) =>\n    Math.round((base + i * 0.3 + 5 * Math.sin(i * 1.9)) * (i % 7 && i % 7 < 6 ? 1 : 0.4)),\n  );\n\nbarChart(document.querySelector('#revenue'), {\n  title: 'Orders per day',\n  time: true,\n  labels,\n  series: [\n    { name: 'Online', values: orders(34) },\n    { name: 'Store', values: orders(20) },\n  ],\n  stacked: true,\n});",
   "html": "<figure id=\"revenue\"></figure>"
  },
  {
@@ -293,7 +293,7 @@
   "group": "forms",
   "name": "Date picker",
   "text": "Calendar in a popover, for a single day or a period with <code>range</code>.",
-  "js": "import { calendar, popover } from './mercy.js';\nconst button = document.querySelector('#delivery-date');\nconst panel = document.querySelector('#delivery-calendar');\nconst { hide } = popover(button, panel);\ncalendar(panel.querySelector('.mc-calendar'), {\n  value: '2027-01-14',\n  min: '2027-01-04',\n  locale: 'en-GB',\n  onChange(date) {\n    button.textContent = new Date(`${date}T00:00`).toLocaleDateString('en-GB', { dateStyle: 'medium' });\n    hide();\n    button.focus();\n  },\n});",
+  "js": "import { calendar, popover } from './mercy.js';\nconst button = document.querySelector('#delivery-date');\nconst panel = document.querySelector('#delivery-calendar');\nconst { hide } = popover(button, panel);\ncalendar(panel.querySelector('.mc-calendar'), {\n  value: '2027-01-14',\n  min: '2027-01-04',\n  locale: 'en-GB',\n  onChange(date) {\n    button.textContent = new Date(`${date}T00:00`).toLocaleDateString('en-GB', {\n      dateStyle: 'medium',\n    });\n    hide();\n    button.focus();\n  },\n});",
   "html": "<button type=\"button\" class=\"mc-button\" id=\"delivery-date\" aria-label=\"Delivery date\">14 Jan 2027</button>\n<div class=\"mc-popover\" id=\"delivery-calendar\" popover role=\"dialog\" aria-label=\"Choose a date\"><div class=\"mc-calendar\"></div></div>"
  },
  {
@@ -394,7 +394,7 @@
   "group": "planning",
   "name": "Kanban board",
   "text": "Move cards by dragging. With the keyboard: Space lifts, arrow keys move, Space drops, Escape cancels.",
-  "js": "import { kanban } from './mercy.js';\nkanban(document.querySelector('.mc-kanban'), ({ card, to, index }) => console.log(card.id, to.id, index));",
+  "js": "import { kanban } from './mercy.js';\nkanban(document.querySelector('.mc-kanban'), ({ card, to, index }) =>\n  console.log(card.id, to.id, index),\n);",
   "html": "<div class=\"mc-kanban\">\n  <section class=\"mc-kanban__column\">\n    <h3 class=\"mc-kanban__head\">Open <span class=\"mc-kanban__count\">3</span></h3>\n    <ul class=\"mc-kanban__list\" id=\"list-open\" aria-label=\"Open\">\n      <li class=\"mc-kanban__card\" id=\"card-1\" tabindex=\"0\" draggable=\"true\">\n        <p class=\"mc-kanban__title\">Check delivery address</p>\n        <div class=\"mc-kanban__foot\"><span class=\"mc-tag\">Order 1042</span><span class=\"mc-avatar\" role=\"img\" aria-label=\"Kim Winter\">KW</span></div>\n      </li>\n      <li class=\"mc-kanban__card\" id=\"card-2\" tabindex=\"0\" draggable=\"true\">\n        <p class=\"mc-kanban__title\">Reorder desk lamps</p>\n        <div class=\"mc-kanban__foot\"><span class=\"mc-tag\">Warehouse</span><span class=\"mc-avatar\" role=\"img\" aria-label=\"Robin Hansen\">RH</span></div>\n      </li>\n      <li class=\"mc-kanban__card\" id=\"card-3\" tabindex=\"0\" draggable=\"true\">\n        <p class=\"mc-kanban__title\">Call Lakeview Hotel</p>\n        <div class=\"mc-kanban__foot\"><span class=\"mc-tag\">Order 1041</span><span class=\"mc-avatar\" role=\"img\" aria-label=\"Alex Brandt\">AB</span></div>\n      </li>\n    </ul>\n  </section>\n  <section class=\"mc-kanban__column\">\n    <h3 class=\"mc-kanban__head\">In progress <span class=\"mc-kanban__count\">2</span></h3>\n    <ul class=\"mc-kanban__list\" id=\"list-doing\" aria-label=\"In progress\">\n      <li class=\"mc-kanban__card\" id=\"card-4\" tabindex=\"0\" draggable=\"true\">\n        <p class=\"mc-kanban__title\">Prepare stocktaking</p>\n        <div class=\"mc-kanban__foot\"><span class=\"mc-tag\">Warehouse</span><span class=\"mc-avatar\" role=\"img\" aria-label=\"Robin Hansen\">RH</span></div>\n      </li>\n      <li class=\"mc-kanban__card\" id=\"card-5\" tabindex=\"0\" draggable=\"true\">\n        <p class=\"mc-kanban__title\">Correct invoice</p>\n        <div class=\"mc-kanban__foot\"><span class=\"mc-tag\">Invoice 302</span><span class=\"mc-avatar\" role=\"img\" aria-label=\"Kim Winter\">KW</span></div>\n      </li>\n    </ul>\n  </section>\n  <section class=\"mc-kanban__column\">\n    <h3 class=\"mc-kanban__head\">Done <span class=\"mc-kanban__count\">1</span></h3>\n    <ul class=\"mc-kanban__list\" id=\"list-done\" aria-label=\"Done\">\n      <li class=\"mc-kanban__card\" id=\"card-6\" tabindex=\"0\" draggable=\"true\">\n        <p class=\"mc-kanban__title\">Ship order</p>\n        <div class=\"mc-kanban__foot\"><span class=\"mc-tag\">Order 1040</span><span class=\"mc-avatar\" role=\"img\" aria-label=\"Alex Brandt\">AB</span></div>\n      </li>\n    </ul>\n  </section>\n</div>"
  },
  {

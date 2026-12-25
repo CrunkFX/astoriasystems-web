@@ -104,6 +104,6 @@ export function previewScript(locale: 'de' | 'en') {
     }).replace(/, \([^()]*\) => console\.log\([^\n]*\)\);$/gm, ');').replace(/\(\{[^}]*\}\) => console\.log\([^\n]*\)\)/g, ')');
     return `{ const document = stage('${e.id}');\n${body.replaceAll('console.log', 'void ')}\n}`;
   });
-  const imports = [...names].map(([file, list]) => `import { ${[...list].join(', ')} } from '/mercy-ui/${file}?v=a641a3be';`);
+  const imports = [...names].map(([file, list]) => `import { ${[...list].join(', ')} } from '/mercy-ui/${file}?v=f77d012f';`);
   return `${imports.join('\n')}\nconst stage = (id) => document.querySelector('.mercy-stage--' + id);\n${blocks.join('\n')}`;
 }
