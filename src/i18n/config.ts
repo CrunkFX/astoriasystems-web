@@ -98,3 +98,9 @@ export function getNavItems(locale: Locale) {
     href: routes[key],
   }));
 }
+
+/** Menüpunkt aktiv? Mercy UI gehört zu den Produkten, hat aber eine eigene kurze Adresse. */
+export function isActiveNav(href: string, currentPath: string) {
+  if (/\/mercy-ui\/?$/.test(currentPath)) return href.endsWith('/produkte') || href.endsWith('/products');
+  return currentPath === href || (href !== '/' && href !== '/en' && currentPath.startsWith(href));
+}

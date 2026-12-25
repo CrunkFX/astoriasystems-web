@@ -14,6 +14,7 @@ const serviceRoutes: Record<string, string> = {
   security: routes['products.security'],
   infrastructure: routes['products.infrastructure'],
   development: routes['products.development'],
+  mercy: routes.mercy,
 };
 
 const services = [
@@ -21,6 +22,7 @@ const services = [
   { key: 'security', icon: `<svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>`, image: '/images/services/security.webp' },
   { key: 'infrastructure', icon: `<svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7" /></svg>`, image: '/images/services/infrastructure.webp' },
   { key: 'development', icon: `<svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" /></svg>`, image: '/images/services/development.webp' },
+  { key: 'mercy', icon: `<svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5h16.5v15H3.75zM3.75 9h16.5M9 9v10.5M12.5 16v-3M16 16v-4.5" /></svg>`, image: '/images/mercy-ui/auswertung-de-hell.webp' },
 ];
 ---
 
@@ -56,14 +58,16 @@ const services = [
         <div class:list={['service-block relative rounded-2xl overflow-hidden backdrop-blur-md bg-[var(--color-surface-primary)]/30 dark:bg-[var(--color-dark-surface)]/30 border border-white/10 dark:border-white/5 shadow-lg', index % 2 === 1 && 'lg-rtl']} data-reveal>
           <!-- Image (full width on mobile, half on desktop) -->
           <div class="service-img relative aspect-[16/10] lg:aspect-auto lg:absolute lg:inset-0 lg:w-[58%]">
+            {(service.key === 'mercy' ? [service.image, service.image.replace('hell', 'dunkel')] : [service.image]).map((src, n) => (
             <img
-              src={service.image}
+              src={src}
               alt={t(locale, `services.${service.key}.title`)}
-              class="w-full h-full object-cover"
+              class:list={['w-full h-full object-cover', service.key === 'mercy' && ['object-left-top', n ? 'hidden dark:block' : 'dark:hidden']]}
               width="1280"
               height="832"
               loading={index === 0 ? 'eager' : 'lazy'}
             />
+            ))}
           </div>
 
           <!-- Content: below the image on mobile, beside on desktop -->

@@ -10,6 +10,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../ui/Container.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import CTA from '../sections/CTA.astro';
+import MoreProducts from '../sections/MoreProducts.astro';
 import { serviceDetails, type ServiceKey } from '../../data/serviceDetails';
 import { projects } from '../../data/references';
 import { projectPath } from '../../data/projectPaths';
@@ -43,8 +44,8 @@ const ui = {
     practice: 'Aus der Praxis',
     practiceLead: 'Was wir in diesem Bereich gebaut haben und betreiben.',
     reference: 'Referenz',
+    product: 'Designsystem',
     expertise: 'Fachartikel',
-    more: 'Weitere Produkte',
   },
   en: {
     contact: 'Discuss your project',
@@ -56,14 +57,17 @@ const ui = {
     practice: 'In practice',
     practiceLead: 'What we have built and run in this area.',
     reference: 'Reference',
+    product: 'Design system',
     expertise: 'Expertise',
-    more: 'More products',
   },
 }[locale];
 
 // Verwandte Seiten auflösen (Referenz oder Fachartikel)
 const related = content.related
   .map((r) => {
+    if (r.kind === 'mercy') {
+      return { href: routes.mercy, name: 'Mercy UI', kind: ui.product, text: t(locale, 'services.mercy.description'), img: `/images/mercy-ui/auswertung-${locale}-hell.webp`, alt: '', fit: 'cover' as const };
+    }
     if (r.kind === 'ref') {
       const p = projects.find((x) => x.slug === r.slug);
       if (!p) return null;
@@ -91,10 +95,6 @@ const related = content.related
     };
   })
   .filter((r): r is NonNullable<typeof r> => r !== null);
-
-const otherServices = (['communication', 'security', 'infrastructure', 'development'] as const)
-  .filter((k) => k !== serviceKey)
-  .map((k) => ({ href: routes[`products.${k}`], label: t(locale, `services.${k}.title`) }));
 
 const faqItems = content.faq.map((f) => ({ question: f.q[locale], answer: f.a[locale] }));
 
@@ -270,19 +270,7 @@ const arrow = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5
           ))}
         </div>
 
-        <nav class="mt-16" aria-label={ui.more} data-reveal>
-          <h3 class={`text-sm font-medium mb-4 ${sec}`}>{ui.more}</h3>
-          <ul class="flex flex-wrap gap-3">
-            {otherServices.map((s) => (
-              <li>
-                <a href={s.href} class={`sd-press sd-chip group inline-flex items-center gap-2 rounded-full border ${line} px-5 py-2.5 font-medium`}>
-                  {s.label}
-                  <svg class="sd-nudge h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><Fragment set:html={arrow} /></svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div class="mt-16"><MoreProducts locale={locale} current={serviceKey} /></div>
       </Container>
     </section>
   )}

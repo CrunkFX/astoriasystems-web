@@ -19,8 +19,8 @@ export interface ServiceDetailContent {
   chapters: Chapter[];
   steps: { title: Bi; text: Bi }[];
   faq: { q: Bi; a: Bi }[];
-  /** Verwandte Seiten: Referenzen (ref) oder Expertise-Artikel (exp) */
-  related: { kind: 'ref' | 'exp'; slug: string }[];
+  /** Verwandte Seiten: Referenzen (ref), Expertise-Artikel (exp) oder Mercy UI (mercy) */
+  related: { kind: 'ref' | 'exp' | 'mercy'; slug: string }[];
 }
 
 const K = '/images/services/kapitel';
@@ -718,7 +718,7 @@ export const serviceDetails: Record<ServiceKey, ServiceDetailContent> = {
     related: [
       { kind: 'ref', slug: 'lightframe' },
       { kind: 'ref', slug: 'dognav' },
-      { kind: 'exp', slug: 'hardware-iot' },
+      { kind: 'mercy', slug: 'mercy-ui' },
     ],
   },
 };

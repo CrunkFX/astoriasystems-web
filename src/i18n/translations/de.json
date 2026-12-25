@@ -33,6 +33,18 @@
   "services": {
     "title": "Unsere Leistungen",
     "subtitle": "Ganzheitliche Lösungen für Ihr digitales Unternehmen",
+    "mercy": {
+      "title": "Mercy UI",
+      "description": "Unser Open-Source-Designsystem für Geschäftsanwendungen, mit Formularen, Tabellen und Diagrammen.",
+      "features": [
+        "Über 70 Komponenten",
+        "Diagramme",
+        "Kanban & Kalender",
+        "Fünf Themen",
+        "Tastaturbedienung",
+        "MIT-Lizenz"
+      ]
+    },
     "communication": {
       "title": "Kommunikation",
       "description": "Telefonie, Chat, Videomeetings, E-Mail und Statusseiten: So bleiben Team und Kunden in Kontakt.",

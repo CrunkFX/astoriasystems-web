@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../../i18n/config';
-import { getNavItems } from '../../i18n/config';
+import { getNavItems, isActiveNav } from '../../i18n/config';
 import { t } from '../../i18n/utils';
 import ThemeToggle from '../interactive/ThemeToggle.tsx';
 import LanguageSwitcher from '../interactive/LanguageSwitcher.tsx';
@@ -34,7 +34,7 @@ const portalLabel = locale === 'de' ? 'Kundencenter' : 'Customer Portal';
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
         {navItems.map((item) => {
-          const isActive = currentPath === item.href || (item.href !== '/' && item.href !== '/en' && currentPath.startsWith(item.href));
+          const isActive = isActiveNav(item.href, currentPath);
           return (
             <a
               href={item.href}

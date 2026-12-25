@@ -1,0 +1,16 @@
+---
+// Bildschirmfoto der Beispielanwendung, passend zu Sprache und Hell/Dunkel
+import type { Locale } from '../../i18n/config';
+import { mercy } from '../../data/mercy';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: cls } = Astro.props;
+const src = (t: string) => `/images/mercy-ui/auswertung-${locale}-${t}.webp`;
+const box = `w-full h-auto rounded-2xl ${cls ?? ''}`;
+---
+
+<img src={src('hell')} alt={mercy[locale].heroAlt} width="1600" height="1000" class={`${box} dark:hidden`} loading="lazy" decoding="async" />
+<img src={src('dunkel')} alt={mercy[locale].heroAlt} width="1600" height="1000" class={`${box} hidden dark:block`} loading="lazy" decoding="async" />

@@ -5,12 +5,12 @@ Mercy UI is a CSS design system for data-heavy business applications. It is not 
 ## Workflow
 
 1. Identify the users and their most frequent task. If the request does not say, state your assumption.
-2. Choose a layout: list with side panel (default), tiles for an overview, or a single form.
+2. Choose a layout: list with side panel (default), dashboard for an overview, Kanban for work in stages, Gantt or schedule for planning, or a single form.
 3. Build with the classes in `components.md`. Do not invent `mc-` classes.
 4. Take colours, spacing and radii only from the `--mc-*` variables. No hex values in screens.
 5. Check the result against `checklist.md` and fix what fails.
 
-Put `mercy.css` and, if you need behaviour, `mercy.js` next to the page. If the result must be one single file, paste the CSS into a `<style>` element. In React, Vue, Blazor and others use the same class names.
+Put `mercy.css` and, if you need behaviour, `mercy.js` and `mercy-charts.js` next to the page. If the result must be one single file, paste the CSS into a `<style>` element. In React, Vue, Blazor and others use the same class names.
 
 ## Page skeleton
 
@@ -43,12 +43,21 @@ Themes: `data-mc-theme="light | soft | warm | dim | dark"`; without the attribut
 - List and record stay visible together. Edit in the side panel, not in a dialog.
 - The page head is one line: title, short fact, actions.
 - Lists and records are read-only by default. Show fields only while editing.
+- Sheet and drawer: for a short task without a list, or on narrow screens. Popover: for filters and small choices.
 - Separate areas with lines and spacing. Use shadows only for floating elements.
 
 **Colour**
 - Use the accent colour for selection, focus and the primary action only.
 - A state is a dot and a word. Only warning and error get a filled area.
 - Do not convey information by colour alone.
+
+**Charts**
+- Change over time: line. Comparison: bars, sorted by value unless the order has a meaning. Parts of a whole: share or stacked columns. A single number: key figure, no chart.
+- One value axis per chart. Two units need two charts.
+- Give each series a fixed `color` so it stays the same when the data is filtered.
+- More than eight series: combine the rest as "Other" or use several charts.
+- Show limits with `limits`. Do not use warning and error colours for ordinary series.
+- Put filters above all charts they apply to.
 
 **Actions**
 - One primary button per area.
@@ -62,6 +71,7 @@ Themes: `data-mc-theme="light | soft | warm | dim | dark"`; without the attribut
 
 **Keyboard**
 - Arrow keys, Home and End move through lists, Enter opens, Escape closes, Ctrl+S (Cmd+S) saves.
+- Everything that can be dragged also works with the keyboard.
 - Focus is always visible and returns to where it came from.
 
 **Data**

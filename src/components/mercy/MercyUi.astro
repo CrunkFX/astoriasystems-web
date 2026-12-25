@@ -2,13 +2,16 @@
 // Seite /mercy-ui: Vorstellung, bedienbares Beispiel, Bausteine, Skill und Download. Texte: src/data/mercy.ts
 import type { Locale } from '../../i18n/config';
 import { routeMap } from '../../i18n/config';
+import { t } from '../../i18n/utils';
 import { mercy } from '../../data/mercy';
-import { examples } from '../../data/mercyExamples';
+import { examples, groups, previewScript } from '../../data/mercyExamples';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../ui/Container.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import CTA from '../sections/CTA.astro';
 import MercyDemo from './MercyDemo.astro';
+import MercyShot from './MercyShot.astro';
+import MoreProducts from '../sections/MoreProducts.astro';
 import '../../styles/produktseite.css';
 
 interface Props {
@@ -17,6 +20,7 @@ interface Props {
 const { locale } = Astro.props;
 const c = mercy[locale];
 const routes = routeMap[locale];
+const products = t(locale, 'nav.products');
 const sec = 'text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)]';
 const line = 'border-[var(--color-border)] dark:border-white/10';
 const h2 = 'text-3xl md:text-4xl font-bold tracking-tight text-balance mb-4';
@@ -26,7 +30,7 @@ const github = 'https://github.com/AstoriaSystems/mercy-ui';
 const down = 'M12 4v12m0 0l-5-5m5 5l5-5M5 20h14';
 // Der Dialog öffnet sich in der Vorschau über einen Button, der gezeigte Code bleibt unverändert.
 const preview = (e: (typeof examples)[number]) =>
-  e.id === 'dialog' ? `<button type="button" class="mc-button" data-open-dialog>${c.openDialog}</button>${e.html[locale]}` : e.html[locale];
+  e.id === 'dialog' ? `<button type="button" class="mc-button" data-open-dialog>${c.openDialog}</button>${e[locale].html}` : e[locale].html;
 ---
 
 <BaseLayout
@@ -35,7 +39,7 @@ const preview = (e: (typeof examples)[number]) =>
   locale={locale}
   ogImage={`/images/mercy-ui/og-${locale}.png`}
   jsonLdType="service"
-  breadcrumbs={[{ name: 'Home', url: routes.home }, { name: 'Mercy UI', url: routes.mercy }]}
+  breadcrumbs={[{ name: 'Home', url: routes.home }, { name: products, url: routes.products }, { name: 'Mercy UI', url: routes.mercy }]}
   serviceName="Mercy UI"
   serviceDescription={c.metaDescription}
   faqItems={c.faq.map(([question, answer]) => ({ question, answer }))}
@@ -44,10 +48,10 @@ const preview = (e: (typeof examples)[number]) =>
 
   <section class="relative pt-28 lg:pt-32 pb-16 lg:pb-24">
     <Container>
-      <Breadcrumbs locale={locale} items={[{ label: 'Mercy UI', href: routes.mercy }]} />
+      <Breadcrumbs locale={locale} items={[{ label: products, href: routes.products }, { label: 'Mercy UI', href: routes.mercy }]} />
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div class="lg:col-span-6 min-w-0" data-reveal>
-          <h1 class="text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight text-balance mb-6">Mercy UI. {c.slogan}</h1>
+        <div class="lg:col-span-5 min-w-0" data-reveal>
+          <h1 class="text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight text-balance mb-6">Mercy UI</h1>
           <p class={`text-lg lg:text-xl leading-relaxed text-pretty max-w-[38rem] mb-8 ${sec}`}>{c.lead}</p>
           <div class="flex flex-wrap gap-3">
             <a href="/mercy-ui/mercy-ui.zip" download class={primary}>
@@ -57,12 +61,8 @@ const preview = (e: (typeof examples)[number]) =>
             <a href={github} class={secondary}>{c.github}</a>
           </div>
         </div>
-        <div class="lg:col-span-6 min-w-0" data-reveal>
-          <div class={`aspect-[3/2] rounded-2xl overflow-hidden border ${line} shadow-2xl shadow-black/20`}>
-            <video class="h-full w-full object-cover object-right" poster="/images/mercy-ui/maus.webp" width="1280" height="720" muted loop playsinline preload="none" role="img" aria-label={c.heroAlt} data-hero-video>
-              <source src="/images/mercy-ui/maus.mp4" type="video/mp4" />
-            </video>
-          </div>
+        <div class="lg:col-span-7 min-w-0" data-reveal>
+          <MercyShot locale={locale} class={`border ${line} shadow-2xl shadow-black/20`} />
         </div>
       </div>
     </Container>
@@ -107,29 +107,17 @@ const preview = (e: (typeof examples)[number]) =>
 
   <section class="pb-20 lg:pb-28">
     <Container>
-      <div class="space-y-24 lg:space-y-32">
-        {c.chapters.map((ch, i) => (
-          <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div class={`lg:col-span-6 min-w-0 ${i % 2 === 1 ? 'lg:order-2' : ''}`} data-reveal>
-              <div class={`aspect-[3/2] rounded-2xl overflow-hidden border ${line}`}>
-                <img src={ch.image} alt={ch.alt} width="1400" height="933" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-              </div>
-            </div>
-            <div class="lg:col-span-6 min-w-0" data-reveal>
-              <h2 class={h2}>{ch.title}</h2>
-              <p class={`text-lg leading-relaxed text-pretty max-w-[36rem] mb-8 ${sec}`}>{ch.lead}</p>
-              <dl class={`border-t ${line}`}>
-                {ch.items.map(([t, x]) => (
-                  <div class={`grid grid-cols-1 sm:grid-cols-[minmax(0,12rem)_1fr] gap-x-8 gap-y-1 py-4 border-b ${line}`}>
-                    <dt class="font-semibold">{t}</dt>
-                    <dd class={`leading-relaxed text-pretty ${sec}`}>{x}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </article>
+      <h2 class={h2}>{c.rulesTitle}</h2>
+      <p class={`text-lg leading-relaxed text-pretty max-w-[38rem] mb-10 ${sec}`}>{c.rulesLead}</p>
+      <img src={`/images/mercy-ui/themen-${locale}.webp`} alt={c.rulesAlt} width="1600" height="700" class={`w-full h-auto rounded-2xl border ${line} mb-10`} loading="lazy" decoding="async" data-reveal />
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8" data-reveal>
+        {c.rules.map(([title, x]) => (
+          <div>
+            <dt class="font-semibold mb-1">{title}</dt>
+            <dd class={`leading-relaxed text-pretty ${sec}`}>{x}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </Container>
   </section>
 
@@ -137,19 +125,25 @@ const preview = (e: (typeof examples)[number]) =>
     <Container>
       <h2 class={h2}>{c.partsTitle}</h2>
       <p class={`text-lg leading-relaxed text-pretty max-w-[38rem] mb-12 ${sec}`}>{c.partsLead}</p>
-      <div class={`border-t ${line}`}>
-        {examples.map((e) => (
+      <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label={c.partsTitle} data-groups>
+        {Object.entries(groups).map(([k, g], i) => (
+          <button type="button" role="tab" id={`tab-${k}`} aria-controls={`teil-${k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class={`mercy-theme sd-press cursor-pointer rounded-lg border ${line} px-4 py-2 text-sm font-medium`}>{g[locale]}</button>
+        ))}
+      </div>
+      {Object.keys(groups).map((k, i) => (
+      <div id={`teil-${k}`} role="tabpanel" aria-labelledby={`tab-${k}`} hidden={i > 0} class={`border-t ${line}`}>
+        {examples.filter((e) => e.group === k).sort((a, b) => Number(b.id === 'kanban') - Number(a.id === 'kanban')).map((e) => (
           <article class={`grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-6 py-8 border-b ${line}`}>
             <div class="lg:col-span-4 min-w-0">
               <h3 class="text-lg font-semibold mb-1">{e.name[locale]}</h3>
-              <p class={`leading-relaxed text-pretty max-w-[36rem] ${sec}`}>{e.text[locale]}</p>
+              <p class={`leading-relaxed text-pretty max-w-[36rem] ${sec}`} set:html={e.text[locale]} />
             </div>
             <div class="lg:col-span-8 min-w-0">
               <div class={`mc mercy-stage mercy-stage--${e.id} rounded-xl border ${line} p-5 sm:p-6`} data-mercy data-mc-theme="light" set:html={preview(e)} />
               <details class="mercy-code mt-3">
                 <summary class={`sd-link inline-block cursor-pointer py-1 text-sm font-medium ${sec}`}>{c.showCode}</summary>
                 <div class="mt-3 rounded-xl border border-white/10 bg-[#07151c] overflow-hidden">
-                  <pre class="max-h-80 overflow-auto p-5 text-[13px] leading-relaxed font-mono text-[#cfeff0]" tabindex="0"><code>{e.html[locale]}</code></pre>
+                  <pre class="max-h-80 overflow-auto p-5 text-[13px] leading-relaxed font-mono text-[#cfeff0]" tabindex="0"><code>{e[locale].code}</code></pre>
                   <div class="border-t border-white/10 px-5 py-2.5"><button type="button" class="sd-press text-sm font-medium text-[#cfeff0] py-1" data-copy data-copied={c.copied} data-failed={c.copyFailed}>{c.copy}</button></div>
                 </div>
               </details>
@@ -157,6 +151,7 @@ const preview = (e: (typeof examples)[number]) =>
           </article>
         ))}
       </div>
+      ))}
     </Container>
   </section>
 
@@ -165,13 +160,13 @@ const preview = (e: (typeof examples)[number]) =>
       <h2 class={h2}>{c.skillTitle}</h2>
       <p class={`text-lg leading-relaxed text-pretty max-w-[42rem] mb-12 ${sec}`}>{c.skillLead}</p>
       <ol class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10 mb-12" data-reveal>
-        {c.steps.map(([t, x], i) => (
+        {c.steps.map(([title, x], i) => (
           <li class="min-w-0">
             <div class="flex items-center gap-4 mb-5" aria-hidden="true">
               <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--color-accent-dark)] dark:border-[var(--color-accent)] text-[var(--color-accent-dark)] dark:text-[var(--color-accent)] font-semibold tabular-nums">{i + 1}</span>
               {i < c.steps.length - 1 && <span class={`hidden md:block h-px flex-1 border-t ${line}`}></span>}
             </div>
-            <h3 class="text-lg font-semibold mb-2">{t}</h3>
+            <h3 class="text-lg font-semibold mb-2">{title}</h3>
             <p class={`leading-relaxed text-pretty ${sec}`}>{x}</p>
           </li>
         ))}
@@ -220,10 +215,17 @@ const preview = (e: (typeof examples)[number]) =>
     </Container>
   </section>
 
+  <section class="pb-20 lg:pb-28">
+    <Container>
+      <MoreProducts locale={locale} current="mercy" />
+    </Container>
+  </section>
+
   <CTA locale={locale} />
 
+  <script is:inline type="module" set:html={previewScript(locale)} />
   <script is:inline type="module">
-    import { combobox, selectableTable } from '/mercy-ui/mercy.js';
+    import { tabs } from '/mercy-ui/mercy.js';
     const html = document.documentElement;
 
     // Thema: folgt der Website, bis jemand selbst wählt
@@ -243,18 +245,15 @@ const preview = (e: (typeof examples)[number]) =>
     });
 
     // Bausteine zum Leben erwecken
-    document.querySelectorAll('.mercy-stage .mc-combobox').forEach((n) => combobox(n));
-    document.querySelectorAll('.mercy-stage .mc-table').forEach((n) => selectableTable(n));
+    const stage = (id) => document.querySelector(`.mercy-stage--${id}`);
+    const invoices = stage('sortable');
+    invoices.addEventListener('change', () => { invoices.querySelector('[data-count]').textContent = invoices.querySelectorAll('tbody :checked').length; });
+    stage('file').querySelector('input').addEventListener('change', (e) => { stage('file').querySelector('strong').textContent = [...e.target.files].map((f) => f.name).join(', '); });
+    stage('range').querySelector('input').addEventListener('input', (e) => { const l = stage('range').querySelector('.mc-field__label'); l.textContent = l.textContent.replace(/\d+/, e.target.value); });
+    stage('people').querySelector('.mc-tag button').addEventListener('click', (e) => e.target.closest('.mc-tag').remove());
+    document.querySelectorAll('.mercy-stage').forEach((n) => n.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }));
     document.querySelectorAll('.mercy-stage form:not([method])').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
-    document.querySelectorAll('.mercy-stage [role="tablist"]').forEach((list) => {
-      const tabs = [...list.children];
-      const pick = (t) => { tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); x.tabIndex = x === t ? 0 : -1; }); t.focus({ preventScroll: true }); };
-      list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) pick(t); });
-      list.addEventListener('keydown', (e) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); pick(tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length]); }
-      });
-    });
+    document.querySelectorAll('.mercy-stage [role="tablist"], [data-groups]').forEach((n) => tabs(n));
     document.querySelector('[data-open-dialog]')?.addEventListener('click', (e) => e.target.parentElement.querySelector('dialog').showModal());
     document.querySelectorAll('[data-copy]').forEach((b) => {
       const label = b.textContent;
@@ -264,12 +263,6 @@ const preview = (e: (typeof examples)[number]) =>
         setTimeout(() => { b.textContent = label; }, 2000);
       });
     });
-
-    // Video nur, wenn es sichtbar ist und Bewegung erwünscht ist
-    const video = document.querySelector('[data-hero-video]');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(video);
-    }
   </script>
 </BaseLayout>
 
@@ -277,12 +270,18 @@ const preview = (e: (typeof examples)[number]) =>
   /* mercy.css setzt am html-Element ein helles Farbschema, die Website regelt das selbst */
   html:root { color-scheme: normal; }
   .mc[data-mercy] { --mc-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif; }
-  .mercy-theme:has(:checked) { border-color: var(--color-accent-dark); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
-  .dark .mercy-theme:has(:checked) { border-color: var(--color-accent); }
-  .mercy-theme:has(:focus-visible) { outline: 2px solid var(--color-accent-dark); outline-offset: 2px; }
-  .mercy-stage--button, .mercy-stage--state { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  :is(.mercy-theme:has(:checked), .mercy-theme[aria-selected='true']) { border-color: var(--color-accent-dark); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+  .dark :is(.mercy-theme:has(:checked), .mercy-theme[aria-selected='true']) { border-color: var(--color-accent); }
+  :is(.mercy-theme:has(:focus-visible), .mercy-theme:focus-visible) { outline: 2px solid var(--color-accent-dark); outline-offset: 2px; }
+  .mercy-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .mercy-stage > figure { margin: 0; }
+  :is(.mercy-stage--button, .mercy-stage--state) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .mercy-stage--state { gap: 0.75rem 1.5rem; }
-  .mercy-stage--band, .mercy-stage--facts { display: grid; gap: 0.75rem; }
+  :is(.mercy-stage--choice, .mercy-stage--segmented, .mercy-stage--period, .mercy-stage--menu, .mercy-stage--dialog, .mercy-stage--toast, .mercy-stage--group, .mercy-stage--number, .mercy-stage--datepicker, .mercy-stage--menubar, .mercy-stage--navmenu, .mercy-stage--command, .mercy-stage--popover, .mercy-stage--sheet) { justify-items: start; }
+  .mercy-stage--tooltip > .mc-tip { justify-self: start; }
+  :is(.mercy-stage--menu, .mercy-stage--menubar) { min-height: 13rem; align-content: start; }
+  :is(.mercy-stage--range, .mercy-stage--meter, .mercy-stage--progress) > * { max-width: 28rem; }
   .mercy-stage--combobox .mc-field { max-width: 20rem; }
+  article p > code { white-space: nowrap; }
   .mercy-code[open] summary { margin-bottom: 0; }
 </style>
