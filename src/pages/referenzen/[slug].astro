@@ -3,9 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
 import ProjectDetail from '../../components/references/ProjectDetail.astro';
 import CTA from '../../components/sections/CTA.astro';
+import Faq from '../../components/sections/Faq.astro';
 import { t } from '../../i18n/utils';
 import { projects } from '../../data/references';
 import { projectPath } from '../../data/projectPaths';
+import { projectFaqs } from '../../data/faqs';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -13,6 +15,7 @@ export function getStaticPaths() {
 
 const locale = 'de';
 const { project } = Astro.props;
+const faq = projectFaqs[project.slug] ?? [];
 const url = projectPath(project.slug, locale);
 ---
 
@@ -27,6 +30,7 @@ const url = projectPath(project.slug, locale);
     { name: t(locale, 'nav.references'), url: '/referenzen' },
     { name: project.name, url },
   ]}
+  faqItems={faq.map((f) => ({ question: f.q[locale], answer: f.a[locale] }))}
 >
   <ProjectDetail project={project} locale={locale}>
     <Breadcrumbs
@@ -38,5 +42,6 @@ const url = projectPath(project.slug, locale);
       ]}
     />
   </ProjectDetail>
+  {faq.length > 0 && <Faq items={faq} locale={locale} name={project.slug} class="!pt-0" />}
   <CTA locale={locale} />
 </BaseLayout>

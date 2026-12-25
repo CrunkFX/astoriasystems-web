@@ -7,6 +7,7 @@ import type { Locale } from '../../i18n/config';
 import { routeMap } from '../../i18n/config';
 import { t, tArray } from '../../i18n/utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from './Faq.astro';
 import Container from '../ui/Container.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import CTA from '../sections/CTA.astro';
@@ -38,9 +39,6 @@ const ui = {
     contact: 'Projekt besprechen',
     pricing: 'Preise ansehen',
     process: 'So arbeiten wir',
-    faq: 'Häufige Fragen',
-    faqMore: 'Ihre Frage ist nicht dabei?',
-    faqWrite: 'Schreiben Sie uns.',
     practice: 'Aus der Praxis',
     practiceLead: 'Was wir in diesem Bereich gebaut haben und betreiben.',
     reference: 'Referenz',
@@ -51,9 +49,6 @@ const ui = {
     contact: 'Discuss your project',
     pricing: 'View pricing',
     process: 'How we work',
-    faq: 'Frequently asked questions',
-    faqMore: 'Your question is not listed?',
-    faqWrite: 'Write to us.',
     practice: 'In practice',
     practiceLead: 'What we have built and run in this area.',
     reference: 'Reference',
@@ -219,30 +214,7 @@ const arrow = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5
     </Container>
   </section>
 
-  <!-- Häufige Fragen -->
-  <section class="py-20 lg:py-28">
-    <Container>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-        <div class="lg:col-span-4" data-reveal>
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance mb-4">{ui.faq}</h2>
-          <p class={sec}>
-            {ui.faqMore} <a href={routes.contact} class="sd-link font-medium text-[var(--color-text-primary)] dark:text-[var(--color-dark-text-primary)]">{ui.faqWrite}</a>
-          </p>
-        </div>
-        <div class={`lg:col-span-8 border-t ${line}`} data-reveal>
-          {content.faq.map((f) => (
-            <details class={`sd-faq border-b ${line}`} name={`faq-${serviceKey}`}>
-              <summary class="sd-faq-q flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium">
-                <span>{f.q[locale]}</span>
-                <span class="sd-faq-icon relative h-4 w-4 shrink-0" aria-hidden="true"></span>
-              </summary>
-              <p class={`sd-faq-a pb-6 pr-10 leading-relaxed text-pretty max-w-[65ch] ${sec}`}>{f.a[locale]}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </Container>
-  </section>
+  <Faq items={content.faq} locale={locale} name={serviceKey} />
 
   <!-- Aus der Praxis -->
   {related.length > 0 && (
