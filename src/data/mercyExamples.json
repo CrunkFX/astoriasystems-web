@@ -1,0 +1,53 @@
+[
+ {
+  "id": "button",
+  "name": "Buttons",
+  "text": "One primary action per area. The label says what happens.",
+  "html": "<button type=\"button\" class=\"mc-button mc-button--primary\">Save order</button>\n<button type=\"button\" class=\"mc-button\">Create copy</button>\n<button type=\"button\" class=\"mc-button mc-button--quiet\">Discard</button>\n<button type=\"button\" class=\"mc-button mc-button--quiet-danger\">Delete order</button>"
+ },
+ {
+  "id": "form",
+  "name": "Form",
+  "text": "Labels always sit above the field. Errors appear where they happen.",
+  "html": "<form class=\"mc-form\">\n  <label class=\"mc-field\">\n    <span class=\"mc-field__label\">Customer</span>\n    <input class=\"mc-input\" value=\"Summer Bakery\">\n  </label>\n  <label class=\"mc-field\">\n    <span class=\"mc-field__label\">Quantity <span class=\"mc-field__required\">*</span></span>\n    <input class=\"mc-input\" inputmode=\"numeric\" value=\"0\" aria-invalid=\"true\" aria-describedby=\"qty-error\">\n    <span class=\"mc-field__error\" id=\"qty-error\">Enter at least 1.</span>\n  </label>\n  <label class=\"mc-check mc-field--wide\"><input type=\"checkbox\" checked> Notify the customer by email</label>\n</form>"
+ },
+ {
+  "id": "combobox",
+  "name": "Searchable select",
+  "text": "For ten entries or more. Typing filters, arrow keys move, Escape closes.",
+  "js": "import { combobox } from './mercy.js';\ncombobox(document.querySelector('.mc-combobox'), (value) => console.log(value));",
+  "html": "<div class=\"mc-field\">\n  <label class=\"mc-field__label\" for=\"site\">Location</label>\n  <div class=\"mc-combobox\">\n    <input class=\"mc-input\" id=\"site\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"site-list\" aria-autocomplete=\"list\" autocomplete=\"off\" value=\"Berlin\">\n    <div class=\"mc-combobox__list\" id=\"site-list\" role=\"listbox\" aria-label=\"Location\" hidden>\n      <div class=\"mc-combobox__option\" role=\"option\" id=\"site-1\" data-value=\"Amsterdam\" aria-selected=\"false\"><span>Amsterdam</span><span class=\"mc-muted\">NL</span></div>\n      <div class=\"mc-combobox__option\" role=\"option\" id=\"site-2\" data-value=\"Berlin\" aria-selected=\"false\"><span>Berlin</span><span class=\"mc-muted\">DE</span></div>\n      <div class=\"mc-combobox__option\" role=\"option\" id=\"site-3\" data-value=\"Copenhagen\" aria-selected=\"false\"><span>Copenhagen</span><span class=\"mc-muted\">DK</span></div>\n      <div class=\"mc-combobox__option\" role=\"option\" id=\"site-4\" data-value=\"Dublin\" aria-selected=\"false\"><span>Dublin</span><span class=\"mc-muted\">IE</span></div>\n      <div class=\"mc-combobox__option\" role=\"option\" id=\"site-5\" data-value=\"London\" aria-selected=\"false\"><span>London</span><span class=\"mc-muted\">UK</span></div>\n      <div class=\"mc-combobox__option\" role=\"option\" id=\"site-6\" data-value=\"Paris\" aria-selected=\"false\"><span>Paris</span><span class=\"mc-muted\">FR</span></div>\n      <p class=\"mc-combobox__empty\" hidden>No match. Try another spelling.</p>\n    </div>\n  </div>\n</div>"
+ },
+ {
+  "id": "state",
+  "name": "States",
+  "text": "A dot and a word. Only warnings and errors get a fill.",
+  "html": "<span class=\"mc-state\">Draft</span>\n<span class=\"mc-state mc-state--info\">In progress</span>\n<span class=\"mc-state mc-state--ok\">Shipped</span>\n<span class=\"mc-state mc-state--warn\">Waiting for stock</span>\n<span class=\"mc-state mc-state--danger\">Address missing</span>"
+ },
+ {
+  "id": "table",
+  "name": "Table",
+  "text": "Numbers align right, the row is the control, arrow keys move the selection.",
+  "js": "import { selectableTable } from './mercy.js';\nselectableTable(document.querySelector('.mc-table'), (row) => console.log(row));",
+  "html": "<div class=\"mc-card mc-tablewrap\">\n  <table class=\"mc-table\">\n    <thead><tr><th scope=\"col\">Item</th><th scope=\"col\">State</th><th scope=\"col\" class=\"mc-num\">Stock</th></tr></thead>\n    <tbody>\n      <tr aria-selected=\"true\" tabindex=\"0\"><td class=\"mc-main\">Desk lamp</td><td><span class=\"mc-state mc-state--ok\">Available</span></td><td class=\"mc-num\">148</td></tr>\n      <tr aria-selected=\"false\" tabindex=\"-1\"><td class=\"mc-main\">Office chair</td><td><span class=\"mc-state mc-state--warn\">Low</span></td><td class=\"mc-num\">6</td></tr>\n      <tr aria-selected=\"false\" tabindex=\"-1\"><td class=\"mc-main\">Filing cabinet</td><td><span class=\"mc-state\">Ordered</span></td><td class=\"mc-num\">0</td></tr>\n    </tbody>\n    <tfoot><tr class=\"mc-table__total\"><td colspan=\"2\">Total</td><td class=\"mc-num\">154</td></tr></tfoot>\n  </table>\n</div>"
+ },
+ {
+  "id": "band",
+  "name": "Notices",
+  "text": "First what happened, then what to do.",
+  "html": "<div class=\"mc-band mc-band--warn\"><svg class=\"mc-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 8v5m0 3.5v.01M12 3l9.5 17h-19z\"/></svg><p>Two items are running low. Reorder by Friday.</p></div>\n<div class=\"mc-band mc-band--danger\" role=\"alert\"><svg class=\"mc-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 8v5m0 3.5v.01M12 3l9.5 17h-19z\"/></svg><p>The order was not saved because the connection dropped. Your input is still here, please save again.</p></div>"
+ },
+ {
+  "id": "facts",
+  "name": "Facts and tabs",
+  "text": "Reading is the default. A form only appears when someone edits.",
+  "html": "<div class=\"mc-tabs\" role=\"tablist\" aria-label=\"Order\">\n  <button type=\"button\" class=\"mc-tab\" role=\"tab\" aria-selected=\"true\">Overview</button>\n  <button type=\"button\" class=\"mc-tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">History</button>\n</div>\n<dl class=\"mc-facts\">\n  <dt>Customer</dt><dd>Summer Bakery</dd>\n  <dt>Delivery</dt><dd>14 January</dd>\n  <dt>Handled by</dt><dd>Kim Winter</dd>\n</dl>"
+ },
+ {
+  "id": "dialog",
+  "name": "Confirmation",
+  "text": "Only when something cannot be undone. And never with “OK”.",
+  "js": "document.querySelector('dialog').showModal();",
+  "html": "<dialog class=\"mc-dialog\" aria-labelledby=\"delete-title\">\n  <div class=\"mc-dialog__body\">\n    <h2 class=\"mc-dialog__title\" id=\"delete-title\">Delete order 1042?</h2>\n    <p class=\"mc-dialog__text\">The order and its items will be removed for good.</p>\n  </div>\n  <form method=\"dialog\" class=\"mc-dialog__foot\">\n    <button class=\"mc-button\">Keep order</button>\n    <button class=\"mc-button mc-button--danger\">Delete order</button>\n  </form>\n</dialog>"
+ }
+]

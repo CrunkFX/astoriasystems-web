@@ -1,0 +1,211 @@
+---
+// Bedienbare Beispielanwendung auf Basis von public/mercy-ui/mercy.css und mercy.js. Alle Daten sind erfunden.
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const de = locale === 'de';
+const L = de
+  ? { app: 'Aufträge', main: 'Hauptnavigation', sales: 'Verkauf', orders: 'Aufträge', customers: 'Kunden', invoices: 'Rechnungen', stock: 'Lager', items: 'Artikel', deliveries: 'Lieferungen', open: 'Aufträge, Beispieldaten', find: 'Auftrag oder Kunde suchen', all: 'Alle Zustände', state: 'Zustand', no: 'Nr.', customer: 'Kunde', date: 'Lieferung', sum: 'Betrag', none: 'Kein Auftrag passt zur Suche.', reset: 'Suche zurücksetzen', order: 'Auftrag', close: 'Auftrag schließen', contact: 'Ansprechperson', note: 'Notiz', edit: 'Auftrag bearbeiten', save: 'Auftrag speichern', discard: 'Verwerfen', saved: 'gespeichert', required: 'Bitte einen Kunden eintragen.', keys: 'Pfeiltasten wählen, Enter öffnet, Escape schließt', env: 'Beispiel', closeMsg: 'Meldung schließen', currency: 'EUR', nonote: 'Keine' }
+  : { app: 'Orders', main: 'Main navigation', sales: 'Sales', orders: 'Orders', customers: 'Customers', invoices: 'Invoices', stock: 'Warehouse', items: 'Items', deliveries: 'Deliveries', open: 'orders, sample data', find: 'Find order or customer', all: 'All states', state: 'State', no: 'No.', customer: 'Customer', date: 'Delivery', sum: 'Amount', none: 'No order matches your search.', reset: 'Reset search', order: 'Order', close: 'Close order', contact: 'Contact', note: 'Note', edit: 'Edit order', save: 'Save order', discard: 'Discard', saved: 'saved', required: 'Please enter a customer.', keys: 'Arrow keys select, Enter opens, Escape closes', env: 'Sample', closeMsg: 'Close message', currency: 'EUR', nonote: 'None' };
+const states: Record<string, string> = de
+  ? { '': 'Entwurf', info: 'In Arbeit', ok: 'Versendet', warn: 'Wartet auf Ware', danger: 'Adresse fehlt' }
+  : { '': 'Draft', info: 'In progress', ok: 'Shipped', warn: 'Waiting for stock', danger: 'Address missing' };
+const raw: [string, string, string, string, string, number, string][] = [
+  ['1042', 'Bäckerei Sommer', 'Summer Bakery', 'Kim Winter', 'info', 1840, '14.01.'],
+  ['1041', 'Hotel Seeblick', 'Lakeview Hotel', 'Robin Hansen', 'warn', 6325.5, '12.01.'],
+  ['1040', 'Praxis am Markt', 'Market Square Clinic', 'Alex Brandt', 'ok', 412.9, '09.01.'],
+  ['1039', 'Gärtnerei Linde', 'Linden Nursery', 'Toni Berger', 'danger', 978, '09.01.'],
+  ['1038', 'Atelier Nord', 'Studio North', 'Sascha Keller', 'ok', 2210.4, '08.01.'],
+  ['1037', 'Fahrrad Anker', 'Anchor Bikes', 'Luca Stein', 'info', 1156.75, '07.01.'],
+  ['1036', 'Café Morgenrot', 'Sunrise Café', 'Noa Fischer', 'ok', 389.2, '06.01.'],
+  ['1035', 'Musikschule Takt', 'Tempo Music School', 'Charlie Vogt', '', 5120, '05.01.'],
+  ['1034', 'Tischlerei Ahorn', 'Maple Joinery', 'Mika Lorenz', 'ok', 734.6, '05.01.'],
+  ['1033', 'Buchladen Eule', 'Owl Bookshop', 'Jona Peters', 'ok', 268.35, '04.01.'],
+];
+const money = (n: number) => n.toLocaleString(de ? 'de-DE' : 'en-GB', { minimumFractionDigits: 2 });
+const orders = raw.map(([no, a, b, contact, state, sum, date]) => ({ no, customer: de ? a : b, contact, state, sum: money(sum), date: de ? date : `${+date.slice(0, 2)} Jan`, note: '' }));
+const I = {
+  list: 'M4 6h16M4 12h16M4 18h10', people: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .8 3 2.8 3 5.5',
+  bill: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', box: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8', truck: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', x: 'M6 6l12 12M18 6L6 18',
+};
+---
+
+{/* prettier-ignore */}
+<div class="mc mercy-app" data-mercy data-mc-theme="light" data-mercy-demo data-labels={JSON.stringify({ ...L, states })} data-orders={JSON.stringify(orders)}>
+  <div class="mc-shell">
+    <div class="mc-shell__head"><span class="mc-brand">{L.app}</span><div class="mc-shell__end"><span class="mc-muted">Kim Winter</span></div></div>
+    <div class="mc-nav" role="group" aria-label={L.main}>
+      <div>
+        <p class="mc-nav__title">{L.sales}</p>
+        <span class="mc-nav__item" aria-current="page"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={I.list} /></svg>{L.orders}<span class="mc-nav__count">{orders.length}</span></span>
+        <span class="mc-nav__item"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={I.people} /></svg>{L.customers}</span>
+        <span class="mc-nav__item"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={I.bill} /></svg>{L.invoices}</span>
+      </div>
+      <div>
+        <p class="mc-nav__title">{L.stock}</p>
+        <span class="mc-nav__item"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={I.box} /></svg>{L.items}</span>
+        <span class="mc-nav__item"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={I.truck} /></svg>{L.deliveries}</span>
+      </div>
+    </div>
+    <div class="mc-shell__main">
+      <div class="mc-pagehead"><h3 class="mc-pagehead__title">{L.orders}</h3><p class="mc-pagehead__sub"><span data-count>{orders.length}</span> {L.open}</p></div>
+      <div class="mc-workspace" data-workspace>
+        <div class="mc-card">
+          <div class="mc-toolbar">
+            <input class="mc-input" type="search" placeholder={L.find} aria-label={L.find} data-search />
+            <select class="mc-input" aria-label={L.state} data-filter><option value="*">{L.all}</option>{Object.entries(states).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+          </div>
+          <div class="mc-tablewrap">
+            <table class="mc-table">
+              <thead><tr><th scope="col">{L.no}</th><th scope="col">{L.customer}</th><th scope="col">{L.state}</th><th scope="col">{L.date}</th><th scope="col" class="mc-num">{L.sum}</th></tr></thead>
+              <tbody>
+                {orders.map((o, i) => (
+                  <tr aria-selected="false" tabindex={i ? -1 : 0} data-no={o.no}>
+                    <td>{o.no}</td><td class="mc-main">{o.customer}</td><td><span class={`mc-state ${o.state && `mc-state--${o.state}`}`}>{states[o.state]}</span></td><td>{o.date}</td><td class="mc-num">{o.sum}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div class="mc-empty" data-empty hidden><p>{L.none}</p><button type="button" class="mc-button mc-button--quiet" data-reset>{L.reset}</button></div>
+          </div>
+        </div>
+        <div class="mc-card mc-panel" role="region" aria-label={L.order} data-panel hidden>
+          <div class="mc-card__head"><h4 class="mc-card__title" data-title></h4><button type="button" class="mc-button mc-button--icon" aria-label={L.close} data-close><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={I.x} /></svg></button></div>
+          <div class="mc-panel__body" data-body></div>
+          <div class="mc-panel__foot" data-foot></div>
+        </div>
+      </div>
+    </div>
+    <div class="mc-shell__status"><span>{L.env}</span><span>{L.keys}</span></div>
+  </div>
+  <div class="mc-toasts" data-toasts></div>
+</div>
+
+<script is:inline type="module">
+  import { selectableTable, toast } from '/mercy-ui/mercy.js';
+
+  const app = document.querySelector('[data-mercy-demo]');
+  const $ = (s) => app.querySelector(s);
+  const L = JSON.parse(app.dataset.labels);
+  const orders = JSON.parse(app.dataset.orders);
+  const [work, panel, title, body, foot, search, filter, empty, table] = ['[data-workspace]', '[data-panel]', '[data-title]', '[data-body]', '[data-foot]', '[data-search]', '[data-filter]', '[data-empty]', '.mc-table'].map($);
+  const narrow = () => app.clientWidth <= 960;
+  let current = null;
+  let editing = false;
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const button = (label, kind, fn) => { const b = el('button', `mc-button${kind ? ` mc-button--${kind}` : ''}`, label); b.type = 'button'; b.addEventListener('click', fn); return b; };
+  const badge = (s) => el('span', `mc-state${s ? ` mc-state--${s}` : ''}`, L.states[s]);
+  const rowOf = (o) => table.querySelector(`tr[data-no="${o.no}"]`);
+
+  function read() {
+    editing = false;
+    title.textContent = `${L.order} ${current.no}`;
+    const dl = el('dl', 'mc-facts');
+    for (const [k, v] of [[L.customer, current.customer], [L.contact, current.contact], [L.state, badge(current.state)], [L.date, current.date], [L.sum, `${current.sum} ${L.currency}`], [L.note, current.note || L.nonote]]) {
+      const dd = el('dd'); dd.append(v); dl.append(el('dt', '', k), dd);
+    }
+    body.replaceChildren(dl);
+    foot.replaceChildren(button(L.edit, 'primary', edit));
+  }
+
+  function edit() {
+    editing = true;
+    const form = el('form', 'mc-form');
+    const field = (label, input) => { const l = el('label', 'mc-field mc-field--wide'); input.classList.add('mc-input'); l.append(el('span', 'mc-field__label', label), input); form.append(l); return input; };
+    const text = (v) => { const i = el('input'); i.value = v; return i; };
+    const customer = field(L.customer, text(current.customer));
+    const contact = field(L.contact, text(current.contact));
+    const state = el('select');
+    for (const [k, v] of Object.entries(L.states)) { const o = el('option', '', v); o.value = k; state.append(o); }
+    state.value = current.state;
+    field(L.state, state);
+    const note = field(L.note, el('textarea'));
+    note.value = current.note;
+    const error = el('span', 'mc-field__error', L.required);
+    error.id = 'mercy-demo-error';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!customer.value.trim()) {
+        customer.setAttribute('aria-invalid', 'true');
+        customer.setAttribute('aria-describedby', error.id);
+        customer.after(error);
+        customer.focus();
+        return;
+      }
+      Object.assign(current, { customer: customer.value.trim(), contact: contact.value.trim(), state: state.value, note: note.value.trim() });
+      const row = rowOf(current);
+      row.cells[1].textContent = current.customer;
+      row.cells[2].replaceChildren(badge(current.state));
+      $('[data-toasts]').replaceChildren();
+      toast($('[data-toasts]'), { title: `${L.order} ${current.no} ${L.saved}`, closeLabel: L.closeMsg });
+      read();
+      foot.firstChild.focus();
+    });
+    body.replaceChildren(form);
+    foot.replaceChildren(button(L.save, 'primary', () => form.requestSubmit()), button(L.discard, 'quiet', () => { read(); foot.firstChild.focus(); }));
+    customer.focus({ preventScroll: true });
+  }
+
+  function open(o) {
+    current = o;
+    panel.hidden = false;
+    work.classList.add('mc-workspace--open');
+    read();
+  }
+  function close() {
+    const row = current && rowOf(current);
+    panel.hidden = true;
+    work.classList.remove('mc-workspace--open');
+    table.querySelectorAll('tr[aria-selected]').forEach((r) => r.setAttribute('aria-selected', 'false'));
+    current = null;
+    row?.focus({ preventScroll: true });
+  }
+
+  selectableTable(table, (row) => {
+    open(orders.find((o) => o.no === row.dataset.no));
+    if (narrow()) $('[data-close]').focus({ preventScroll: true });
+  });
+  $('[data-close]').addEventListener('click', close);
+  app.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && current) { if (editing) { read(); foot.firstChild.focus(); } else close(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && editing) { e.preventDefault(); body.querySelector('form').requestSubmit(); }
+  });
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let n = 0;
+    let first = null;
+    for (const o of orders) {
+      const row = rowOf(o);
+      row.hidden = !((filter.value === '*' || o.state === filter.value) && `${o.no} ${o.customer}`.toLowerCase().includes(q));
+      row.tabIndex = -1;
+      if (!row.hidden) { n += 1; first ??= row; }
+    }
+    if (current && rowOf(current).hidden && !editing) close();
+    const active = current && !rowOf(current).hidden ? rowOf(current) : first;
+    if (active) active.tabIndex = 0;
+    $('[data-count]').textContent = n;
+    empty.hidden = n > 0;
+  }
+  search.addEventListener('input', apply);
+  filter.addEventListener('change', apply);
+  $('[data-reset]').addEventListener('click', () => { search.value = ''; filter.value = '*'; apply(); search.focus(); });
+
+  if (!narrow()) { rowOf(orders[0]).setAttribute('aria-selected', 'true'); open(orders[0]); }
+</script>
+
+<style>
+  .mercy-app { position: relative; height: 36rem; }
+  .mercy-app :global(.mc-toolbar select) { flex: 0 1 10rem; }
+  @media (max-width: 40rem) {
+    .mercy-app { height: 34rem; }
+    .mercy-app :global(.mc-toolbar .mc-input) { flex: 1 1 100%; }
+    .mercy-app :global(.mc-table :is(th, td)) { padding-inline: 0.375rem; }
+    /* schmal: Nummer und Lieferung ausblenden, der Rest passt */
+    .mercy-app :global(.mc-table :is(th, td):nth-child(4)), .mercy-app :global(.mc-table :is(th, td):nth-child(1)) { display: none; }
+  }
+</style>
