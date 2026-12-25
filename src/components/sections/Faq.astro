@@ -1,0 +1,51 @@
+---
+// Häufige Fragen: links Überschrift mit Kontaktlink, rechts die aufklappbaren Fragen.
+// Dieselben Einträge gehören über `faqItems` ins BaseLayout, dann stehen sie auch in den strukturierten Daten.
+import type { Locale } from '../../i18n/config';
+import type { FaqItem } from '../../data/faqs';
+import { routeMap } from '../../i18n/config';
+import Container from '../ui/Container.astro';
+import '../../styles/produktseite.css';
+
+interface Props {
+  items: FaqItem[];
+  locale: Locale;
+  /** Fragen mit gleichem Namen schließen sich gegenseitig */
+  name: string;
+  class?: string;
+}
+
+const { items, locale, name, class: className } = Astro.props;
+
+const ui = {
+  de: { title: 'Häufige Fragen', more: 'Ihre Frage ist nicht dabei?', write: 'Schreiben Sie uns.' },
+  en: { title: 'Frequently asked questions', more: 'Your question is not listed?', write: 'Write to us.' },
+}[locale];
+
+const sec = 'text-[var(--color-text-secondary)] dark:text-[var(--color-dark-text-secondary)]';
+const line = 'border-[var(--color-border)] dark:border-white/10';
+---
+
+<section class:list={['py-20 lg:py-28', className]}>
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+      <div class="lg:col-span-4" data-reveal>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance mb-4">{ui.title}</h2>
+        <p class={sec}>
+          {ui.more} <a href={routeMap[locale].contact} class="sd-link font-medium text-[var(--color-text-primary)] dark:text-[var(--color-dark-text-primary)]">{ui.write}</a>
+        </p>
+      </div>
+      <div class={`lg:col-span-8 border-t ${line}`} data-reveal>
+        {items.map((f) => (
+          <details class={`sd-faq border-b ${line}`} name={`faq-${name}`}>
+            <summary class="sd-faq-q flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium">
+              <span>{f.q[locale]}</span>
+              <span class="sd-faq-icon relative h-4 w-4 shrink-0" aria-hidden="true"></span>
+            </summary>
+            <p class={`sd-faq-a pb-6 pr-10 leading-relaxed text-pretty max-w-[65ch] ${sec}`}>{f.a[locale]}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>

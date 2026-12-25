@@ -3,8 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
 import ExpertiseArticle from '../../components/sections/ExpertiseArticle.astro';
 import CTA from '../../components/sections/CTA.astro';
+import Faq from '../../components/sections/Faq.astro';
 import { t } from '../../i18n/utils';
 import { expertiseAreas } from '../../data/expertise';
+import { expertiseFaqs } from '../../data/faqs';
 
 export function getStaticPaths() {
   return expertiseAreas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
@@ -12,6 +14,7 @@ export function getStaticPaths() {
 
 const locale = 'de';
 const { area } = Astro.props;
+const faq = expertiseFaqs[area.slug] ?? [];
 ---
 
 <BaseLayout
@@ -24,6 +27,7 @@ const { area } = Astro.props;
     { name: t(locale, 'nav.expertise'), url: '/expertise' },
     { name: area.title.de, url: `/expertise/${area.slug}` },
   ]}
+  faqItems={faq.map((f) => ({ question: f.q[locale], answer: f.a[locale] }))}
 >
   <ExpertiseArticle area={area} locale={locale}>
     <Breadcrumbs
@@ -35,5 +39,6 @@ const { area } = Astro.props;
       ]}
     />
   </ExpertiseArticle>
+  {faq.length > 0 && <Faq items={faq} locale={locale} name={area.slug} class="!pt-0" />}
   <CTA locale={locale} />
 </BaseLayout>

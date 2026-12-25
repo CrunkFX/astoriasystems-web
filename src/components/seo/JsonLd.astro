@@ -1,5 +1,8 @@
 ---
 import type { Locale } from '../../i18n/config';
+import { routeMap } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+import { expertiseAreas } from '../../data/expertise';
 
 interface Props {
   locale: Locale;
@@ -22,6 +25,20 @@ const {
 // Aus `site` in astro.config.mjs (SITE_URL), ohne Slash am Ende.
 const siteUrl = (Astro.site?.href ?? 'https://www.astoria.systems/').replace(/\/$/, '');
 
+// Leistungen und Fachthemen mit ihren Seiten, damit Suchmaschinen und KI-Assistenten das Angebot kennen.
+const offers = [
+  ...['communication', 'security', 'infrastructure', 'development'].map((key) => ({
+    name: t(locale, `services.${key}.title`),
+    description: t(locale, `services.${key}.description`),
+    url: routeMap[locale][`products.${key}`],
+  })),
+  ...expertiseAreas.map((area) => ({
+    name: area.title[locale],
+    description: area.summary[locale],
+    url: `${routeMap[locale].expertise}/${area.slug}`,
+  })),
+];
+
 const organization = {
   '@type': 'Organization',
   '@id': `${siteUrl}/#organization`,
@@ -43,7 +60,21 @@ const organization = {
     contactType: 'customer service',
     availableLanguage: ['German', 'English'],
   },
-  sameAs: [],
+  // Nur eigene, geprüfte Profile des Unternehmens
+  sameAs: ['https://github.com/AstoriaSystems'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: t(locale, 'services.title'),
+    itemListElement: offers.map((offer) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: offer.name,
+        description: offer.description,
+        url: `${siteUrl}${offer.url}`,
+      },
+    })),
+  },
 };
 
 const localBusiness = {
